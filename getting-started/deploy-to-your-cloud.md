@@ -34,3 +34,7 @@ Activate agents from the Marketplace in your new portal, or deploy the agents yo
 * GCP: [duplo-ai-gcp-terraform](https://github.com/duplocloud/duplo-ai-gcp-terraform)
 * Any Kubernetes cluster, with the Helm chart: [duplo-ai-helm](https://github.com/duplocloud/duplo-ai-helm)
 {% endhint %}
+
+## Get help
+
+Stuck on a step, or not sure which path fits? [Join the DuploCloud community on Slack](https://join.slack.com/t/duplocloudcommunity/shared_invite/zt-4gumr4k13-wZ5cWedXcoo9I7SOUS2t9w) and ask the DuploCloud team and other people running DuploCloud.
