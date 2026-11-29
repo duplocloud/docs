@@ -17,7 +17,7 @@ This page lists what you need in your Google Cloud project and what gets created
 | **Billing** | Billing enabled on the project. Cloud Setup enables the APIs it needs, including Vertex AI. |
 | **A region** | Everything is created in the region you choose. |
 | **Two hostnames** | One for the portal and one for the terminal. |
-| **DNS and a certificate** | A Google-managed certificate is issued for you. Choose how DNS is handled on the **DNS** step: **Managed** (Cloud Setup writes the records in your Cloud DNS zone), **Certificate** (use your existing Certificate Manager map) or **External**. With External, add the certificate's validation records before the application stage and the two A records when the deployment page lists them. |
+| **DNS and a certificate** | A Google-managed certificate is issued for you. Choose how DNS is handled on the **DNS & certificate** step: **Managed** (Cloud Setup writes the records in your Cloud DNS zone), **Certificate** (use your existing Certificate Manager map) or **External**. With External, add the certificate's validation records before the application stage and the two A records when the deployment page lists them. |
 | **Claude access in Vertex AI** | See [Claude model access](#claude-model-access). |
 
 You do not need to share Google Cloud credentials with DuploCloud. Cloud Setup uses the provider you connected in your own DevKit.

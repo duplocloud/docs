@@ -57,27 +57,25 @@ If a requirement is missing, the deployment still completes and you can sign in,
 
 ## Deploy your portal
 
-Open **Settings > Cloud Setup** and start a new deployment. The wizard takes you through these steps in order. The numbered steps across the top show your progress. The infrastructure steps differ slightly by cloud; the table shows AWS.
+Open **Settings > Cloud Setup** and start a new deployment. The wizard takes you through these steps in order. The numbered steps across the top show your progress. The steps are the same on every cloud, except that Google Cloud has no **Cluster add-ons** step, so its later steps are numbered one lower.
 
 | Step | What you do |
 | --- | --- |
 | **1. Cloud** | Choose **Amazon Web Services**, **Microsoft Azure** or **Google Cloud**. |
-| **2. Provider** | Choose one of the AWS providers attached to your workspace. The wizard connects to the account and shows the account ID. If none is listed, add a provider, then refresh. |
-| **3. Deployment** | Enter a **Deployment name**, an optional description and the **AWS region**. Everything is created in that region. |
-| **4. Network** | Create a new VPC (recommended) or use an existing one. |
-| **5. Cluster** | Create a new EKS cluster (recommended) or use an existing one. Set the Kubernetes version, worker instance type and node counts. |
-| **6. Storage** | Create or reuse an EFS file system and S3 bucket. |
+| **2. Provider** | Choose one of the providers for that cloud attached to your workspace. The wizard connects to the account and shows the account, subscription or project ID. If none is listed, add a provider, then refresh. |
+| **3. Deployment** | Enter a **Deployment name**, an optional description and the **region**. Everything is created in that region. |
+| **4. Network** | Create a new network (recommended) or use an existing one: a VPC on AWS and Google Cloud, or a resource group, virtual network and Application Gateway on Azure. On Azure you also enter your TLS certificate here. |
+| **5. Cluster** | Create a new Kubernetes cluster (recommended: EKS, AKS or GKE) or use an existing one. Set the Kubernetes version, node size and node counts. |
+| **6. Storage** | Create or reuse the shared file storage and object storage: EFS and S3 on AWS, Azure Files on Azure, Filestore and Cloud Storage on Google Cloud. |
 | **7. DNS & certificate** | Enter the portal URL and terminal URL, and choose how DNS and the HTTPS certificate are handled. |
-| **8. Cluster add-ons** | Install the add-ons the portal needs, or confirm that your cluster already has them. |
-| **9. Helpdesk** | Choose how the first admin signs in and list the admin emails. |
+| **8. Cluster add-ons** | AWS and Azure only. Install the add-ons the portal needs, or confirm that your cluster already has them. |
+| **9. Helpdesk** | Choose how the first admin signs in and list the admin emails. On Azure, also enter your organization's details for Claude. |
 | **10. License** | Get a license for your portal's URL automatically, or paste one. |
 | **11. Review** | Check every answer, then save. |
 
-<figure><img src="../../.gitbook/assets/cloud-deploys-wizard-cloud.png" alt="Cloud Setup wizard, step 1 of 11, with Amazon Web Services selected and Microsoft Azure and Google Cloud marked Coming soon"><figcaption><p>Step 1: choose the cloud.</p></figcaption></figure>
+If no provider for your cloud is attached to your workspace yet, the **Provider** step asks you to connect one first. Choose **Open Providers**, add the provider, then choose **Refresh**.
 
-If no AWS provider is attached to your workspace yet, the **Provider** step asks you to connect one first. Choose **Open Providers**, add the provider, then choose **Refresh**.
-
-<figure><img src="../../.gitbook/assets/cloud-deploys-wizard-provider.png" alt="Cloud Setup wizard, step 2 of 11, showing Connect an AWS account first with Open Providers and Refresh buttons"><figcaption><p>Step 2 before a provider is connected.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/cloud-deploys-wizard-provider.png" alt="Cloud Setup wizard, step 2 of 11, showing Connect an AWS account first with Open Providers and Refresh buttons"><figcaption><p>Step 2 on AWS before a provider is connected.</p></figcaption></figure>
 
 {% hint style="info" %}
 The deployment name must be 3 to 32 characters: lowercase letters, digits and dashes, starting with a letter. It names your Terraform state and your license environment, so it **cannot be changed later**.
@@ -148,7 +146,7 @@ The state bucket is private, versioned and encrypted. It also stores the details
 
 ## Use your existing network or cluster
 
-Each infrastructure step offers an option to use something you already have instead of creating it: a VPC, an EKS cluster, an EFS file system, an S3 bucket, or the cluster add-ons. Resources you adopt are **used as-is and never modified**.
+Each infrastructure step offers an option to use something you already have instead of creating it, such as a VPC, a Kubernetes cluster, file storage, a bucket or the cluster add-ons. Your cloud's page lists what it can adopt. Resources you adopt are **used as-is and never modified**.
 
 Cloud Setup checks an adopted resource before it plans. A failed check blocks you with an explanation and a **Re-check** button. Some checks only warn.
 
