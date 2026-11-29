@@ -1,5 +1,5 @@
 ---
-description: Register an environment in the DuploCloud Console so your portal gets its license, by hand or through the Cloud Deployment Agent.
+description: Register an environment in the DuploCloud Console so your portal gets its license, by hand or through the Cloud Setup agent.
 ---
 
 # Create an Environment
@@ -8,7 +8,7 @@ An **environment** is one DuploCloud portal running in your cloud account. You r
 
 You can create an environment in two ways:
 
-* **Automatically, with the Cloud Deployment Agent.** When you deploy your portal from the DevKit, the agent registers the environment for you.
+* **Automatically, with Cloud Setup.** When you deploy your portal from the DevKit, the agent registers the environment for you.
 * **By hand, in the Console.** Open **Environments** and click **Add environment**.
 
 {% hint style="info" %}
