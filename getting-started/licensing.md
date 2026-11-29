@@ -58,7 +58,7 @@ Cloud Setup is in preview.
 
 The hostname is locked once a license is issued for it. If you need to move your portal to a different URL, contact DuploCloud for a re-issued license.
 
-If you are a DuploCloud customer, your account team issues environment licenses for your deployments. DuploCloud can also deploy the portal for a customer on a case-by-case basis; ask your account team.
+If you are a DuploCloud customer, your account team issues environment licenses for your deployments.
 
 ***
 
