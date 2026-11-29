@@ -1,14 +1,12 @@
 ---
-description: Use Cloud Deploys in the DevKit to publish your own DuploCloud portal in your cloud account, step by step.
+description: Use the Cloud Setup agent to deploy your own DuploCloud portal in your AWS, Azure or Google Cloud account, step by step.
 ---
 
 # Deploy Your Portal to Your Cloud
 
-Cloud Deploys is an agent in the DevKit that publishes your own DuploCloud portal in **your** cloud account. You pick a connected cloud provider and answer a short wizard. You review exactly what will be created, then approve it. When it finishes, Cloud Deploys gives you the portal URL.
+Cloud Setup is a free agent from the [Agent Marketplace](../marketplace.md) that deploys your own DuploCloud portal in **your** AWS, Azure or Google Cloud account. You pick a connected cloud provider and answer a short wizard. You review exactly what will be created, then approve it. When it finishes, Cloud Setup gives you the portal URL, and your new portal is ready to work its first ticket: the agent, an LLM provider, models, a starter persona and a workspace are set up for you.
 
-{% hint style="info" %}
-**Cloud Deploys is in preview.** It is not released yet, and the screens and steps on this page may change. AWS is the only cloud available today. Azure and Google Cloud appear in the wizard as **Coming soon**.
-{% endhint %}
+Most problems come from a missing prerequisite, so read [What you need first](#what-you-need-first) and your cloud's page before you start.
 
 DuploCloud may also deploy the portal for you, case by case. If you would rather not run the wizard yourself, ask your DuploCloud contact.
 
@@ -16,51 +14,76 @@ If you already run Kubernetes and want to install the portal with Helm yourself,
 
 ***
 
+## Find Cloud Setup
+
+1. In your DevKit or portal, open **Marketplace > Agent Marketplace**, find **Cloud Setup** and select **Activate**. Cloud Setup is free. See [Activate and Manage Agents](../../armor/extensions.md).
+2. Open **Settings > Cloud Setup** in the admin menu. This page lists your deployments, including any it finds in your connected cloud accounts under **Found in your cloud**. Start a new deployment from here.
+
+Cloud Setup is an admin tool. Platform administrators can use all of it. To let someone plan or deploy without making them an administrator, give them a permission set on the **Admin Workspace** that includes the Cloud Setup permissions (`cloud-deployment.plan`, `cloud-deployment.apply`, `cloud-deployment.secrets`, `cloud-deployment.license`, and `cloud-deployment.destroy` for removing a deployment).
+
+***
+
 ## What you need first
+
+These apply to every cloud. Each cloud has its own list too: [AWS](aws-installation.md#prerequisites), [Azure](azure-installation.md#prerequisites) and [Google Cloud](gcp-installation.md#prerequisites).
 
 | Requirement | Details |
 | --- | --- |
-| **The DevKit** | Running on your machine, with Cloud Deploys loaded. See [Install the DevKit](../install-the-devkit.md). |
+| **Cloud Setup activated** | See [Find Cloud Setup](#find-cloud-setup). |
+| **A connected cloud provider** | A provider for your AWS account, Azure subscription or Google Cloud project, attached to your workspace, with the permissions your cloud's page lists. See [Connecting Providers](../integrating-providers/README.md). |
+| **Two hostnames** | One for the portal and one for the web terminal, for example `duplo-ai.example.com` and `duplo-ai-xterm.example.com`. |
+| **DNS and a TLS certificate** | How depends on your cloud: on AWS and Google Cloud the certificate can be issued for you; on Azure you bring one. See your cloud's page. |
+| **Model access in your cloud** | Your portal's agent uses Anthropic Claude models through your cloud's own AI service. Each cloud needs a one-time step before Claude can be used. See [Claude model access](#claude-model-access). |
 | **A license** | The wizard registers a license for your portal's URL. By default it reuses your DevKit license. You can also paste a license token from the [DuploCloud Console](https://console.duplocloud.com). See [License](../licensing.md). |
-| **A connected cloud provider** | An AWS provider attached to your workspace, with permission to create and manage VPC, EKS, IAM, S3, EFS, ACM and Route 53 resources. See [Amazon Web Services (AWS)](../integrating-providers/amazon-web-services-aws.md). |
-| **A DNS zone or an existing certificate** | Either a Route 53 hosted zone that contains your portal's hostname, or an ACM certificate that covers it. You can also use a different DNS provider and add the records yourself. |
 | **Outbound HTTPS** | The DevKit must reach GitHub (to download OpenTofu once), `registry.opentofu.org` (provider downloads), your cloud's APIs and the DuploCloud Console. |
 
 Nothing is created in your account until you review a plan and approve it.
 
-Cloud-specific details are on the per-cloud pages: [AWS](aws-installation.md), [Azure](azure-installation.md) and [Google Cloud](gcp-installation.md).
+***
+
+## Claude model access
+
+Your new portal is ready to work tickets as soon as it is deployed. Cloud Setup creates an LLM provider for your cloud's AI service that signs in with a cloud identity, with no stored API key. It also registers the Claude models and picks a default. Each cloud has a one-time requirement before Anthropic models can be used:
+
+| Cloud | AI service | What you need to do |
+| --- | --- | --- |
+| **AWS** | Amazon Bedrock | Submit Anthropic's first-time use case form in the Bedrock console, once per AWS account. See [AWS: Claude model access](aws-installation.md#claude-model-access). |
+| **Azure** | Microsoft Foundry | Microsoft requires your organization's name, industry and country before it deploys an Anthropic model, and your subscription needs Claude quota. See [Azure: Claude model access](azure-installation.md#claude-model-access). |
+| **Google Cloud** | Vertex AI | Enable the Anthropic Claude models in Vertex AI Model Garden, once per project. See [Google Cloud: Claude model access](gcp-installation.md#claude-model-access). |
+
+If a requirement is missing, the deployment still completes and you can sign in, but no LLM provider is created. See [If your portal has no LLM after deploying](#if-your-portal-has-no-llm-after-deploying).
 
 ***
 
 ## Deploy your portal
 
-Open **Cloud Deploys** in the DevKit menu and start a new deployment. The wizard takes you through these steps in order. The numbered steps across the top show your progress.
+Open **Settings > Cloud Setup** and start a new deployment. The wizard takes you through these steps in order. The numbered steps across the top show your progress. The steps are the same on every cloud, except that Google Cloud has no **Cluster add-ons** step, so its later steps are numbered one lower.
 
 | Step | What you do |
 | --- | --- |
-| **1. Cloud** | Choose **Amazon Web Services**. Azure and Google Cloud are disabled and marked **Coming soon**. |
-| **2. Provider** | Choose one of the AWS providers attached to your workspace. The wizard connects to the account and shows the account ID. If none is listed, add a provider, then refresh. |
-| **3. Deployment** | Enter a **Deployment name**, an optional description and the **AWS region**. Everything is created in that region. |
-| **4. Network** | Create a new VPC (recommended) or use an existing one. |
-| **5. Cluster** | Create a new EKS cluster (recommended) or use an existing one. Set the Kubernetes version, worker instance type and node counts. |
-| **6. Storage** | Create or reuse an EFS file system and S3 bucket. |
+| **1. Cloud** | Choose **Amazon Web Services**, **Microsoft Azure** or **Google Cloud**. |
+| **2. Provider** | Choose one of the providers for that cloud attached to your workspace. The wizard connects to the account and shows the account, subscription or project ID. If none is listed, add a provider, then refresh. |
+| **3. Deployment** | Enter a **Deployment name**, an optional description and the **region**. Everything is created in that region. |
+| **4. Network** | Create a new network (recommended) or use an existing one: a VPC on AWS and Google Cloud, or a resource group, virtual network and Application Gateway on Azure. On Azure you also enter your TLS certificate here. |
+| **5. Cluster** | Create a new Kubernetes cluster (recommended: EKS, AKS or GKE) or use an existing one. Set the Kubernetes version, node size and node counts. |
+| **6. Storage** | Create or reuse the shared file storage and object storage: EFS and S3 on AWS, Azure Files on Azure, Filestore and Cloud Storage on Google Cloud. |
 | **7. DNS & certificate** | Enter the portal URL and terminal URL, and choose how DNS and the HTTPS certificate are handled. |
-| **8. Cluster add-ons** | Install the add-ons the portal needs, or confirm that your cluster already has them. |
-| **9. Helpdesk** | Choose how the first admin signs in and list the admin emails. |
+| **8. Cluster add-ons** | AWS and Azure only. Install the add-ons the portal needs, or confirm that your cluster already has them. |
+| **9. Helpdesk** | Choose how the first admin signs in and list the admin emails. On Azure, also enter your organization's details for Claude. |
 | **10. License** | Get a license for your portal's URL automatically, or paste one. |
 | **11. Review** | Check every answer, then save. |
 
-<figure><img src="../../.gitbook/assets/cloud-deploys-wizard-cloud.png" alt="Cloud Deploys wizard, step 1 of 11, with Amazon Web Services selected and Microsoft Azure and Google Cloud marked Coming soon"><figcaption><p>Step 1: choose the cloud. Only AWS is available today.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/cloud-deploys-wizard-cloud.png" alt="Cloud Setup wizard, step 1 of 11, with Amazon Web Services, Google Cloud and Microsoft Azure to choose from"><figcaption><p>Step 1: choose the cloud.</p></figcaption></figure>
 
-If no AWS provider is attached to your workspace yet, the **Provider** step asks you to connect one first. Choose **Open Providers**, add the provider, then choose **Refresh**.
+If no provider for your cloud is attached to your workspace yet, the **Provider** step asks you to connect one first. Choose **Open Providers**, add the provider, then choose **Refresh**.
 
-<figure><img src="../../.gitbook/assets/cloud-deploys-wizard-provider.png" alt="Cloud Deploys wizard, step 2 of 11, showing Connect an AWS account first with Open Providers and Refresh buttons"><figcaption><p>Step 2 before a provider is connected.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/cloud-deploys-wizard-provider.png" alt="Cloud Setup wizard, step 2 of 11, showing Connect an AWS account first with Open Providers and Refresh buttons"><figcaption><p>Step 2 on AWS before a provider is connected.</p></figcaption></figure>
 
 {% hint style="info" %}
 The deployment name must be 3 to 32 characters: lowercase letters, digits and dashes, starting with a letter. It names your Terraform state and your license environment, so it **cannot be changed later**.
 {% endhint %}
 
-Each step with an existing-resource option shows a dropdown of what Cloud Deploys finds in your account. See [Use your existing network or cluster](#use-your-existing-network-or-cluster).
+Each step with an existing-resource option shows a dropdown of what Cloud Setup finds in your account. See [Use your existing network or cluster](#use-your-existing-network-or-cluster).
 
 ### DNS and certificate
 
@@ -68,9 +91,9 @@ You choose one of three modes on the **DNS & certificate** step:
 
 | Mode | What happens |
 | --- | --- |
-| **Route 53 (automatic)** | You pick a hosted zone. Cloud Deploys creates the certificate and its validation records, and creates the portal's DNS records for you. The portal URL must sit inside the zone you pick. |
+| **Route 53 (automatic)** | You pick a hosted zone. Cloud Setup creates the certificate and its validation records, and creates the portal's DNS records for you. The portal URL must sit inside the zone you pick. |
 | **Use an existing certificate** | You pick an ACM certificate that covers both hostnames. Nothing is created in DNS. After the deploy you create the final DNS records yourself. |
-| **I'll use a different DNS provider** | Cloud Deploys creates the certificate only. You add the validation records and the final records at your DNS provider. |
+| **I'll use a different DNS provider** | Cloud Setup creates the certificate only. You add the validation records and the final records at your DNS provider. |
 
 With a different DNS provider, the deployment pauses after the infrastructure is created. It shows the validation records to add, then waits for you to confirm. Validation usually takes a few minutes and can take up to 45.
 
@@ -86,7 +109,7 @@ Use **Admin emails** to list everyone who should get full administrative access.
 
 ### Review the plan
 
-After you save, Cloud Deploys works out what it will create and shows it to you first. **Nothing changes in your account until you approve.** The deployment runs in two stages, and each has its own plan:
+After you save, Cloud Setup works out what it will create and shows it to you first. **Nothing changes in your account until you approve.** The deployment runs in two stages, and each has its own plan:
 
 1. **Infrastructure plan.** The network, cluster, storage, certificate and DNS. Review it, then choose **Deploy infrastructure**.
 2. **Application plan.** The add-ons and the portal itself, installed on your cluster. Review it, then choose **Deploy Helpdesk**.
@@ -105,7 +128,7 @@ If a run fails, the page shows what went wrong and nothing else happens until yo
 
 ## What gets created
 
-With the recommended options, Cloud Deploys creates these resources in your account:
+With the recommended options, Cloud Setup creates these resources in your account:
 
 | Resource | Purpose |
 | --- | --- |
@@ -125,9 +148,9 @@ The state bucket is private, versioned and encrypted. It also stores the details
 
 ## Use your existing network or cluster
 
-Each infrastructure step offers an option to use something you already have instead of creating it: a VPC, an EKS cluster, an EFS file system, an S3 bucket, or the cluster add-ons. Resources you adopt are **used as-is and never modified**.
+Each infrastructure step offers an option to use something you already have instead of creating it, such as a VPC, a Kubernetes cluster, file storage, a bucket or the cluster add-ons. Your cloud's page lists what it can adopt. Resources you adopt are **used as-is and never modified**.
 
-Cloud Deploys checks an adopted resource before it plans. A failed check blocks you with an explanation and a **Re-check** button. Some checks only warn.
+Cloud Setup checks an adopted resource before it plans. A failed check blocks you with an explanation and a **Re-check** button. Some checks only warn.
 
 | Resource | What is checked |
 | --- | --- |
@@ -142,11 +165,26 @@ Cloud Deploys checks an adopted resource before it plans. A failed check blocks 
 
 Each deployment records its details in the state bucket in your own account. That means you can manage it again after a DevKit reset, or from a colleague's DevKit.
 
-1. Open **Cloud Deploys**. Under **Found in your cloud**, the DevKit lists deployments it finds in the accounts of your connected providers. Choose **Scan again** to refresh the list.
+1. Open **Cloud Setup**. Under **Found in your cloud**, the DevKit lists deployments it finds in the accounts of your connected providers. Choose **Scan again** to refresh the list.
 2. Choose **Manage** next to the deployment.
-3. Choose **Check for changes**. Cloud Deploys compares what is running with what the deployment describes. Nothing changes until you approve.
+3. Choose **Check for changes**. Cloud Setup compares what is running with what the deployment describes. Nothing changes until you approve.
 
 Taking over does not register a new license. To stop managing a deployment from this DevKit without touching your cloud, choose **Stop managing**. To remove the infrastructure, choose **Destroy**.
+
+***
+
+## If your portal has no LLM after deploying
+
+When the portal comes up, a one-time setup step creates the agent, LLM provider, models, starter persona and workspace. If your cloud refuses the Claude models, that step still creates everything else and skips the LLM provider. Its log names the cause and the fix:
+
+| Message in the setup log | Cloud | Fix |
+| --- | --- | --- |
+| `Azure deploys Claude only with the organization that will use it` | Azure | Enter your organization name, industry and country on the Helpdesk step of Cloud Setup. See [Azure: Claude model access](azure-installation.md#claude-model-access). |
+| `Anthropic models are not available to this Azure subscription` | Azure | Your subscription can't deploy Anthropic models, or has no Claude quota in the region. See [Azure: Claude model access](azure-installation.md#claude-model-access). |
+| `Claude is not enabled in Vertex AI Model Garden for project ...` | Google Cloud | Enable the models in Model Garden. See [Google Cloud: Claude model access](gcp-installation.md#claude-model-access). |
+| `Vertex AI refused Claude for project ...` | Google Cloud | Enable the models in Model Garden, and check that the Vertex service account has the Vertex AI User role. See [Google Cloud: Claude model access](gcp-installation.md#claude-model-access). |
+
+After you fix the cause, add the LLM provider and models yourself under **AI Admin**, or ask your DuploCloud contact to re-run the setup step.
 
 ***
 
