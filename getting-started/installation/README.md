@@ -8,8 +8,6 @@ Cloud Setup is a free agent from the [Agent Marketplace](../marketplace.md) that
 
 Most problems come from a missing prerequisite, so read [What you need first](#what-you-need-first) and your cloud's page before you start.
 
-DuploCloud may also deploy the portal for you, case by case. If you would rather not run the wizard yourself, ask your DuploCloud contact.
-
 If you already run Kubernetes and want to install the portal with Helm yourself, use the [Systems Integrator Installation Guide](systems-integrator-installation-guide.md) instead.
 
 ***
