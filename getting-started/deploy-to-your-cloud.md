@@ -29,10 +29,10 @@ Activate agents from the Marketplace in your new portal, or deploy the agents yo
 {% hint style="info" %}
 **Prefer Terraform or Helm?** Install the portal yourself:
 
-* AWS: [terraform-aws-helpdesk](https://github.com/duplocloud/terraform-aws-helpdesk)
-* Azure: [helpdesk-deployer-azure](https://github.com/duplocloud-internal/helpdesk-deployer-azure)
-* GCP: [helpdesk-gcp](https://github.com/duplocloud/helpdesk-gcp)
-* Any Kubernetes cluster, with the Helm chart: [Systems Integrator Installation Guide](installation/systems-integrator-installation-guide.md)
+* AWS: [duplo-ai-aws-terraform](https://github.com/duplocloud/duplo-ai-aws-terraform)
+* Azure: [duplo-ai-azure-terraform](https://github.com/duplocloud/duplo-ai-azure-terraform)
+* GCP: [duplo-ai-gcp-terraform](https://github.com/duplocloud/duplo-ai-gcp-terraform)
+* Any Kubernetes cluster, with the Helm chart: [duplo-ai-helm](https://github.com/duplocloud/duplo-ai-helm)
 
 DuploCloud may also deploy the portal for you, case by case. Ask your DuploCloud contact.
 {% endhint %}
