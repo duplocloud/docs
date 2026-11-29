@@ -103,7 +103,7 @@
 
 * [Deploy to Your Cloud](getting-started/deploy-to-your-cloud.md)
 * [Create an Environment](getting-started/create-an-environment.md)
-* [Cloud Deployment Agent](getting-started/installation/README.md)
+* [Cloud Setup](getting-started/installation/README.md)
   * [AWS](getting-started/installation/aws-installation.md)
   * [Azure](getting-started/installation/azure-installation.md)
   * [GCP](getting-started/installation/gcp-installation.md)

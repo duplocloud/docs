@@ -17,7 +17,7 @@ This page covers which license you need, how to get one, the ways to apply it, a
 | License | What it is for | Who issues it | What ties it to you |
 | --- | --- | --- | --- |
 | **Trial** | Running the DevKit locally to build and try agents | Requested automatically by the DevKit the first time you run it | Your email address. It is not tied to a host. |
-| **Free-tier environment** | Running your own portal in your own cloud account, without a sales conversation | Created by you in the [DuploCloud Console](https://console.duplocloud.com), or automatically by Cloud Deploys | The portal's hostname, for example `helpdesk.example.com` |
+| **Free-tier environment** | Running your own portal in your own cloud account, without a sales conversation | Created by you in the [DuploCloud Console](https://console.duplocloud.com), or automatically by Cloud Setup | The portal's hostname, for example `helpdesk.example.com` |
 | **Customer** | Production deployments for DuploCloud customers | DuploCloud, through your account team | The portal's hostname (one license per environment) |
 
 Trial and free-tier licenses have limits on users, workspaces, providers and agents. The exact limits are set by DuploCloud and can change, so check the License tab (or your license in the Console) for the values that apply to you. A free-tier company can have one cloud environment. Customer licenses are normally unlimited.
@@ -50,10 +50,10 @@ A portal running in your own cloud account needs an **environment license** boun
 You can get an environment license in two ways:
 
 * **From the Console.** Sign in to the [DuploCloud Console](https://console.duplocloud.com), open **Environments**, and click **Add environment**. Enter a name and the URL your portal will run at. On the free tier the environment and its license are created together; open the environment's license to copy the token. Then supply it to your portal (see [Ways to apply a license](#ways-to-apply-a-license)).
-* **Automatically, with Cloud Deploys.** When you deploy your portal from the DevKit with Cloud Deploys, it registers the environment with the Console for you, using your DevKit license as proof of who you are, and installs the environment license into the new portal. See [Deploy Your Portal to Your Cloud](installation/README.md).
+* **Automatically, with Cloud Setup.** When you deploy your portal from the DevKit with Cloud Setup, it registers the environment with the Console for you, using your DevKit license as proof of who you are, and installs the environment license into the new portal. See [Deploy Your Portal to Your Cloud](installation/README.md).
 
 {% hint style="info" %}
-Cloud Deploys is in preview.
+Cloud Setup is in preview.
 {% endhint %}
 
 The hostname is locked once a license is issued for it. If you need to move your portal to a different URL, contact DuploCloud for a re-issued license.
