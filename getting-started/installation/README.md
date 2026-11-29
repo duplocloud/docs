@@ -179,9 +179,10 @@ When the portal comes up, a one-time setup step creates the agent, LLM provider,
 
 | Message in the setup log | Cloud | Fix |
 | --- | --- | --- |
-| `Azure deploys Claude only with the organization that will use it` | Azure | Provide your organization details. See [Azure: Claude model access](azure-installation.md#claude-model-access). |
+| `Azure deploys Claude only with the organization that will use it` | Azure | Enter your organization name, industry and country on the Helpdesk step of Cloud Setup. See [Azure: Claude model access](azure-installation.md#claude-model-access). |
 | `Anthropic models are not available to this Azure subscription` | Azure | Your subscription can't deploy Anthropic models, or has no Claude quota in the region. See [Azure: Claude model access](azure-installation.md#claude-model-access). |
 | `Claude is not enabled in Vertex AI Model Garden for project ...` | Google Cloud | Enable the models in Model Garden. See [Google Cloud: Claude model access](gcp-installation.md#claude-model-access). |
+| `Vertex AI refused Claude for project ...` | Google Cloud | Enable the models in Model Garden, and check that the Vertex service account has the Vertex AI User role. See [Google Cloud: Claude model access](gcp-installation.md#claude-model-access). |
 
 After you fix the cause, add the LLM provider and models yourself under **AI Admin**, or ask your DuploCloud contact to re-run the setup step.
 

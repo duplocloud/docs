@@ -37,8 +37,8 @@ Before Microsoft deploys an Anthropic model, it needs three things:
 | **An eligible subscription** | Anthropic models are offered through the Azure Marketplace. Some subscription types, such as some free-trial and sponsored subscriptions, can't deploy them. |
 | **Claude quota** | Each model needs quota in the Foundry region, measured in thousands of tokens per minute. The portal asks for 80 for Sonnet and Haiku and 40 for Opus, the standard quota, and uses less if that's all you have. Check it in the Foundry portal under **Quotas**, or with `az cognitiveservices usage list -l <region>`. |
 
-{% hint style="warning" %}
-**Draft:** how you provide your organization's details in the Cloud Setup wizard is being finalized. Until then, Azure deployments come up without an LLM provider, and the setup log says `Azure deploys Claude only with the organization that will use it`.
+{% hint style="info" %}
+Enter your organization's details on the **Helpdesk** step of the Cloud Setup wizard (**Organization name**, **Industry**, **Country**). They are sent only to Microsoft, with the model deployments. The fields aren't shown if you enter your own Foundry endpoint.
 {% endhint %}
 
 The Foundry account is created in your deployment's region if it offers Claude (East US 2, West US 3 and Sweden Central do), and otherwise in East US 2.
