@@ -142,6 +142,7 @@
 * [Personas](armor/personas.md)
 * [Duplo Agent](armor/agents/README.md)
 * [Workspaces](armor/workspaces.md)
+* [Knowledge Base](armor/knowledge-base.md)
 * [Projects](armor/projects.md)
 * [HelpDesk](armor/helpdesk/README.md)
   * [Audit Trail](armor/helpdesk/audit-trail.md)
