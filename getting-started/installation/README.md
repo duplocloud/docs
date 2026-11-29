@@ -73,6 +73,8 @@ Open **Settings > Cloud Setup** and start a new deployment. The wizard takes you
 | **10. License** | Get a license for your portal's URL automatically, or paste one. |
 | **11. Review** | Check every answer, then save. |
 
+<figure><img src="../../.gitbook/assets/cloud-deploys-wizard-cloud.png" alt="Cloud Setup wizard, step 1 of 11, with Amazon Web Services, Google Cloud and Microsoft Azure to choose from"><figcaption><p>Step 1: choose the cloud.</p></figcaption></figure>
+
 If no provider for your cloud is attached to your workspace yet, the **Provider** step asks you to connect one first. Choose **Open Providers**, add the provider, then choose **Refresh**.
 
 <figure><img src="../../.gitbook/assets/cloud-deploys-wizard-provider.png" alt="Cloud Setup wizard, step 2 of 11, showing Connect an AWS account first with Open Providers and Refresh buttons"><figcaption><p>Step 2 on AWS before a provider is connected.</p></figcaption></figure>
