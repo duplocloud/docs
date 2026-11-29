@@ -12,7 +12,7 @@ Before using the Infrastructure Agent, you need to install DuploCloud in your cl
 {% step %}
 ### Install DuploCloud on AWS
 
-Use Cloud Deploys in the DevKit to deploy your own DuploCloud portal into your AWS account.
+Use Cloud Setup in the DevKit to deploy your own DuploCloud portal into your AWS account.
 
 {% content-ref url="../../getting-started/installation/README.md" %}
 [Deploy Your Portal to Your Cloud](../../getting-started/installation/README.md)
