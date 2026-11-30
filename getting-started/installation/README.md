@@ -45,7 +45,7 @@ Your new portal is ready to work tickets as soon as it is deployed. Cloud Setup 
 
 | Cloud | AI service | What you need to do |
 | --- | --- | --- |
-| **AWS** | Amazon Bedrock | Submit Anthropic's first-time use case form in the Bedrock console, once per AWS account. See [AWS: Claude model access](aws-installation.md#claude-model-access). |
+| **AWS** | Amazon Bedrock | Anthropic requires your company's name, website and industry once per AWS account. Enter them on the Helpdesk step and Cloud Setup submits them to AWS. See [AWS: Claude model access](aws-installation.md#claude-model-access). |
 | **Azure** | Microsoft Foundry | Microsoft requires your organization's name, industry and country before it deploys an Anthropic model, and your subscription needs Claude quota. See [Azure: Claude model access](azure-installation.md#claude-model-access). |
 | **Google Cloud** | Vertex AI | Enable the Anthropic Claude models in Vertex AI Model Garden, once per project. See [Google Cloud: Claude model access](gcp-installation.md#claude-model-access). |
 
