@@ -10,7 +10,7 @@ Using the Agent Framework ARMOR turns into a fully featured DevOps platform with
 
 ## From Runtime to Application
 
-In the previous section, we learned about ARMOR — the multiplayer agent runtime with ticketing, connectors, intelligence, workspaces, RBAC, projects, analytics, and cost management. This is the first module of the product and serves a vast set of use cases by itself. Teams use it to troubleshoot incidents through tickets, execute complex initiatives through projects, build dashboards through tokenless analytics, and collaborate across roles in shared workspaces.
+[The Three-Layer Architecture](the-three-layer-architecture.md) introduced ARMOR — the multiplayer agent runtime with ticketing, connectors, intelligence, workspaces, RBAC, projects, analytics, and cost management. This is the first module of the product and serves a vast set of use cases by itself. Teams use it to troubleshoot incidents through tickets, execute complex initiatives through projects, build dashboards through tokenless analytics, and collaborate across roles in shared workspaces.
 
 But as teams use ARMOR heavily for DevOps, a pattern emerges. Users’ needs are highly repetitive workflows: deploying applications to a cluster, provisioning a new VPC, troubleshooting pod crashes, setting up CI/CD pipelines, running compliance scans. The work follows the same structure every time.
 

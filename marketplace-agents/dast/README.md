@@ -61,4 +61,4 @@ After you activate it, DAST appears in the left menu under **Security → DAST (
 | [Permissions and Safety](permissions-and-safety.md) | What DAST can read and change, what traffic each scan type sends, and what read-only, regular and admin users can do. |
 | [Troubleshooting and FAQ](troubleshooting.md) | Error messages, other common problems, and answers to frequent questions. |
 
-New to DAST? [Quick Start Step 2: Try a Marketplace Agent](../../getting-started/try-a-marketplace-agent.md) walks through a first baseline scan.
+New to DAST? [Quick Start Step 3: Try a Marketplace Agent](../../getting-started/try-a-marketplace-agent.md) walks through a first baseline scan.

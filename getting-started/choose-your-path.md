@@ -1,10 +1,10 @@
 ---
-description: Install the DevKit, try a ready-made agent, then build your own. Start here.
+description: Install the DevKit, connect a provider, try a ready-made agent, then build your own. Start here.
 ---
 
 # Quick Start
 
-The Quick Start takes you from nothing to a working agent in three steps. Most people only need this section.
+The Quick Start takes you from nothing to a working agent in four steps. Most people only need this section.
 
 {% stepper %}
 {% step %}
@@ -14,9 +14,15 @@ The DevKit runs the whole DuploCloud platform on your own machine. You connect a
 {% endstep %}
 
 {% step %}
+## Add providers and validate access
+
+Connect a cloud account or another system as a provider, give the agent a scope on it, and open your first ticket to check what the agent can reach. See [Add Providers and Validate Access](add-providers-and-validate-access.md).
+{% endstep %}
+
+{% step %}
 ## Install an agent
 
-Activate a ready-made agent from the Agent Marketplace, connect it to your cloud account, and see its results. See [Try a Marketplace Agent](try-a-marketplace-agent.md).
+Activate a ready-made agent from the Agent Marketplace, point it at what it works on, and see its results. See [Try a Marketplace Agent](try-a-marketplace-agent.md).
 {% endstep %}
 
 {% step %}
