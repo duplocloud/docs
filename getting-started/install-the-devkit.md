@@ -48,7 +48,7 @@ Stopping the DevKit keeps your data. Some reset commands delete the volumes but 
 
 ## Where to go next
 
-**Next step in the Quick Start:** [Try a Marketplace Agent](try-a-marketplace-agent.md).
+**Next step in the Quick Start:** [Add Providers and Validate Access](add-providers-and-validate-access.md).
 
 To connect your accounts and build in the DevKit:
 

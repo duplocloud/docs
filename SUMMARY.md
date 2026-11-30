@@ -8,8 +8,9 @@
 
 * [Quick Start](getting-started/choose-your-path.md)
 * [Step 1: Install the DevKit](getting-started/install-the-devkit.md)
-* [Step 2: Try a Marketplace Agent](getting-started/try-a-marketplace-agent.md)
-* [Step 3: Build Your Own Agent](getting-started/build-your-own-agent/README.md)
+* [Step 2: Add Providers and Validate Access](getting-started/add-providers-and-validate-access.md)
+* [Step 3: Try a Marketplace Agent](getting-started/try-a-marketplace-agent.md)
+* [Step 4: Build Your Own Agent](getting-started/build-your-own-agent/README.md)
   * [AWS](getting-started/build-your-own-agent/aws.md)
   * [Azure](getting-started/build-your-own-agent/azure.md)
   * [GCP](getting-started/build-your-own-agent/gcp.md)
@@ -113,6 +114,8 @@
 
 ## Concepts
 
+* [The Three-Layer Architecture](introduction/the-three-layer-architecture.md)
+* [The Agent Framework](introduction/the-extension-framework.md)
 * [Providers](armor/providers/README.md)
   * [User-Level Credentials](armor/providers/user-level-credentials.md)
   * [Connecting Providers](getting-started/integrating-providers/README.md)

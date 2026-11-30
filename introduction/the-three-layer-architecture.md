@@ -10,9 +10,9 @@ An extensible AI-native platform purpose-built for multiplayer enterprise Devops
 
 ## Introduction
 
-Chapter 1 identified twelve capabilities that enterprise DevOps demands from AI — multiplayer sessions, centralized context, RBAC, determinism, cost management, and more. It showed why three waves of AI tooling failed to deliver them, and why personalized and managed agents, while transformative for individuals, are architecturally single-player.
+Enterprise DevOps demands twelve capabilities from AI — multiplayer sessions, centralized context, RBAC, determinism, cost management, and more. Three waves of AI tooling failed to deliver them, and personalized and managed agents, while transformative for individuals, are architecturally single-player.
 
-This chapter introduces the product that closes the gap. The Architecture is a three-layer architecture purpose-built for multiplayer enterprise operations.
+This page introduces the product that closes the gap: a three-layer architecture purpose-built for multiplayer enterprise operations.
 
 ### Three Layers. One Platform.
 
@@ -22,7 +22,7 @@ This chapter introduces the product that closes the gap. The Architecture is a t
 
 <table data-header-hidden><thead><tr><th width="40"></th><th></th></tr></thead><tbody><tr><td></td><td><p><mark style="color:$warning;">LAYER 3 — STUDIO</mark></p><p><strong>Developer Experience &#x26; Hosting</strong> </p><p>Imagine Replit for DevOps. With DuploCloud Studio Operators can build and deploy their automation platform in hours. Open a web interface or launch Claude Code with the DuploCloud plugin. Define your policy model, write skills, connect providers, configure workspaces, onboard users. Hosted by DuploCloud or self-hosted on your own Kubernetes infrastructure.</p></td></tr></tbody></table>
 
-This chapter focuses on <mark style="color:$warning;">**ARMOR**</mark> — the foundational runtime that makes everything above it possible. Agents and Studio are covered in subsequent chapters.
+This page focuses on <mark style="color:$warning;">**ARMOR**</mark> — the foundational runtime that makes everything above it possible. For how agents are built on top of it, see [The Agent Framework](the-extension-framework.md). To start building with Studio, see [Install the DevKit](../getting-started/install-the-devkit.md).
 
 ![](<../.gitbook/assets/image copy.png>)
 
