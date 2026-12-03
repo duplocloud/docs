@@ -16,6 +16,7 @@ These agents are built by DuploCloud and published in the [Agent Marketplace](ht
 | [GitHub CI/CD Workflows](github-ci-cd-workflows/README.md) | Starts, approves and follows GitHub Actions workflow runs from DuploCloud. |
 | [Instance Scheduler](instance-scheduler/README.md) | Stop and start EC2 and RDS on a schedule, and stop paying for idle resources. |
 | [Kubernetes Upgrader](kubernetes-upgrade/README.md) | Upgrade Kubernetes clusters with a plan you approve first. |
+| [CVE Patch Agent](cve-agent/README.md) | Find the CVEs in the images your code builds, and get them fixed in pull requests you review. |
 | [Cloud Setup](../getting-started/installation/README.md) | Deploy your own DuploCloud portal in your AWS, Azure or Google Cloud account, ready to work its first ticket. |
 | [Infrastructure Agent](../aws-extension/aws-extension/README.md) | Provisions, operates and troubleshoots infrastructure on AWS, Azure and Oracle Cloud, from networks and Kubernetes clusters to workloads and databases. Google Cloud is coming soon. |
 
