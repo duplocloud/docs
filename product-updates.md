@@ -8,7 +8,48 @@ description: New features and changes to DuploCloud, newest first.
 
 ---
 
-**1.** `Feature` — **Contact Us Agent Status**
+**1.** `Feature` — **Rebuilt Agent Marketplace**
+
+The Agent Marketplace has been rebuilt, and the left nav is now grouped by agent.
+- Each agent shows its version history and where it will sit in your nav
+- Choose an agent's place by dragging it in a nav tree, set separately for AI DevOps and AI Admin
+- Agents that are already active, like the Infrastructure Agent, show as active
+
+Changes in: `Frontend` `Backend`
+
+---
+
+**2.** `Feature` — **Agent Setup Wizard**
+
+A new wizard walks you through setting up an agent right after you install it.
+- Picks up where the install left off, with a setup prompt and its own nav entry
+- A connections kit gathers the providers the agent needs, with a workspace selector
+
+Changes in: `Frontend`
+
+---
+
+**3.** `Feature` — **Agent Dependencies and Paid Add-ons**
+
+Agents can now declare the other agents they depend on, and offer paid add-ons inside the agent.
+- Dependencies are shown before you activate
+- Add-ons can be bought from within the agent in AI Studio
+
+Changes in: `Backend` `Frontend`
+
+---
+
+**4.** `Feature` — **Activate Agents Through the DuploCloud Console**
+
+Free agents can now be activated through the DuploCloud console, which then returns you to your portal.
+- Agent cards show a one-line tagline
+- License-limit refusals show who to contact in sales
+
+Changes in: `Frontend` `Backend`
+
+---
+
+**5.** `Feature` — **Contact Us Agent Status**
 
 Agents that are still in a lead-capture stage now show a Contact us link in place of Activate, Purchase, or Install.
 - Applies everywhere the agent appears: card, spotlight, recommended list, agent page, and as another agent's dependency
@@ -19,7 +60,7 @@ Changes in: `Frontend` `Backend`
 
 ---
 
-**2.** `Feature` — **Automatic Removal of Unlicensed Agents**
+**6.** `Feature` — **Automatic Removal of Unlicensed Agents**
 
 When an agent entitlement ends, the agent is now removed from the HelpDesk portal automatically.
 - Covers expired, cancelled, payment-failed, and staff-removed entitlements
@@ -29,18 +70,27 @@ Changes in: `Helm` `Backend`
 
 ---
 
-**3.** `Enhancement` — **Audit Request ID in Slack Notification Threads**
+**7.** `Enhancement` — **Extensions Are Now Agents**
 
-Notification event threads in Slack now include the audit `request_id` of the request that emitted the event.
-- Paste it straight into the Audit Trail's Request ID filter to find the related entries
-- Shown alongside the event's own ID
-- Agent-related audit entries now show the agent action instead of a generic extension load or delete
+"Extension" is now "Agent" across the portal, Agent Studio, and the platform skills.
+- Audit Trail entries show the agent action instead of a generic extension load or delete
+- Agent updates appear as an "Agent updated" notice and apply in the background
 
-Changes in: `Backend`
+Changes in: `Frontend` `Backend` `Agent`
 
 ---
 
-**4.** `Enhancement` — **Simpler Cloud Setup Agent**
+**8.** `Feature` — **Get Started Page**
+
+Standalone installs now land on a Get Started page.
+- Links to Cloud Setup and to the Terraform and Helm repositories
+- Shown whenever only the default agents are installed
+
+Changes in: `Frontend`
+
+---
+
+**9.** `Enhancement` — **Simpler Cloud Setup Agent**
 
 The Cloud Setup Agent is back under Settings, and it installs the 1.0.0 chart by default on AWS, Azure, and GCP.
 - The Helm chart version field is now under Advanced, since the default never needs changing
@@ -50,13 +100,150 @@ Changes in: `Frontend` `Agent`
 
 ---
 
-**5.** `Enhancement` — **Security Hardening: 1.0.0 Images**
+**10.** `Feature` — **Duplo Login**
 
-The 1.0.0 release clears the critical and high vulnerabilities found in the December 1 image scan.
+The portal now has built-in username and password sign-in, alongside your identity providers.
+- Admins manage login providers, including Okta and Keycloak, from Identity Providers
+- Reset Password sits on the Edit User card, and the password rules show the minimum in effect
+
+Changes in: `Backend` `Frontend`
+
+---
+
+**11.** `Feature` — **OAuth for MCP Servers**
+
+MCP servers that use OAuth can now be connected and kept authorized.
+- When a server needs authorization, the ticket shows a Connect prompt
+- Expired tokens are refreshed without ending the agent's turn
+- OAuth settings can be overridden per server
+
+Changes in: `Backend` `Frontend` `Agent`
+
+---
+
+**12.** `Feature` — **Ask AI Docs Q&A**
+
+Ask questions about DuploCloud docs from the help desk, with files attached.
+- Answers come from the current product docs only
+- Extensions can open the help desk directly
+
+Changes in: `Backend` `Frontend` `Agent`
+
+---
+
+**13.** `Enhancement` — **My Tickets and Ticket Renaming**
+
+The ticket list has a My tickets view, and tickets can be renamed.
+- My tickets shows the tickets you created
+- Edit a ticket's title after it's created
+
+Changes in: `Backend` `Frontend`
+
+---
+
+**14.** `Feature` — **Kubernetes Explorer**
+
+A new Kubernetes explorer lets you browse cluster resources in one place.
+- Kubernetes Secret values can be viewed in the Data tab
+
+Changes in: `Frontend` `Backend`
+
+---
+
+**15.** `Enhancement` — **Clone Permission Sets**
+
+Permission sets can be cloned as a starting point for a new one.
+
+Changes in: `Frontend`
+
+---
+
+**16.** `Enhancement` — **Admin Navigation Reorganized**
+
+The admin left nav has been reorganized again, and is wider so long agent names wrap.
+- Infra Provisioning is now Infrastructure
+
+Changes in: `Frontend`
+
+---
+
+**17.** `Feature` — **SSH Toggle per Resource Group**
+
+SSH access to EC2 hosts can now be switched on or off for each resource group.
+
+Changes in: `Backend` `Frontend`
+
+---
+
+**18.** `Feature` — **Amazon MQ Configuration Revisions**
+
+View and edit the configuration revisions of Amazon MQ brokers.
+
+Changes in: `Backend` `Frontend`
+
+---
+
+**19.** `Enhancement` — **Agent Settings per Project, Workspace, or System**
+
+Guardrail and memory settings can now be set at the project, workspace, or system level.
+
+Changes in: `Backend`
+
+---
+
+**20.** `Enhancement` — **Audit Trail Filters and Coverage**
+
+The Audit Trail can now be filtered by HTTP method, and records each request's final status.
+- Optional auditing of read (GET) requests
+- Slack notification threads include the audit request ID, so you can paste it into the Request ID filter
+
+Changes in: `Backend` `Frontend`
+
+---
+
+**21.** `Enhancement` — **Sonnet 5.5 as the Default Agent Model**
+
+New tickets default to Sonnet 5.5, and ticket titles are generated with the ticket's own model provider.
+
+Changes in: `Agent`
+
+---
+
+**22.** `Enhancement` — **Network Egress Allow-All Option**
+
+A Global-only setting allows all egress while still logging and refusing malformed hosts.
+
+Changes in: `Backend` `Agent`
+
+---
+
+**23.** `Enhancement` — **Security Hardening: 1.0.0**
+
+The release images and the agent runtime are hardened further.
 - No patchable critical vulnerabilities remain in the release images
-- One critical and twelve high vulnerabilities fixed since 0.2.25
+- Credentials and tokens are redacted from logs
+- A ticket can no longer see or message another ticket's session, and platform secrets are kept out of the agent's shell
 
-Changes in: `Helm`
+Changes in: `Helm` `Backend` `Agent`
+
+---
+
+**24.** `Enhancement` — **Agent Toolchain Updates**
+
+The agent image now includes git-lfs, Terraform 1.17.1, and the .NET 10 SDK.
+- The extension SDK is published to nuget.org
+
+Changes in: `Agent` `Backend`
+
+---
+
+**25.** `Feature` — **OIDC Trusts for Workloads**
+
+External workloads, such as CI pipelines, can now exchange their own OIDC token for a DuploCloud token, so they don't need long-lived API tokens.
+- Admins set up trusts under Access Control, with conditions on which tokens are accepted
+- Dry-run a trust before relying on it, and review the tokens it has issued
+
+Changes in: `Backend` `Frontend`
 
 ---
 
@@ -197,6 +384,23 @@ The HelpDesk images clear their fixable critical and high vulnerabilities.
 - 20 critical vulnerabilities patched across the default image set; the rest wait on upstream fixes
 
 Changes in: `Helm`
+
+---
+
+**15.** `Enhancement` — **Faceted Filter Counts on the Ticket List**
+
+The counts next to each ticket filter now reflect the other filters you've applied, so you can see how many tickets each choice would return.
+
+Changes in: `Backend` `Frontend`
+
+---
+
+**16.** `Enhancement` — **Google Sign-In Through the OAuth Relay**
+
+Google sign-in can now go through DuploCloud's shared OAuth relay, ahead of Google's December 21, 2026 client-restriction deadline.
+- Switched on with system settings
+
+Changes in: `Backend`
 
 ---
 
