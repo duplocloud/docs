@@ -4,6 +4,218 @@ description: New features and changes to DuploCloud, newest first.
 
 # Product Updates
 
+## v1.0.0 — December 2, 2026
+
+---
+
+**1.** `Feature` — **Contact Us Agent Status**
+
+Agents that are still in a lead-capture stage now show a Contact us link in place of Activate, Purchase, or Install.
+- Applies everywhere the agent appears: card, spotlight, recommended list, agent page, and as another agent's dependency
+- Works on both the public and the in-product Marketplace
+- There's no way to reach checkout for these agents
+
+Changes in: `Frontend` `Backend`
+
+---
+
+**2.** `Feature` — **Automatic Removal of Unlicensed Agents**
+
+When an agent entitlement ends, the agent is now removed from the HelpDesk portal automatically.
+- Covers expired, cancelled, payment-failed, and staff-removed entitlements
+- Rolling out first on the `hdst-stable` channel
+
+Changes in: `Helm` `Backend`
+
+---
+
+**3.** `Enhancement` — **Audit Request ID in Slack Notification Threads**
+
+Notification event threads in Slack now include the audit `request_id` of the request that emitted the event.
+- Paste it straight into the Audit Trail's Request ID filter to find the related entries
+- Shown alongside the event's own ID
+- Agent-related audit entries now show the agent action instead of a generic extension load or delete
+
+Changes in: `Backend`
+
+---
+
+**4.** `Enhancement` — **Simpler Cloud Setup Agent**
+
+The Cloud Setup Agent is back under Settings, and it installs the 1.0.0 chart by default on AWS, Azure, and GCP.
+- The Helm chart version field is now under Advanced, since the default never needs changing
+- All three clouds' Terraform now targets the 1.0.0 chart line instead of 0.2.x
+
+Changes in: `Frontend` `Agent`
+
+---
+
+**5.** `Enhancement` — **Security Hardening: 1.0.0 Images**
+
+The 1.0.0 release clears the critical and high vulnerabilities found in the December 1 image scan.
+- No patchable critical vulnerabilities remain in the release images
+- One critical and twelve high vulnerabilities fixed since 0.2.25
+
+Changes in: `Helm`
+
+---
+
+## v0.2.25 — November 20, 2026
+
+---
+
+**1.** `Feature` — **Pin and Roll Back Extensions from the Available Tab**
+
+You can now pin an extension to a specific version, or roll it back, right from the Available tab.
+- No separate upgrade flow needed
+- Makes it quick to undo a bad upgrade
+
+Changes in: `Frontend` `Backend`
+
+---
+
+**2.** `Enhancement` — **File Uploads for Extension Requirements**
+
+The Requirements field on extension create and edit now accepts file uploads as well as typed text.
+
+Changes in: `Frontend`
+
+---
+
+**3.** `Feature` — **Network Egress Controls**
+
+Admins can now view and change the agent's network egress settings from System Settings.
+- The egress allowlist can be configured and inspected; it's no longer a fixed list
+- Enforcement is now opt-in, so upgrades don't silently block calls to external APIs or self-hosted tools like Grafana. Deployments that already turned it on keep it on.
+- The Agent Policies → Network Egress page shows whether enforcement is currently active
+
+Changes in: `Backend` `Frontend` `Agent`
+
+---
+
+**4.** `Enhancement` — **Audit Trail Usability**
+
+The Audit Trail is easier to browse and investigate.
+- Page through more rows instead of a small capped view
+- Click a row to open its full details; copy and view full API endpoint values
+- Clearer status column
+
+Changes in: `Frontend`
+
+---
+
+**5.** `Feature` — **Share Reports Across Workspaces**
+
+Reports can now be shared to other workspaces, not only within the workspace that created them.
+- Shared reports show who shared them and when
+
+Changes in: `Backend` `Frontend`
+
+---
+
+**6.** `Feature` — **Ticket Multi-Select and Bulk Actions**
+
+Tickets can be selected in bulk from the list page.
+- Bulk delete sits alongside the other bulk actions
+
+Changes in: `Frontend`
+
+---
+
+**7.** `Enhancement` — **Ticket Chat Improvements**
+
+Working with the agent in ticket chat is smoother.
+- Messages typed while the agent is busy are queued and sent automatically instead of being blocked
+- Attach files by dragging and dropping them
+- The chat scrolls smoothly as streamed agent responses arrive
+
+Changes in: `Frontend`
+
+---
+
+**8.** `Enhancement` — **Reorganized AI Admin Menu**
+
+The AI Admin menu is regrouped into six top-level groups so related settings are easier to find.
+- LLM providers have their own category
+- The Version page groups components more clearly and shows their versions more consistently
+
+Changes in: `Frontend`
+
+---
+
+**9.** `Feature` — **Namespace Filtering for Microservices and Kubernetes Resources**
+
+DevOps → Microservices and every Kubernetes resource view can now be filtered by namespace.
+
+Changes in: `Frontend`
+
+---
+
+**10.** `Feature` — **Manage PermissionSetGroup Membership**
+
+Admins can now add users to and remove them from a PermissionSetGroup directly.
+
+Changes in: `Backend` `Frontend`
+
+---
+
+**11.** `Enhancement` — **Editable Resource Names**
+
+Resource names can now be changed after creation.
+
+Changes in: `Backend` `Frontend`
+
+---
+
+**12.** `Enhancement` — **Security Hardening: Agent Sandbox**
+
+The sandbox that runs agent and skill commands is more tightly isolated.
+- Restricted outbound network access, and secrets are no longer exposed through environment variables
+- Workspace-level agent memories are isolated at the filesystem level
+- CLI configuration can no longer be viewed or modified by the user or agent
+
+Changes in: `Agent`
+
+---
+
+**13.** `Enhancement` — **Security Hardening: Credentials and Access Control**
+
+Several paths that could expose credentials or allow unintended access are closed.
+- RDS and ElastiCache responses now mask master passwords and auth tokens
+- Ticket titles are sanitized against script injection
+- Just-in-time Kubernetes access requests now go through the same access-control check as other endpoints
+
+Changes in: `Backend` `Frontend` `Agent`
+
+---
+
+**14.** `Enhancement` — **Security Hardening: Container Images**
+
+The HelpDesk images clear their fixable critical and high vulnerabilities.
+- HelpDesk MongoDB moves to a hardened MongoDB 8 image; existing data is migrated during the upgrade
+- The portal runs on nginx 1.30.7
+- 20 critical vulnerabilities patched across the default image set; the rest wait on upstream fixes
+
+Changes in: `Helm`
+
+---
+
+## v0.2.24-hotfix.3 — November 5, 2026
+
+---
+
+Bug-fix and security release. Admins can now set the allowed SSO proxy redirect URLs from workspace or system settings. That unblocks login for deployments with a proxy in front of their SSO provider. This release also patches the MongoDB images against CVE-2026-111497 (existing data untouched) and restores terminal commands that rely on `script`.
+
+---
+
+## v0.2.24-hotfix.2 — November 1, 2026
+
+---
+
+Security release: patches an actively exploited vulnerability (CVE-2026-111497) in the Brotli library bundled with the HelpDesk images. No functional changes.
+
+---
+
 ## v0.2.24-hotfix.1 — October 26, 2026
 
 ---
