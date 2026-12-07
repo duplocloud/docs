@@ -1,11 +1,11 @@
 ---
 name: product-updates
-description: Use when the user asks for product updates, AI update summaries, release notes for a new helpdesk-helm chart version, or to "do the weekly updates" — anything that adds to product-updates.md or audits the doc pages its entries point at.
+description: Use when the user asks for product updates, AI update summaries, release notes for a new HelpDesk Helm chart version, or to "do the weekly updates" — anything that adds to product-updates.md or audits the doc pages its entries point at.
 ---
 
 # Product Update Workflow
 
-Runs whenever a new `helpdesk-helm` chart version has been tagged (resumes from the last tag it covered — see Step 1). Two phases, each ending in its own PR:
+Runs whenever a new HelpDesk Helm chart version has been tagged in `duplocloud/helm` (resumes from the last tag it covered — see Step 1). Two phases, each ending in its own PR:
 
 1. **Changelog** (Steps 1–3) — one new section per chart version, added to the public-facing product updates page.
 2. **Docs** (Step 4) — for each published item, check whether the product docs need creating or correcting, and do it; screenshot-bearing pages go through the Playwright skill.
@@ -24,7 +24,9 @@ Phase 2 is part of the job, not an optional extra. Announcing a feature in the c
 | `duplocloud-internal/duplo-ai-helpdesk` | `main` |
 | `duplocloud-internal/duplo-ui` | `master` |
 | `duplocloud-internal/claude-code-generic-ai-agent` | `main` (default) |
-| `duplocloud-internal/helpdesk-helm` | `main` (default) |
+| `duplocloud/helm` | `main` (default) — the HelpDesk chart; tags and dates come from here |
+
+**The chart repo moved on 2026-11-21** from `duplocloud-internal/helpdesk-helm` to the public `duplocloud/helm`. The old repo is frozen and stops at `v0.2.25`; `v1.0.0` and later exist only in `duplocloud/helm`. The new repo carries tags from `v0.2.24-hotfix.3` on, so for any older tag (or a `compare` whose base is older) use `duplocloud-internal/helpdesk-helm`. If a release the user says is out has no tag in either repo, check whether the chart has moved again (the old repo's latest commit or README names the new home) before treating it as unreleased.
 
 ---
 
@@ -42,11 +44,11 @@ There is no local state to read — this skill runs from inside the tracked `doc
 4. If no marker is found (first run, or a run before the marker carried a tag), the watermark is the **newest `## vX.Y.Z` heading already in the file** — read it, state it, and confirm with the user. Do not infer it from `git log` or from which PR last touched the file; the heading is the fact.
 5. List the GA tags that have landed since, oldest first. **GA tags are `v*` only — `rc-*` tags are release candidates and are never a section.** Sort with `sort -V`: plain string order puts `v0.2.9` after `v0.2.23`.
    ```bash
-   gh api repos/duplocloud-internal/helpdesk-helm/tags --paginate --jq '.[].name' | grep '^v' | sort -V
+   gh api repos/duplocloud/helm/tags --paginate --jq '.[].name' | grep '^v' | sort -V
    ```
    For each new tag, record its date — this is the section's date and the `until` bound for its commits:
    ```bash
-   gh api repos/duplocloud-internal/helpdesk-helm/commits/<tag> --jq '.commit.committer.date[:10]'
+   gh api repos/duplocloud/helm/commits/<tag> --jq '.commit.committer.date[:10]'
    ```
 6. **No new GA tag since the marker → stop.** Tell the user there is nothing to publish yet and which RC (if any) is in flight. Do not publish an "Unreleased" or "Upcoming" section, and do not fall back to a date range.
 
@@ -57,7 +59,7 @@ Before fetching any commits, state the tags you will cover (with dates) and the 
 Each new GA tag normally gets its own `## vX.Y.Z — Month D, YYYY` section. The exception is a tag whose diff from the previous tag carries no app image bump:
 
 ```bash
-gh api repos/duplocloud-internal/helpdesk-helm/compare/<prev-tag>...<tag> \
+gh api repos/duplocloud/helm/compare/<prev-tag>...<tag> \
   --jq '.commits[].commit.message' | head -20
 ```
 
@@ -68,6 +70,8 @@ gh api repos/duplocloud-internal/helpdesk-helm/compare/<prev-tag>...<tag> \
 Say which tags you are skipping or restricting and why, as part of the confirmation above.
 
 Hotfix tags (`v0.2.24-hotfix.1`) are GA tags and get a section like any other; `sort -V` places them after their base release and before the next one. Release names differ by system: ClickUp and commit messages say `0.2.24.1`, the chart tag is `v0.2.24-hotfix.1`. The heading uses the tag exactly as GitHub lists it.
+
+**Security-only or bug-fix-only tags get a one-line section, not numbered items.** When a tag (typically a hotfix) shipped only CVE patches or only bug fixes, still give it its `## vX.Y.Z — Month D, YYYY` heading, and under it write a single paragraph between `---` rules saying what kind of release it is and naming the customer-relevant fixes. Do not skip the tag, since customers look up the version they run. Real cases: v0.2.24-hotfix.2 (Brotli CVE patch only) and v0.2.24-hotfix.3 (SSO proxy redirect URLs, MongoDB CVE patch, `script` restored).
 
 ### Step 1b — Ask for the release's ClickUp list and release-notes doc
 
@@ -278,7 +282,7 @@ cat > /tmp/pr-body.md << 'EOF'
 {list all items covered, grouped by chart version, then by label (Features / Enhancements)}
 
 ---
-_Generated by the `product-updates` skill. This was the last update produced by this skill — covering helpdesk-helm chart versions through {newest tag}. The next run resumes from the tag after it._
+_Generated by the `product-updates` skill. This was the last update produced by this skill — covering HelpDesk Helm chart versions through {newest tag}. The next run resumes from the tag after it._
 <!-- product-updates-skill-marker: covered_through_tag={newest tag, e.g. v0.2.24} -->
 EOF
 
@@ -299,8 +303,8 @@ Do not stop here. The changelog entry announces a feature; Step 4 makes sure the
 
 Docs describe what customers run, which is the **latest GA helm tag** — not `main`/`master`, which are ahead of it. Every code check, "does this control exist" test and screenshot in Step 4 is pinned to that release.
 
-1. Take the newest GA tag from Step 1 (the `v*` tag list; skip `rc-*`). For a standalone doc-refresh pass with no changelog run, take the newest `v*` tag from `gh api repos/duplocloud-internal/helpdesk-helm/tags`.
-2. Read the image tags that chart pins: `git show <tag>:values.yaml` in `helpdesk-helm` (backend `quay.io/duplocloud/backend`, UI `quay.io/duplocloud/duplo-ai-helpdesk-ui`, and the agent image).
+1. Take the newest GA tag from Step 1 (the `v*` tag list; skip `rc-*`). For a standalone doc-refresh pass with no changelog run, take the newest `v*` tag from `gh api repos/duplocloud/helm/tags`.
+2. Read the image tags that chart pins: `git show <tag>:values.yaml` in `duplocloud/helm` (or `helpdesk-helm` for tags before the move) (backend `quay.io/duplocloud/backend`, UI `quay.io/duplocloud/duplo-ai-helpdesk-ui`, and the agent image).
 3. Find the source for each image tag in its repo, usually a `hotfix/<image-tag>` or release branch, otherwise a git tag. Check `git branch -r` and `git tag -l`. If none matches, stop and ask the user rather than falling back to `main`/`master`.
 4. Read code only from that ref (`git show <ref>:<path>`, `git grep ... <ref>`). Work merged to `main`/`master` after the cut is not shipped: don't document it, and don't treat its absence as a bug.
 5. Check what the capture environment (salesdemo or any other) actually runs against the chart tag. If it runs something different, write the text from the pinned release, take screenshots from the environment, and flag the gap to the user.
