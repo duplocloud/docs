@@ -18,6 +18,28 @@ The DevKit is public on GitHub at [duplocloud/devkit](https://github.com/duplocl
 
 The details, including podman on Apple Silicon, are in [Prerequisites](https://github.com/duplocloud/devkit/blob/main/docs/getting-started/prerequisites.md). On Windows, set up WSL 2 first: [Windows: set up WSL](https://github.com/duplocloud/devkit/blob/main/docs/getting-started/windows-wsl.md).
 
+### On an Apple Silicon Mac
+
+Run the platform natively. In the folder you cloned, set this line in `.env`. If you haven't run the DevKit yet, there's no `.env`: copy `.env.example` to `.env` first.
+
+```
+STUDIO_PLATFORM=linux/arm64
+```
+
+Run `./run.sh` as usual. The setting is kept when you upgrade.
+
+## Which version to run
+
+Run the [latest DevKit release](https://github.com/duplocloud/devkit/releases/latest). Each release pins matching versions of the platform's images, and the start script keeps your `.env` in step with them, so you don't set image versions yourself.
+
+To install a release, clone it by its tag, shown on the release page:
+
+```bash
+git clone --branch <release-tag> https://github.com/duplocloud/devkit my-agent
+```
+
+To move a DevKit you already have to a release, run `./scripts/upgrade_dev_kit.sh --version <release-tag>`, then `./run.sh`. An upgrade never changes an image version you set yourself, with `--studio-tag` or by editing `.env`. If the `_TAG=` lines in your `.env` don't match the release's `.env.example`, delete them from `.env` and run `./run.sh` again. See [Upgrading](https://github.com/duplocloud/devkit/blob/main/docs/upgrading.md).
+
 ## What happens on first run
 
 You clone the repository and run its start script. The commands are in [Install and sign in](https://github.com/duplocloud/devkit/blob/main/docs/getting-started/install.md).

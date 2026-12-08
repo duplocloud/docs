@@ -95,6 +95,16 @@ You choose one of three modes on the **DNS & certificate** step:
 
 With a different DNS provider, the deployment pauses after the infrastructure is created. It shows the validation records to add, then waits for you to confirm. Validation usually takes a few minutes and can take up to 45.
 
+Use hostnames on a domain your company owns. On the free tier, DuploCloud refuses a hostname on a domain that another company has registered with DuploCloud. For example, if another company registered `example.com`, you can't use `helpdesk.example.com`. The **License** step then sends you back to the **DNS & certificate** step with **Some fields are invalid.** Choose hostnames on your own domain.
+
+#### Using a different DNS provider
+
+On AWS, your DNS provider must accept the certificate validation records from AWS Certificate Manager. These are CNAME records with long, generated names and values. Most providers accept them.
+
+When the deploy finishes, create two CNAME records at your provider, both pointing at the load balancer's hostname: one for the portal hostname and one for the terminal hostname. The **Helpdesk is live** page lists both. If it says the load balancer is still starting, choose **Refresh** after a few minutes.
+
+On Azure, you create A records for both hostnames between the two stages instead. See [Azure: Prerequisites](azure-installation.md#prerequisites).
+
 ### First login
 
 On the **Helpdesk** step, choose how the first admin signs in:

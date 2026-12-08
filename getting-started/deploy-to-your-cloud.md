@@ -8,21 +8,29 @@ The DevKit is for you, on your own machine. When you want your team to use your 
 
 {% stepper %}
 {% step %}
-## Create an environment
+## Get ready
 
-Register the environment in the DuploCloud Console, which gives it its license. Cloud Setup can do this for you. See [Create an Environment](create-an-environment.md).
+Connect a provider for the cloud account you'll deploy into, and choose two hostnames on a domain your company owns: one for the portal and one for its web terminal. Decide how DNS and the HTTPS certificate will be handled. See [What you need first](installation/README.md#what-you-need-first) and [DNS and certificate](installation/README.md#dns-and-certificate).
 {% endstep %}
 
 {% step %}
 ## Deploy your portal with Cloud Setup
 
-From the DevKit, the Cloud Setup agent creates your portal in your cloud account. You review exactly what it will create before you approve it. See [Deploy Your Portal to Your Cloud](installation/README.md).
+From the DevKit, activate the Cloud Setup agent and run its wizard. It creates your portal in your cloud account, and you review exactly what it will create before you approve it. The wizard's **License** step gets your portal its environment license automatically, using your DevKit license. See [Deploy Your Portal to Your Cloud](installation/README.md).
+
+To register the environment in the DuploCloud Console yourself instead, see [Create an Environment](create-an-environment.md).
 {% endstep %}
 
 {% step %}
-## Add your agents
+## Create your DNS records
 
-Activate agents from the Marketplace in your new portal, or deploy the agents you built in the DevKit. See [Marketplace Agents](../marketplace-agents/README.md) and [Deploy Your Own Agents](deploy-your-own-agents.md).
+Only if your DNS isn't managed by your cloud: create the records Cloud Setup lists at your DNS provider. See [Using a different DNS provider](installation/README.md#using-a-different-dns-provider).
+{% endstep %}
+
+{% step %}
+## Sign in and add your agents
+
+Open the portal URL Cloud Setup gives you and sign in as the admin you set up in the wizard. Then activate agents from the Marketplace in your new portal, or deploy the agents you built in the DevKit. See [Marketplace Agents](../marketplace-agents/README.md) and [Deploy Your Own Agents](deploy-your-own-agents.md).
 {% endstep %}
 {% endstepper %}
 
