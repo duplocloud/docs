@@ -15,8 +15,8 @@ This page lists what you need in your AWS account and what gets created. The ste
 | **A connected AWS provider** | Attached to your workspace in the DevKit. See [Amazon Web Services (AWS)](../integrating-providers/amazon-web-services-aws.md). |
 | **Permissions** | The provider's IAM identity must be able to create and manage VPC, EKS, IAM, S3, EFS, ACM and Route 53 resources, and read and submit Anthropic's use case form (`bedrock:GetUseCaseForModelAccess` and `bedrock:PutUseCaseForModelAccess`). A dedicated, empty account is the simplest place to start, but any account works. |
 | **A region** | Everything is created in the region you choose. |
-| **Two hostnames** | One for the portal and one for the terminal, for example `helpdesk.example.com` and `xterm-helpdesk.example.com`. |
-| **A Route 53 hosted zone or an ACM certificate** | A hosted zone that contains the hostnames, or an ACM certificate that covers both. A different DNS provider also works, and you add the records yourself. |
+| **Two hostnames** | On a domain your company owns: one for the portal and one for the terminal, for example `helpdesk.example.com` and `xterm-helpdesk.example.com`. |
+| **A Route 53 hosted zone or an ACM certificate** | A hosted zone that contains the hostnames, or an ACM certificate that covers both. A different DNS provider also works if it accepts ACM's certificate validation CNAME records, and you add the records yourself. See [Using a different DNS provider](README.md#using-a-different-dns-provider). |
 | **Capacity for the cluster** | The recommended cluster uses two worker nodes. The default worker size is `t3a.large`. |
 | **Claude access in Amazon Bedrock** | See [Claude model access](#claude-model-access). |
 

@@ -43,7 +43,11 @@ Click an agent to open its details: what it does, its version and category, and 
 
 ![Agent details](../.gitbook/assets/extensions-step-03-agent-details.png)
 
-Click **Activate** to add the agent. On a portal connected to the DuploCloud console, the first **Activate** of a free agent opens the console in a new tab, where you accept the Marketplace terms. The console then sends you back to the portal to choose where the agent appears in your nav, and the install starts. In the DevKit, free agents activate straight from the portal.
+Click **Activate** to add the agent. The first time, the [DuploCloud Console](../getting-started/console.md) opens in a new tab, in the DevKit and on a portal in your cloud alike. Sign in with your **DuploCloud Console account** and accept the Marketplace terms. The Console then sends you back to the portal to choose where the agent appears in your nav, and the install starts. Later, the Console tab sends you straight back while you're still signed in to it.
+
+{% hint style="info" %}
+Your Console account is not your portal login. It's the DuploCloud account your license belongs to, with its own sign-in. When you got your DevKit license, DuploCloud created a Console account for that email address. To sign in to it the first time, enter the email and choose **Email me a sign-in code**. If you don't have a Console account yet, choose **Sign up**.
+{% endhint %}
 
 Once an agent is active, its details offer **Open** to go to it and **Deactivate** to turn it off, plus **Update** when a newer version is available.
 

@@ -18,6 +18,7 @@ Only scan apps you own or have written permission to test. Even a passive scan c
 
 * The DevKit running, and signed in as the admin user. See [Install the DevKit](install-the-devkit.md).
 * The URL of a web app you own or are authorized to test.
+* Your DuploCloud Console account, for the email address you installed the DevKit with. You sign in to it once, to accept the Marketplace terms.
 
 <details>
 
@@ -44,6 +45,14 @@ When you're done with the walkthrough, remove the app with `docker rm -f juice-s
 Go to **AI Admin → Marketplace** and open the **Agent Marketplace** tab. Find the **DAST** card, under **Security & Compliance**, and click **Activate**.
 
 <figure><img src="../.gitbook/assets/qs-step2-01-marketplace.png" alt="Agent Marketplace with the DAST card and an Activate button"><figcaption><p>DAST in the Agent Marketplace</p></figcaption></figure>
+{% endstep %}
+
+{% step %}
+### Accept the Marketplace terms (first time only)
+
+The DuploCloud Console opens in a new tab. Sign in with your Console account, not your local portal login, and accept the terms. The Console sends you back to the portal.
+
+The DevKit created your Console account when it got your license. To sign in to it the first time, enter the email you installed the DevKit with and choose **Email me a sign-in code**. If you don't have a Console account, choose **Sign up**.
 {% endstep %}
 
 {% step %}
