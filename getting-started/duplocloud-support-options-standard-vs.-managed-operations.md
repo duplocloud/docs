@@ -1,111 +1,80 @@
 ---
 description: >-
-  DuploCloud offers two levels of ongoing support designed to meet different
-  customer needs: Standard Support, and Managed Operations.
+  The support you get from DuploCloud depends on your plan: Starter, Pro or
+  Enterprise, with Expert Services available as add-ons.
 ---
 
-# Support Options: Standard vs. Managed Operations
+# Plans and Support
 
-## DuploCloud Support Services
+How much help you get from DuploCloud's engineers depends on your plan. Every plan runs the same platform and agents; the plans differ in onboarding, support and how many agents, users and workspaces you can run. For current plans, limits and prices, see [the DuploCloud pricing page](https://duplocloud.com/pricing/).
 
-Every new DuploCloud customer begins with a [white-glove onboarding experience](duplocloud-onboarding.md) led by our DevOps Implementation Engineers and project Team. Onboarding includes infrastructure assessment, deployment of services and environments, CI/CD integration, observability setup, and a guided production cutover.
+| | **Starter** | **Pro** | **Enterprise** |
+| --- | --- | --- | --- |
+| **Best for** | Teams trying their first agents | Teams scaling with agents and expert support | Running agents at scale |
+| **How you start** | Self-serve, with the [DevKit](install-the-devkit.md) | Set up with DuploCloud's sales team | Set up with DuploCloud's sales team |
+| **Onboarding** | Self-serve, with the [Quick Start](choose-your-path.md) | Forward Deployed Engineer | Customized Forward Deployed Engineer services |
+| **Support** | Community Slack and email | 24×7 support and an account manager | 24×7 support with Forward Deployed Engineers |
+| **Expert Services** | Not available | Available as add-ons | Available as add-ons |
 
-After onboarding, customers transition to Standard Support. For Teams that require deeper, hands-on operational assistance, our Managed Operations offering is available as an upgrade. For details on pricing, see [the DuploCloud Pricing page](https://duplocloud.com/pricing/).
+You can move from Starter to Pro later. Your agents and configuration carry over.
 
-### **Standard Support**&#x20;
+## Starter
 
-Standard Support is designed to enable your internal Teams to effectively operate cloud infrastructure with confidence, while leveraging DuploCloud’s automation and best practices. This support level ensures timely help with questions, troubleshooting, and implementation guidance.
+Starter is free and self-serve. You install the [DevKit](install-the-devkit.md), connect your providers, try Marketplace agents, build your own, and [deploy a portal to your cloud](deploy-to-your-cloud.md) yourself.
 
-**What’s Included:**
+For help, ask in the [DuploCloud community on Slack](https://join.slack.com/t/duplocloudcommunity/shared_invite/zt-4gumr4k13-wZ5cWedXcoo9I7SOUS2t9w), where the DuploCloud team and other people running DuploCloud answer questions, or email [support@duplocloud.net](mailto:support@duplocloud.net).
 
-* **24×7 Access**&#x20;
-  * Available via Slack or Microsoft Teams for real-time communication.
-  * Ideal for initiating support requests, troubleshooting issues collaboratively, or asking quick questions.
-  * Responses are handled by DuploCloud’s experienced support engineers, ensuring fast and informed assistance.
-  * Issues are logged and tracked in a dedicated ticketing system.
-* **Support Scope:**&#x20;
-  * **CI/CD Pipelines**\
-    Guidance on integrating and managing pipelines for continuous integration and deployment workflows.
-  * **Infrastructure Automation**\
-    Support for setting up and modifying infrastructure components automated by DuploCloud, including networks, security policies, and containerized workloads.
-  * **Cloud Provisioning**\
-    Help with resource creation and management across AWS, Azure, or GCP by using the DuploCloud Platform.
-  * **Deployment Troubleshooting**\
-    Diagnosis and resolution of errors or misconfigurations in application and infrastructure deployments.
-  * **Best Practice Guidance**\
-    Consultation on DevOps workflows, cloud architecture, and regulatory compliance to align with industry and platform standards.
-* **Service Level Agreements (SLA)**
-  * DuploCloud provides responsive support for all critical issues and best-effort assistance for general queries, typically within a few business hours depending on severity and complexity. Customers with urgent or escalated issues can flag them via chat using Slack or Microsoft Teams, or a provided escalation email address.
+## Pro and Enterprise
 
-**Standard Support** is designed for Teams who want direct access to knowledgeable engineers without the need for fully managed operations. It is especially well-suited for engineering-led Teams that prefer to maintain operational control while getting help when and where they need it.
+### Onboarding with a Forward Deployed Engineer
 
-### Managed Operations
+On Pro and Enterprise, a Forward Deployed Engineer onboards your team: setting up your portal, connecting your cloud and Git providers, configuring workspaces, skills and scopes, and helping you choose the agents and services that fit. See [Onboarding](duplocloud-onboarding.md) for how it runs. Enterprise plans can customize Forward Deployed Engineer services beyond onboarding.
 
-**Managed Operations** is DuploCloud’s premium support offering, designed for organizations seeking full-service operational management of their cloud infrastructure. This service builds on what’s included in Standard Support and is available as an add-on. You’ll work with named DevOps and AI Engineers who provide proactive, hands-on management and operate as an extension of your internal engineering and DevOps Teams.
+### 24×7 support
 
-**What’s Included:**
+Pro and Enterprise include 24×7 support from DuploCloud's engineers, so your team can operate the platform with confidence and get help when and where it needs it.
 
-* **Custom Agent Development**
-  * Our engineers work closely with your Team, understanding the business needs from an infrastructure perspective and help build AI Agents and agentic workflows to fit your custom requirements. Our goal is always to address the business need end-to-end (E2E) that often goes beyond just looking at cloud infrastructure.&#x20;
-* **Dedicated DevOps Support**
-  * Work directly with DuploCloud experts who understand your infrastructure, compliance posture, and operational goals.
-  * Communicate via a shared Slack or Teams channel for faster collaboration and resolution.
-* **Custom Statement of Work (SOW)**
-  * Every Managed Operations engagement is tailored to your organization. We collaborate with you to define a **custom SOW** that outlines the services, deliverables, and responsibilities aligned with your priorities.
-  * The SOW can include **any of the areas listed below** — such as infrastructure provisioning, CI/CD automation, observability, security enforcement, and compliance support.
-    * **Custom Agents**
-      * Design workflow that span multiple custom inhouse and third party tools.
-      * Build Agents.
-      * Evaluate performance and ROI.
-      * LLM Cost management and more.
-    * **Cloud Infrastructure**
-      * Provision and manage cloud resources across environments.
-      * Monitor system health, availability, and security posture.
-      * Enforce policies and align with industry best practices.
-    * **Application & Workload Support**
-      * Deploy and manage workloads through the DuploCloud Platform.
-      * Support for service migrations and CI/CD pipeline integration.
-      * Configure infrastructure-as-code (e.g., Terraform) as needed.
-    * **Observability & Reliability**
-      * Implement and manage logging, monitoring, and alerting.
-      * Automate backups and support periodic Disaster Recovery (DR) and Business Continuity Planning (BCP) exercises.
-    * **Cloud Cost Optimization**
-      * Analyze cloud resource usage and spending trends.
-      * Recommend and implement cost-saving strategies.
-    * **Security & Compliance Support**
-      * Conduct annual penetration tests and provide findings with remediation plans.
-      * Assist with audits and assessments.
+* **Real-time access** through a shared Slack or Microsoft Teams channel, for support requests, collaborative troubleshooting and quick questions.
+* **Tracked issues.** Requests are logged and tracked in a dedicated ticketing system.
+* **An account manager** for your organization.
+* **Escalation.** Flag urgent issues in your Slack or Teams channel or by email. DuploCloud responds to critical issues promptly and to general questions on a best-effort basis, typically within a few business hours depending on severity and complexity.
 
-If you need to offload day-to-day cloud operations or ensure best-practice implementation at scale, **Managed Operations** delivers that through hands-on support, compliance reinforcement, and Platform optimization.
+Support covers:
 
-## Comparing Support Options
+* **Agents** — setting up, configuring and troubleshooting Marketplace agents and agents you build, including agent performance and unexpected AI behaviour.
+* **Providers and access** — connecting cloud accounts, clusters, Git and other tools, and designing workspaces, scopes and permission sets.
+* **Cloud and Kubernetes** — help with resources and deployments the platform's agents manage on AWS, Azure and GCP.
+* **CI/CD** — guidance on integrating agents with your pipelines.
+* **Best practices** — DevOps workflows, cloud architecture and compliance.
 
-The following table outlines key differences between Standard Support and Managed Operations:
+## Expert Services
 
-| **Feature**                            | **Standard Support**                              | **Managed Operations**                                                          |
-| -------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------- |
-| **Support Access**                     | 24x7 via Slack or Teams                           | 24x7 via dedicated channel with assigned DevOps Engineers                       |
-| **Level of Engagement**                | On-demand expert guidance                         | Proactive, ongoing management tailored to your environment                      |
-| **Scope of Coverage**                  | Services deployed via the DuploCloud Platform     | Full cloud infrastructure, including components outside the DuploCloud Platform |
-| **Troubleshooting & Issue Resolution** | Support for issues within the DuploCloud Platform | Comprehensive troubleshooting across full cloud infrastructure                  |
-| **Observability**                      | Guidance on setting up logging and monitoring     | Assistance configuring observability tools, aligned with your needs             |
-| **Security & Compliance**              | General best-practice advice                      | Hands-on support, audit collaboration, and policy enforcement                   |
+Expert Services add DuploCloud engineers working hands-on with your team. They're available on Pro and Enterprise plans, and each one is scoped with DuploCloud's sales team.
 
-## Which Support Option is Right for You?
+* **Forward Deployed Engineering** — engineers embedded with your team for migrations, cost optimization, day-2 operations, and air-gapped or GovCloud environments.
+* **SRE Service** — on-call troubleshooting, critical incident response and regular updates to your observability stack, pairing a Forward Deployed Engineer with the agents that do the work.
+* **Penetration Testing** — an annual penetration test with a findings report.
+* **FedRAMP Managed Service** — FedRAMP readiness, control implementation, evidence collection and GovCloud packages, run with your team.
 
-**Standard Support** is ideal if you:
+## Which plan is right for you?
 
-* Self service your DevOps needs using the DuploCloud Platform.
-* Manage most cloud operations internally.
-* Prefer on-demand access to cloud experts for questions and troubleshooting.
-* Use DuploCloud primarily for Platform-deployed services.
-* Want flexible, self-driven support with best-practice guidance.
+**Starter** fits if you:
 
-**Managed Operations** is a great fit if you:
+* Want to try agents on your own infrastructure before talking to anyone.
+* Are comfortable setting up the DevKit and your portal yourself.
+* Are happy with community support.
 
-* Have ongoing DevOps project work that warrants dedicated staff.
-* Need proactive, hands-on management of your entire cloud infrastructure.
-* Want to offload daily cloud operations to experienced DevOps Engineers.
-* Require support that extends beyond the DuploCloud Platform to all cloud resources.
-* Operate in regulated environments or want strong security and compliance assistance.
-* Seek a trusted partner embedded with your Team to optimize performance and reliability.
+**Pro** fits if you:
+
+* Want a Forward Deployed Engineer to get you running.
+* Need 24×7 support from DuploCloud's engineers.
+* Run more agents, users or workspaces than Starter allows.
+
+**Enterprise** fits if you:
+
+* Run agents at scale and need custom limits.
+* Want Forward Deployed Engineer services shaped around your organization.
+
+Add **Expert Services** to Pro or Enterprise if you want DuploCloud engineers doing hands-on work alongside your team, such as migrations, on-call SRE, penetration testing or a FedRAMP program.
+
+To get started with Pro or Enterprise, email DuploCloud's sales team at [sales@duplocloud.net](mailto:sales@duplocloud.net).
