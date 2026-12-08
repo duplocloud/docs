@@ -8,7 +8,7 @@ Providers represent the access you provide to your IT systems - including cloud 
 
 ## Adding Providers and Defining Scopes
 
-1. Navigate to **Providers** and select the tab for the Provider type you are trying to add, e.g., **Cloud**, **Kubernetes**, etc. The available Provider types are listed in the table below. To add a Provider type that is not listed, contact your DuploCloud Support team on Slack or via email at support@duplocloud.com.
+1. Navigate to **Providers** and select the tab for the Provider type you are trying to add, e.g., **Cloud**, **Kubernetes**, etc. The available Provider types are listed in the table below. To add a Provider type that is not listed, contact your DuploCloud Support team on Slack or via email at support@duplocloud.net.
 
 <figure><img src="../../.gitbook/assets/Provider 1.png" alt=""><figcaption></figcaption></figure>
 

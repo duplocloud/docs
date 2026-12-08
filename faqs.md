@@ -1,7 +1,7 @@
 ---
 description: >-
   If your question isn't answered here, reach out to the team at
-  support@duplocloud.com or contact us on Slack.
+  support@duplocloud.net or contact us on Slack.
 ---
 
 # FAQs
@@ -751,7 +751,7 @@ As a safety net, secret values registered in the platform are replaced with `[RE
 
 <summary>What compliance certifications does DuploCloud have?</summary>
 
-DuploCloud is SOC 2 certified. Full security documentation is available for procurement review. The platform is used by customers in regulated industries including fintech and healthcare. Contact [support@duplocloud.com](mailto:support@duplocloud.com) for compliance documentation.
+DuploCloud is SOC 2 certified. Full security documentation is available for procurement review. The platform is used by customers in regulated industries including fintech and healthcare. Contact [support@duplocloud.net](mailto:support@duplocloud.net) for compliance documentation.
 
 </details>
 
