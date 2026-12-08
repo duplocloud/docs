@@ -10,7 +10,7 @@ The **Settings** section holds two platform-wide admin stores: **System Settings
 
 A System Setting is a name/type/value entry — not a fixed list. A small set of known settings (e.g. a LangFuse observability URL) show up as ready-made templates, but admins can also define any custom setting a workspace or the platform needs to read. The list shows each setting's **Name**, **Type**, **Value**, **Description**, **Labels**, and **Last Modified** time.
 
-Go to **AI Admin → Settings → System Settings**.
+Go to **Administration → Settings → System Settings**.
 
 ![System Settings, empty](../.gitbook/assets/settings-step-01-system-settings-empty.png)
 
@@ -56,11 +56,20 @@ These appear in the **Setting** dropdown, under their own **Type**, rather than 
 The `-non-admin` suffix on a header icon id is load-bearing: `faults-notification-non-admin` hides that icon from User-role users only, never from administrators.
 {% endhint %}
 
+### Sign-in settings
+
+These aren't in the **Setting** dropdown. Add them as a **Custom Setting** with the exact name below. They're platform-wide only, and take effect at the next sign-in without a restart.
+
+| Setting | Type | Default | What it does |
+|---|---|---|---|
+| **google-oauth-relay-enabled** | Flag | — | Sends Google sign-in through DuploCloud's OAuth relay, so your Google OAuth client only needs DuploCloud's redirect URLs. `true` always uses the relay, `false` never does. When unset, the relay is used only with DuploCloud's own Google client. |
+| **google-oauth-relay-url** | String | `https://auth.duplocloud.com/oauth/google/callback/` | Replaces the relay address. It doesn't turn the relay on by itself. |
+
 ## Global Secrets
 
 Global Secrets are name/value pairs available platform-wide — distinct from [Provider](providers/README.md) credentials, which are tied to a specific cloud/tool integration. A Global Secret is just a value your agents can reference, merged in alongside any Workspace-, Project-, or Ticket-level secrets.
 
-Go to **AI Admin → Settings → Global Secrets**.
+Go to **Administration → Settings → Global Secrets**.
 
 ![Global Secrets, empty](../.gitbook/assets/settings-step-05-global-secrets-empty.png)
 

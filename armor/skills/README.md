@@ -30,7 +30,7 @@ There are three Skill types in the Duplo Platform:
 
 Use this method to add a skill hosted at a public or vendor-provided URL (e.g. a `.zip` package from HashiCorp or Pulumi).
 
-1. Navigate to **AI Admin → Skills** and click **+ Add**.
+1. Navigate to **Administration → Settings → Skills** and click **+ Add**.
 
 <figure><img src="../../.gitbook/assets/Skills.png" alt=""><figcaption></figcaption></figure>
 
@@ -51,7 +51,7 @@ Use this method to create your own skill from scratch. Custom skills can be adde
 
 #### Package
 
-1. Navigate to **AI Admin → Skills** and click **+ Add**.
+1. Navigate to **Administration → Settings → Skills** and click **+ Add**.
 
 <figure><img src="../../.gitbook/assets/Skills.png" alt=""><figcaption></figcaption></figure>
 
@@ -70,7 +70,7 @@ Use this method to create your own skill from scratch. Custom skills can be adde
 
 #### SkillMd
 
-1. Navigate to **AI Admin → Skills** and click **+ Add**.
+1. Navigate to **Administration → Settings → Skills** and click **+ Add**.
 
 <figure><img src="../../.gitbook/assets/Skills.png" alt=""><figcaption></figcaption></figure>
 
@@ -91,7 +91,7 @@ Use this method to pull a skill directly from a GitHub repository, giving you ve
 
 #### Step 1 — Navigate to Skills
 
-Go to **AI Admin → Skills** in the left sidebar. This page lists your custom skills by default; toggle **Show Built-In** to add the platform's built-in skills to the list. Each skill shows its name, description, assigned personas, type, format, package path, whether it's built-in, and when it was last modified. Summary cards above the table show the total skill count, how many personas the catalogue serves, how many skills are unused, and the most recently modified skill.
+Go to **Administration → Settings → Skills** in the left sidebar. This page lists your custom skills by default; toggle **Show Built-In** to add the platform's built-in skills to the list. Each skill shows its name, description, assigned personas, type, format, package path, whether it's built-in, and when it was last modified. Summary cards above the table show the total skill count, how many personas the catalogue serves, how many skills are unused, and the most recently modified skill.
 
 <figure><img src="../../.gitbook/assets/Skills.png" alt=""><figcaption></figcaption></figure>
 

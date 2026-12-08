@@ -37,7 +37,7 @@ A free license limits how many agents a portal can run. The [License](licensing.
 {% step %}
 ### Open the Marketplace
 
-In your portal, go to **AI Admin → Marketplace** and click **Register**.
+In your portal, go to **Administration → Marketplace** and click **Register**.
 {% endstep %}
 
 {% step %}

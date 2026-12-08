@@ -117,7 +117,7 @@ On the source, select **Add dashboard** and choose **Cost and Usage**. See [Use]
 
 ## 6. Give people access
 
-In **AI Admin** > **Access Control**, give each group a permission set on the workspace:
+In **Administration** → **Access Control**, give each group a permission set on the workspace:
 
 | Who | Grant | They can |
 | --- | --- | --- |
@@ -163,7 +163,7 @@ Use an identity that exists only for this, never a person's own token. Tickets a
 * Project permissions: **Browse projects**, **Create issues**, **Add comments**, **Transition issues**, and optionally **Assign issues**.
 * Product access to Jira on the site. No administrator rights are needed.
 
-**Register it:** in **AI Admin** > **Providers**, add a provider in the **Other** category, of type `jira` if offered, otherwise `other` with "Jira" in its name. Add the credential keys above and mark the secrets sensitive. Create a scope and attach it to the workspace.
+**Register it:** in **Administration** → **Settings** → **Providers**, add a provider in the **Other** category, of type `jira` if offered, otherwise `other` with "Jira" in its name. Add the credential keys above and mark the secrets sensitive. Create a scope and attach it to the workspace.
 {% endtab %}
 
 {% tab title="ClickUp" %}
@@ -177,7 +177,7 @@ Use an identity that exists only for this, never a person's own token. Tickets a
 
 ClickUp tokens don't expire. Rotate the token on a schedule by regenerating it and updating the provider.
 
-**Register it:** in **AI Admin** > **Providers**, add a provider in the **Other** category, of type `clickup`, or `other` with "ClickUp" in its name. Add a credential with the key `apiToken` holding the token, marked sensitive. Create a scope and attach it to the workspace.
+**Register it:** in **Administration** → **Settings** → **Providers**, add a provider in the **Other** category, of type `clickup`, or `other` with "ClickUp" in its name. Add a credential with the key `apiToken` holding the token, marked sensitive. Create a scope and attach it to the workspace.
 {% endtab %}
 {% endtabs %}
 

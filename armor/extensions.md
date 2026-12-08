@@ -10,7 +10,7 @@ There are two places to work with agents, and they do different jobs:
 
 |                       | Where                               | What it's for                                                   |
 | --------------------- | ----------------------------------- | --------------------------------------------------------------- |
-| **Agent Marketplace** | **AI Admin → Marketplace**          | Activate published agents and manage what's running on the platform |
+| **Agent Marketplace** | **Administration → Marketplace**          | Activate published agents and manage what's running on the platform |
 | **Agent Studio**      | **Agent Studio** within a workspace | Build a new agent from a description                            |
 
 Start with the Marketplace — activating something that already exists needs no source control and no build.
@@ -19,7 +19,7 @@ Start with the Marketplace — activating something that already exists needs no
 
 ## Activating an agent
 
-Go to **AI Admin → Marketplace**. The **Agents** page has two tabs: **Activated Agents** and **Agent Marketplace**.
+Go to **Administration → Marketplace**. The **Agents** page has two tabs: **Activated Agents** and **Agent Marketplace**.
 
 ### Activated Agents
 

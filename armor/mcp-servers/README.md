@@ -8,14 +8,14 @@ MCP (Model Context Protocol) servers extend the AI agent with external tool capa
 
 Setting one up takes two stages:
 
-1. **Register the MCP server** under **AI Admin → MCP Servers** — its endpoint and transport, or a raw JSON config.
+1. **Register the MCP server** under **Administration → Settings → MCP Servers** — its endpoint and transport, or a raw JSON config.
 2. **Create a Provider, credential, and Scope** that bind the server to a set of credentials. The Scope is what you attach to a ticket.
 
 ---
 
 ## Stage 1 — Register the MCP server
 
-Navigate to **AI Admin → MCP Servers**. The page lists every registered server as a card showing its transport and endpoint, with search, a provider-type filter, and sorting.
+Navigate to **Administration → Settings → MCP Servers**. The page lists every registered server as a card showing its transport and endpoint, with search, a provider-type filter, and sorting.
 
 ![MCP Servers list](../../.gitbook/assets/mcp-server-v2-step-01-mcp-servers-list.png)
 
@@ -77,7 +77,7 @@ Placeholder keys are case-sensitive and must match the credential field names ex
 
 A **Provider** holds the credentials, and a **Scope** binds those credentials to the MCP server. Both are created in a single flow.
 
-Navigate to **AI Admin → Providers**, select the tab matching your server's category (for example **Other** for a generic tool, or **Observability** for Grafana), and click **+ Add Provider**.
+Navigate to **Administration → Settings → Providers**, select the tab matching your server's category (for example **Other** for a generic tool, or **Observability** for Grafana), and click **+ Add Provider**.
 
 The page walks through three sections in order — **Provider Details**, **Credentials**, and **Scope** — shown in the rail on the right.
 

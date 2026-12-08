@@ -122,7 +122,14 @@ BEDROCK_GUARDRAIL_IDENTIFIER = <GuardrailId from CloudFormation output>
 BEDROCK_GUARDRAIL_VERSION = 1
 ```
 
-**Per workspace** — the Workspace model includes a `GuardrailId` field that allows different guardrail configurations per customer or environment in a multi-tenant deployment. This is useful when different workspaces have different compliance requirements.
+**Per project, workspace, or system** — a guardrail can also be set for a single project or workspace, or as the platform-wide default. Each agent request uses the most specific value:
+
+1. The project's `bedrockGuardrailId` metadata key, when the ticket comes from a project
+2. The workspace's `bedrockGuardrailId` metadata key
+3. The `BEDROCK_GUARDRAIL_IDENTIFIER` variable set on the agent in the Helm chart (above)
+4. A `bedrockGuardrailId` setting in **Administration → Settings → System Settings**
+
+Set the project and workspace values as **Metadata** key/value pairs on the project or workspace. A project value replaces the workspace value rather than adding to it. Guardrails apply only when the agent uses your Bedrock provider.
 
 ---
 

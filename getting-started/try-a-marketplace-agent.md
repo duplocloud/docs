@@ -41,7 +41,7 @@ When you're done with the walkthrough, remove the app with `docker rm -f juice-s
 {% step %}
 ### Open the Agent Marketplace
 
-Go to **AI Admin → Marketplace** and open the **Agent Marketplace** tab. Find the **DAST** card, under **Security & Compliance**, and click **Activate**.
+Go to **Administration → Marketplace** and open the **Agent Marketplace** tab. Find the **DAST** card, under **Security & Compliance**, and click **Activate**.
 
 <figure><img src="../.gitbook/assets/qs-step2-01-marketplace.png" alt="Agent Marketplace with the DAST card and an Activate button"><figcaption><p>DAST in the Agent Marketplace</p></figcaption></figure>
 {% endstep %}

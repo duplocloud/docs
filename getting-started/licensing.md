@@ -82,7 +82,7 @@ The DevKit stores its trial license for you (see above). For a portal you run yo
 | Method                     | When to use                                                                    | How                                                                          |
 | -------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
 | **Helm values** (install)  | New installs, GitOps-managed deployments, and anywhere the token should be part of the deployed configuration | Set `secrets.licensingToken` in `values.yaml` before `helm install`          |
-| **License page** (manual)  | Applying a license after install, replacing a lapsed or re-issued license, recovering from a failed license without a redeploy | **AI Admin → Access Control → License → Apply New License** (steps below)    |
+| **License page** (manual)  | Applying a license after install, replacing a lapsed or re-issued license, recovering from a failed license without a redeploy | **Administration → Access Control → License → Apply New License** (steps below)    |
 
 Both methods result in the same thing: a verified license persisted in the platform database and in force immediately. A license applied from the License page survives restarts and upgrades. When more than one token has been supplied, the **most recently issued** one wins — a token older than the one already installed is refused.
 
@@ -121,7 +121,7 @@ Use this when the deployment is already running — for example when the Helm va
 
 #### Step 1 — Navigate to Access Control → License
 
-Go to **AI Admin → Access Control** in the left-hand navigation and click the **License** tab. The page shows the installed license (if any) at the top and the entitlement limits in the table below.
+Go to **Administration → Access Control** in the left-hand navigation and click the **License** tab. The page shows the installed license (if any) at the top and the entitlement limits in the table below.
 
 ![Step 1 — License tab](../.gitbook/assets/license-step-01-license-tab.png)
 

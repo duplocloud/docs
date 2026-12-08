@@ -22,7 +22,7 @@ A user provisioned via [Azure AD & Okta User Sync](azure-ad-okta-user-sync.md) s
 
 ## Step 1 — Navigate to Access Control
 
-Go to **AI Admin → Access Control** in the left-hand navigation, then click the **User** tab. This shows a table of all existing users with their display name, email, role, and last login.
+Go to **Administration → Access Control** in the left-hand navigation, then click the **User** tab. This shows a table of all existing users with their display name, email, role, and last login.
 
 ![Step 1 — Users list](../../.gitbook/assets/users-step-01-list.png)
 

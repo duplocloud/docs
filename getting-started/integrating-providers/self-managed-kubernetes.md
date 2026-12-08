@@ -146,7 +146,7 @@ For self-managed clusters the API server usually presents a **self-signed or pri
 
 ## Step 4 — Add the Kubernetes provider
 
-In DuploCloud, go to **AI Admin** → **Providers** → **IT**, then open the **Kubernetes** tab and click **+ Add**. Fill in:
+In DuploCloud, go to **Administration** → **Settings** → **Providers** → **IT**, then open the **Kubernetes** tab and click **+ Add**. Fill in:
 
 * **Name** — a label for this cluster in DuploCloud
 * **Type** — select **Other** (the generic Kubernetes type, for clusters not managed through a cloud account)

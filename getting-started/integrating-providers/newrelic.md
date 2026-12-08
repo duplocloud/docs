@@ -10,7 +10,7 @@ This guide walks through adding New Relic as a provider in DuploCloud, configuri
 
 ## Step 1 — Navigate to the Observability Providers
 
-Go to **AI Admin** → **Providers** → **IT**, then click the **Observability** tab.
+Go to **Administration** → **Settings** → **Providers** → **IT**, then click the **Observability** tab.
 
 ![Observability providers list](../../.gitbook/assets/newrelic-step-02.png)
 

@@ -19,7 +19,7 @@ A permission set is a reusable bundle of access rules. It isn't tied to a worksp
 
 ## Step 1 — Navigate to Access Control
 
-Go to **AI Admin → Access Control** in the left-hand navigation. The page opens on the **Permissions** tab by default, which lists all existing permission sets.
+Go to **Administration → Access Control** in the left-hand navigation. The page opens on the **Permissions** tab by default, which lists all existing permission sets.
 
 ![Step 1 — Permissions tab](../../.gitbook/assets/permission-sets-step-01-list.png)
 

@@ -53,7 +53,6 @@ Changes in: `Frontend` `Backend`
 
 Agents that are still in a lead-capture stage now show a Contact us link in place of Activate, Purchase, or Install.
 - Applies everywhere the agent appears: card, spotlight, recommended list, agent page, and as another agent's dependency
-- Works on both the public and the in-product Marketplace
 - There's no way to reach checkout for these agents
 
 Changes in: `Frontend` `Backend`
@@ -64,7 +63,6 @@ Changes in: `Frontend` `Backend`
 
 When an agent entitlement ends, the agent is now removed from the HelpDesk portal automatically.
 - Covers expired, cancelled, payment-failed, and staff-removed entitlements
-- Rolling out first on the `hdst-stable` channel
 
 Changes in: `Helm` `Backend`
 

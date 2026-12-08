@@ -33,7 +33,7 @@ Memories are managed from **AI Admin**, not from inside a specific agent's works
 
 ![](../../.gitbook/assets/agent-memories-step-02-app-switcher-open.png)
 
-In **AI Admin**, expand the **LLM Settings** group in the left sidebar and select **Memories**.
+In **AI Admin**, go to **Administration → LLM Settings → Memories**.
 
 ![](../../.gitbook/assets/agent-memories-step-04-sidebar-memories-highlight.png)
 
@@ -109,3 +109,12 @@ The agent reads the memory and answers directly from it, without needing to be t
 The same **Workspace Memory** toggle is available on any open ticket's **Details** panel, so you can check or turn off memory for that specific conversation at any time:
 
 ![](../../.gitbook/assets/agent-memories-step-23-new-ticket-memory-toggle-panel.png)
+
+## Turning memory off for a project, workspace, or the platform
+
+To switch the memory feature off more broadly, set `agentMemoryEnabled` to `false`:
+
+* For one project or workspace, as a **Metadata** key on that project or workspace
+* For the whole platform, as a setting in **Administration → Settings → System Settings**
+
+The most specific value wins: project, then workspace, then the platform setting. Memory is on when none is set. With the feature off, the per-ticket toggle has no effect.

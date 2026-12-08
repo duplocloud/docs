@@ -22,7 +22,7 @@ Navigate to **Security & access** in the left sidebar. Scroll down to the **Pers
 
 ## Step 2 — Register the Linear MCP Server
 
-In DuploCloud, go to **AI Admin → MCP Servers** and click **+ Add MCP Server**.
+In DuploCloud, go to **Administration → Settings → MCP Servers** and click **+ Add MCP Server**.
 
 ![MCP Servers list](../../.gitbook/assets/linear-a1-01-mcp-servers-list.png)
 
@@ -46,7 +46,7 @@ Click **Create**. (The **Metadata** section is optional — see [Registering an 
 
 ## Step 3 — Create the Provider and Scope
 
-Go to **AI Admin → Providers → IT**, select the **Other** tab, and click **+ Add Provider**. The page walks through three sections in order — Provider Details, Credentials, and Scope — described in full under [Create the Provider, credential, and Scope](../../armor/mcp-servers/README.md#stage-2-create-the-provider-credential-and-scope).
+Go to **Administration → Settings → Providers → IT**, select the **Other** tab, and click **+ Add Provider**. The page walks through three sections in order — Provider Details, Credentials, and Scope — described in full under [Create the Provider, credential, and Scope](../../armor/mcp-servers/README.md#stage-2-create-the-provider-credential-and-scope).
 
 **Provider Details**
 

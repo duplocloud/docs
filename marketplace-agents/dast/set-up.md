@@ -17,7 +17,7 @@ DAST needs no cloud (AWS, Azure or GCP) access. The only credentials it uses are
 
 ## Activate DAST
 
-1. Switch to **AI Admin**, open **Marketplace**, and select the **Agent Marketplace** tab.
+1. Switch to **AI Admin**, open **Administration → Marketplace**, and select the **Agent Marketplace** tab.
 2. Find the **DAST** card under **Security & Compliance** and click **Activate**.
 
    <figure><img src="../../.gitbook/assets/qs-step2-01-marketplace.png" alt="Agent Marketplace with the DAST card and its Activate button"><figcaption><p>DAST in the Agent Marketplace</p></figcaption></figure>
@@ -34,7 +34,7 @@ When it finishes, switch to your workspace. DAST appears in the left menu under 
 
 Without a login, ZAP only sees what an anonymous visitor sees: usually the sign-in page and public assets. To scan the pages and APIs behind sign-in, store a test login as an **Other** provider and attach its scope to the workspace.
 
-1. In **AI Admin**, open **Settings → Providers → IT**, select the **Other** tab, and click **Add Provider**.
+1. In **AI Admin**, open **Administration → Settings → Providers → IT**, select the **Other** tab, and click **Add Provider**.
 2. Enter a **Name** and set **Account ID** to the application's base URL, for example `https://app.example.com`. DAST resolves a relative `loginUrl` against this value.
 
    <figure><img src="../../.gitbook/assets/dast-01-login-provider.png" alt="Add Provider form with type Other, a name and the application URL as the Account ID"><figcaption><p>An Other provider for the application login</p></figcaption></figure>

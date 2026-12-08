@@ -12,7 +12,7 @@ This is distinct from [AI Dashboards](ai-dashboards.md), which are agent-built d
 
 ## Platform Analytics Dashboard
 
-Go to **AI Admin → Analytics → Platform Analytics**. The **Overview** tab shows platform-wide totals — users, active users in the last 30 days, groups, tickets, projects, workspaces, providers, skills, and personas.
+Go to **Administration → Analytics → Platform Analytics**. The **Overview** tab shows platform-wide totals — users, active users in the last 30 days, groups, tickets, projects, workspaces, providers, skills, and personas.
 
 ![Platform Analytics overview](../.gitbook/assets/analytics-step-01-overview.png)
 
@@ -60,7 +60,7 @@ You can also use a LangFuse instance you run yourself. It must allow the portal 
 
 ### LangFuse
 
-Go to **AI Admin → Analytics → Observability → LangFuse**. The page embeds the LangFuse UI, so you can browse projects, traces, and sessions without leaving the portal.
+Go to **Administration → Analytics → Langfuse → Langfuse**. The page embeds the LangFuse UI, so you can browse projects, traces, and sessions without leaving the portal.
 
 ![LangFuse embedded in the portal](../.gitbook/assets/analytics-step-07-langfuse.png)
 
@@ -68,7 +68,7 @@ The page shows the URL saved in the `langfuse-url` [System Setting](settings.md#
 
 ### LangFuse Sessions
 
-Go to **AI Admin → Analytics → Observability → LangFuse Sessions** to search agent sessions without opening LangFuse.
+Go to **Administration → Analytics → Langfuse → Sessions** to search agent sessions without opening LangFuse.
 
 ![LangFuse Sessions](../.gitbook/assets/analytics-step-08-langfuse-sessions.png)
 

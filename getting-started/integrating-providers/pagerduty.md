@@ -10,7 +10,7 @@ This guide walks through adding PagerDuty as an Incident Management provider in 
 
 ## Step 1 — Navigate to the Incident Management Providers
 
-Go to **AI Admin** → **Providers** → **IT**, then click the **Incident Management** tab. This lists all incident management providers connected to your account.
+Go to **Administration** → **Settings** → **Providers** → **IT**, then click the **Incident Management** tab. This lists all incident management providers connected to your account.
 
 ![Incident Management providers list](../../.gitbook/assets/pagerduty-step-02.png)
 
