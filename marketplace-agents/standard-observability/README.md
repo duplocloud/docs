@@ -54,7 +54,7 @@ Administrators also have a setup page, under **Agent Setup > Standard Observabil
 | Cluster | Amazon EKS, with **FluxCD** and the **AWS Load Balancer Controller** running |
 | Optional on the cluster | Cluster autoscaler, so the node pool can scale. external-dns, if you want DNS records created for you. |
 | Credentials | An **AWS scope** and a **Kubernetes scope** for the cluster, both attached to the workspace. One IAM role can serve both. |
-| Modes | **Standalone**: uses only the AWS and Kubernetes scopes. **Use the DevOps extension**: also uses the workspace's DevOps environment and resource group, and is offered only where that extension is available. |
+| Modes | **Standalone**: uses only the AWS and Kubernetes scopes. **Use the Infrastructure Agent**: also uses the workspace's Infrastructure Agent environment and resource group, and is offered only where that agent is available. |
 | Not covered | Other clouds, Alertmanager and alert routing, installing cluster add-ons, and collector-only setups for other clusters |
 
 ## In this section

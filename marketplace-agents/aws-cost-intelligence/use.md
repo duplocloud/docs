@@ -40,7 +40,7 @@ Tag Attribution, Action Center and Resource Ownership each add AWS requests to e
 * **Summary tiles.** A tile with **View in** under it opens the tab that breaks that number down, sometimes already filtered.
 * **Zoom.** Drag the slider under a trend chart, or scroll inside it.
 * **PDF.** The **PDF** menu exports the current tab or every tab.
-* **Theme.** The light and dark switch applies to the whole extension and is remembered.
+* **Theme.** The light and dark switch applies to the whole agent and is remembered.
 * **Settings.** Dashboards with options (KPI and Modernization, Tag Attribution, Action Center) have a **Settings** button in the header.
 
 After each sync the tabs are rebuilt in the background, one at a time. A tab that isn't rebuilt yet shows its previous figures, and swaps in the new ones a few seconds later.
@@ -102,7 +102,7 @@ Resource Ownership reads what exists in each member account and the last 90 days
 
 ![The Resource Ownership overview, with monthly run rate, waste per month, the next 90 days and the share with no known owner](../../.gitbook/assets/cost-intel-10-resource-ownership.png)
 
-Each resource gets an **Owner** to ask: the owner tag, an owner confirmed in the extension, or the person CloudTrail shows creating it. DuploCloud's tenant and project tags appear in their own **Tenant** column, never as the owner.
+Each resource gets an **Owner** to ask: the owner tag, an owner confirmed in the agent, or the person CloudTrail shows creating it. DuploCloud's tenant and project tags appear in their own **Tenant** column, never as the owner.
 
 | Tab | Shows |
 | --- | --- |
@@ -214,7 +214,7 @@ Anyone who can see the source can read the policies. Only a platform administrat
 
 ![The Add policy tab, with a box to describe the policy, example policies and the Rephrase and review button](../../.gitbook/assets/cost-intel-17-add-policy.png)
 
-**Edit** saves a new version. **History** lists every change, and **Restore** puts an earlier version back. A rule can only use what the extension reads. One that needs anything else shows as **can't be checked yet**, naming the data it needs.
+**Edit** saves a new version. **History** lists every change, and **Restore** puts an earlier version back. A rule can only use what the agent reads. One that needs anything else shows as **can't be checked yet**, naming the data it needs.
 
 ## Build a custom dashboard
 

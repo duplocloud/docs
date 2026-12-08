@@ -8,7 +8,7 @@ A Resource Group is the isolation boundary of the Infrastructure Agent. Every re
 
 | Cloud | What the Resource Group creates |
 | --- | --- |
-| **AWS** | An IAM role and policies (including the account-wide `duplo-rg-common` policy), security groups, a KMS key, and an EC2 key pair |
+| **AWS** | An IAM role and policies (including the account-wide `duplo-rg-common` policy), security groups, a KMS key, and an EC2 key pair (when SSH access is on) |
 | **Azure** | An Azure resource group, plus a managed identity that the group's resources use to deploy into it and to read and write Key Vault secrets |
 | **Oracle Cloud (OCI)** | A compartment. Access is granted by your tenancy's IAM policies, so no identity is created |
 
@@ -26,6 +26,7 @@ A Resource Group holds two kinds of children:
 | **Cluster** | The Cluster Baseline whose cluster the group's Kubernetes resources run on |
 | **Region** | The cloud region |
 | **Tags** | Optional. User-defined tags inherited by every resource in the group |
+| **SSH Access** | AWS only. Off by default: hosts are reached through SSM Session Manager only |
 
 ## Tags
 
@@ -41,6 +42,15 @@ The platform stamps its own mandatory `duplocloud-ai-*` tags — workspace, envi
 {% hint style="info" %}
 On Azure resource groups there is a second, separate tag list that applies only to the Azure resource group object itself, not to the resources inside it. The **Tags** field described here is the cloud-agnostic one that propagates to children.
 {% endhint %}
+
+## SSH access
+
+On AWS, each Resource Group decides whether its EC2 hosts can be reached over SSH.
+
+* **Off (default for new groups):** no SSH key pair is created, and the host page hides **Connection Details** and **Download Key**. Connect with **Open SSM Session**, or copy the `aws ssm start-session` command from the host's **Local SSM Access** panel.
+* **On:** the group gets a shared SSH key pair for its hosts.
+
+Change it later from the Resource Group's page. Turning SSH off asks you to confirm, because the key is deleted permanently: hosts already running keep the access they have, but their key can't be downloaded again. Turning it back on creates a new key, used by new hosts only. Resource groups created before this setting existed keep SSH on.
 
 ## Deprovisioning
 

@@ -132,6 +132,10 @@ You can click **Resume** at any time before that date to keep the agent.
 
 If you uninstall an agent from your portal, the console can cancel the purchase for you. For a company-billed agent, removing its last install cancels the purchase. For a per-environment agent, uninstalling frees that environment's seat, but billing continues. Reinstalling before the end date undoes a cancellation caused by an uninstall. The people who can buy agents get an email each time this happens.
 
+### When a purchase ends
+
+When your entitlement to an agent ends, because the purchase expired, was cancelled, its payment failed, or DuploCloud removed it, the agent is removed from your portal automatically. Buying the agent again lets you reinstall it.
+
 ### Change seats
 
 A per-environment agent has one seat per environment.

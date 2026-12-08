@@ -4,10 +4,6 @@ description: Activate agents from the Agent Marketplace, and build your own in A
 
 # Agents
 
-{% hint style="info" %}
-This page reflects an in-progress rename: **Extensions** is becoming **Agents** in the portal. The change is merged but not yet in a release. If your sidebar still says **Extensions** and **Studio**, the same screens are there under the old names.
-{% endhint %}
-
 Agents add capabilities to the platform — API resources, menu entries, and skills — loaded at runtime without redeploying the portal. Whether you activate one from the Marketplace or build your own, the portal calls it an **agent**. The only place the old name remains is the package you upload, `extension.zip`.
 
 There are two places to work with agents, and they do different jobs:

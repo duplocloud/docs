@@ -62,7 +62,7 @@ To run provisioning again after you fix a cause, open the stack, select **Edit**
 No. They're shared cluster add-ons you provide. The wizard checks for them.
 
 **What is the difference between the two modes?**
-**Standalone** needs only an AWS scope and a Kubernetes scope. **Use the DevOps extension** also ties the stack to a DevOps environment and resource group, and is offered only where that extension is available. You can't change the mode later.
+**Standalone** needs only an AWS scope and a Kubernetes scope. **Use the Infrastructure Agent** also ties the stack to an Infrastructure Agent environment and resource group, and is offered only where that agent is available. You can't change the mode later.
 
 **Where do my logs go, and for how long?**
 To the stack's S3 bucket through Loki. They're kept for one year by default, and you can change that on **Log Storage**.

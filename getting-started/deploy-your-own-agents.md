@@ -1,18 +1,17 @@
 ---
-description: Build an agent in the DevKit and get it running in your own portal, by upload, from the DevKit or CI, or from GitHub releases.
+description: Build an agent in the DevKit and get it running in your own portal, by upload or from the DevKit or CI.
 ---
 
 # Deploy Your Own Agents
 
-You can deploy agents you build yourself to your own portal today. You build an agent in the [DevKit](install-the-devkit.md) on your machine, and the build produces one file, `extension.zip`. Getting that file into your portal takes one of three routes:
+You can deploy agents you build yourself to your own portal today. You build an agent in the [DevKit](install-the-devkit.md) on your machine, and the build produces one file, `extension.zip`. Getting that file into your portal takes one of two routes:
 
 | Route | Best for |
 | --- | --- |
 | [Upload it in the portal](#upload-it-in-the-portal) | A one-off install, or trying a build on a portal you don't script against |
 | [Push it from the DevKit or CI](#push-it-from-the-devkit-or-ci) | Day-to-day work: every build lands in your portal, and CI can deploy on every merge |
-| [Install it from GitHub releases](#install-it-from-github-releases) | Letting portal admins choose and update versions in the portal, from releases your CI cuts |
 
-All three load the agent without restarting the portal. Your agent stays private: only DuploCloud can list an agent in the public [Agent Marketplace](marketplace.md).
+Both load the agent without restarting the portal. Your agent stays private: only DuploCloud can list an agent in the public [Agent Marketplace](marketplace.md).
 
 {% hint style="info" %}
 A free license limits how many agents a portal can run. The [License](licensing.md) page in your portal shows your limits.
@@ -91,68 +90,9 @@ The build downloads the portal's SDK from `DUPLO_HOST`, so the portal must be re
 
 ***
 
-## Install it from GitHub releases
+## Publish versions as GitHub releases
 
-The DevKit's release workflow, `.github/workflows/release.yml`, cuts a GitHub release with `extension.zip` attached each time you bump `version` in an agent's `manifest.json` and push to `main`. Portal admins can then install and update those releases from the **Extension Library** tab under **AI Admin → Extensions**, picking a version and reading its release notes before they install.
-
-
-The Library lists the agents named in a registry file, `registry.yaml`, held in a GitHub repository. By default your portal reads DuploCloud's registry, so DuploCloud's own agents are listed. To list your own agents, point your portal at a registry repository of your own.
-
-{% stepper %}
-{% step %}
-### Create a registry repository
-
-Create a GitHub repository holding a `registry.yaml` at its root, with one entry per agent:
-
-```yaml
-apiVersion: v1
-extensions:
-  - id: com.example.billing          # the id in the agent's manifest.json
-    name: Billing
-    description: Billing reports for the finance team.
-    category: Operations
-    icon: 💳
-    sourceRepo: example-org/billing-agent   # the repository whose releases carry extension.zip
-```
-
-DuploCloud's public [registry](https://github.com/duplocloud/duploai-extension-registry) shows the format. Copy its entries into yours if you also want DuploCloud's agents in your Library.
-{% endstep %}
-
-{% step %}
-### Connect GitHub
-
-In your portal, add a GitHub source-control provider and a scope named `github`. See [GitHub](integrating-providers/github.md). The scope's token needs read access to your registry repository and to every agent repository it lists. The Library uses that scope for every GitHub call, so private repositories work.
-{% endstep %}
-
-{% step %}
-### Point your portal at your registry
-
-Set the registry repository as an environment variable on the portal's backend, in your Helm values:
-
-```yaml
-backend:
-  extraEnv:
-    - name: Extensions__DefaultRegistryRepo
-      value: example-org/agent-registry
-```
-
-Apply the change with a Helm upgrade.
-{% endstep %}
-
-{% step %}
-### Install from the Library
-
-Go to **AI Admin → Extensions → Extension Library** and click **Refresh**. Click **Install** on your agent, pick a version, and click **Install**.
-{% endstep %}
-{% endstepper %}
-
-{% hint style="info" %}
-The **Extension Library** tab is called **Agent Marketplace** in the renamed portal, and where it reads its list from is still changing. This route describes the current release.
-{% endhint %}
-
-{% hint style="info" %}
-If a release doesn't appear in the Library, check that it carries an asset named exactly `extension.zip` and that the `github` scope's token can read its repository.
-{% endhint %}
+The DevKit's release workflow, `.github/workflows/release.yml`, cuts a GitHub release with `extension.zip` attached each time you bump `version` in an agent's `manifest.json` and push to `main`. This suits portals run by people other than the agent's builders: the release notes say what changed, and a portal admin downloads that release's `extension.zip` and [uploads it](#upload-it-in-the-portal) when they choose to update.
 
 ***
 
@@ -160,7 +100,7 @@ If a release doesn't appear in the Library, check that it carries an asset named
 
 * **Uploading** is quickest when you have a zip in hand and want it running now. Nothing is tracked, and a portal admin repeats the upload for every new version.
 * **Pushing from the DevKit or CI** suits the team building the agent. Each build replaces the running copy, and CI keeps the portal in step with `main`.
-* **Installing from GitHub releases** suits portals run by people other than the agent's builders. Admins see the available versions with release notes and choose when to update.
+* **Publishing GitHub releases** adds versioned zips with release notes on top of either route, for admins who choose when to update.
 
 ***
 
@@ -172,7 +112,7 @@ Portals will soon require signed agents by default, and refuse an agent without 
 * **A signing key and its certificate**, created by your team in the console. The console shows the private key once, at creation. Store it as a CI secret.
 * **Signing in CI**, with the DevKit's `.github/actions/extension-sign` action. It writes `extension.zip.sig` next to the zip. See "Signing a build" in the DevKit's [releasing guide](https://github.com/duplocloud/devkit/blob/main/docs/releasing-extensions.md).
 
-Until signing is enforced, the three routes above work with unsigned agents.
+Until signing is enforced, both routes above work with unsigned agents.
 
 ***
 

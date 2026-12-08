@@ -119,6 +119,14 @@ This is a different thing from a resource's own **scope binding** — the cloud 
 
 ***
 
+## Clone a permission set
+
+To start from an existing set, open the row's **⋮** menu in the Permissions list (or the set's own page) and click **Clone**. The Add form opens with the source's description and every rule filled in, and a name like `copy-of-<source>`. Change what you need and submit. The source set isn't changed, and group assignments aren't copied.
+
+You can clone the auto-created default sets too, even though they can't be edited or deleted. The clone's description reads "Based on <name>". A set's name can't start with `default-workspace-`, because that prefix is reserved for auto-created sets.
+
+***
+
 ## Assigning This Permission Set to a User
 
 Creating a permission set doesn't assign it to anyone. To attach it to a user or a group of users, see [User Groups](user-groups.md).

@@ -19,9 +19,9 @@ The wizard has two configurations, chosen on the first step:
 ![The Basics step of the wizard in Full configuration, with the recommended scopes chosen](../../.gitbook/assets/std-obs-03-wizard-basics.png)
 
 - **Stack Name**: letters, numbers and hyphens, for example `logging-prod`. You can't change it later.
-- **Provisioning Mode**, offered only where the DevOps extension is available:
-  - **Use the DevOps extension**: the stack belongs to a DevOps environment and resource group, which you choose or create here.
-  - **Standalone (AWS and Kubernetes scopes only)**: the stack uses only the two scopes. Where the DevOps extension isn't available, this is the only mode.
+- **Provisioning Mode**, offered only where the Infrastructure Agent is available:
+  - **Use the Infrastructure Agent**: the stack belongs to an Infrastructure Agent environment and resource group, which you choose or create here.
+  - **Standalone (AWS and Kubernetes scopes only)**: the stack uses only the two scopes. Where the Infrastructure Agent isn't available, this is the only mode.
 - **AWS Scope** and **Kubernetes Scope**: the credentials the agent uses. Scopes that match the cluster are listed first and marked **recommended**. If no scope matches, the administrator's default is selected.
 - **Region** and **EKS Cluster**: the cluster the stack runs on. The list shows the clusters in that region that the Kubernetes scope can reach.
 - **Namespace**: an existing namespace, or a new one. Leave it blank to use `observability`. If the namespace already exists, the stack uses it as it is and never deletes it.

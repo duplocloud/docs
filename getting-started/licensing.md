@@ -180,6 +180,14 @@ An expired license does not stop the platform. Users can still sign in, and exis
 
 ***
 
+## When you reach a license limit
+
+If an action would go over a limit in your license, such as adding a user, workspace, provider or agent, or opening a ticket past the monthly allowance, the portal refuses it and opens a **License limit reached** window instead of an error. It explains which limit was hit and lists ways to reach DuploCloud sales: email (with a copy button), Slack, and **Book a call**. The same contacts are on the License tab.
+
+When you bulk-create tickets, the batch stops at the first refusal. The remaining rows stay **Pending**, so you can send them again once the limit is raised.
+
+***
+
 ## Troubleshooting
 
 | Symptom or reason                           | Cause                                                                                     | Fix                                                                                                      |
