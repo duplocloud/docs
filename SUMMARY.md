@@ -196,7 +196,7 @@
 * [Product Updates](product-updates.md)
 * [Reporting AI Concerns](reporting-ai-concerns.md)
 * [Onboarding](getting-started/duplocloud-onboarding.md)
-* [Support Options: Standard vs. Managed Operations](getting-started/duplocloud-support-options-standard-vs.-managed-operations.md)
+* [Plans and Support](getting-started/duplocloud-support-options-standard-vs.-managed-operations.md)
 * [Getting Help with DuploCloud](getting-started/duplocloud-support-model.md)
 
 ## Automation Platform

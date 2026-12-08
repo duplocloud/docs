@@ -1,109 +1,110 @@
 ---
-description: What you can expect during the DuploCloud onboarding process
+description: What you can expect when a Forward Deployed Engineer onboards your team
 ---
 
 # Onboarding
 
-## Phase 1. Kickoff and Delivery
+On Pro and Enterprise plans, a Forward Deployed Engineer onboards your team. This page describes how that onboarding runs. See [Plans and Support](duplocloud-support-options-standard-vs.-managed-operations.md) for what each plan includes.
 
-During Kickoff and Delivery, your Team learns about the DuploCloud onboarding flow and what to expect in each phase. Our Team works closely with yours to review your project scope and objectives, technical specifications and information, and important dates and deadlines.&#x20;
+{% hint style="info" %}
+On the Starter plan you onboard yourself. Follow the [Quick Start](choose-your-path.md) to install the DevKit, connect your providers and run your first agent, then [deploy a portal to your cloud](deploy-to-your-cloud.md) when your team is ready to share it.
+{% endhint %}
 
-By the end of this phase, DuploCloud engineers will configure a DuploCloud Platform in your company's cloud account. We will ask your Team for any feedback about the onboarding approach to improve the process in the future.&#x20;
+## Phase 1. Kickoff
 
-### Your Team Provides:&#x20;
+During Kickoff, your team learns about the onboarding flow and what to expect in each phase. DuploCloud's team works closely with yours to review your project scope and objectives, technical details, and important dates and deadlines.
 
-* Project details, including objectives, technical specifications, and dates/deadlines.
+By the end of this phase, your DuploCloud portal is deployed in your own cloud account. We also ask for your feedback on the onboarding approach so we can keep improving it.
+
+### Your Team Provides:
+
+* Project details, including objectives, technical specifications, and dates or deadlines.
 * A list of project members and roles.
-* A new cloud account with access for DuploCloud engineers.
-* Read-only access to your existing accounts, documents, repositories, and artifacts.&#x20;
+* A cloud account for the portal, with the access the DuploCloud team needs to deploy it.
+* Read-only access to the existing accounts, documents and repositories in scope.
 
 ### DuploCloud Provides:
 
-* Introduction to the onboarding process.
-* A DuploCloud Platform in your new cloud account.
+* An introduction to the onboarding process.
+* Your DuploCloud portal, deployed in your cloud account.
 
 ## Phase 2. Assessment and Project Planning
 
-In the Assessment and Project Planning phase, DuploCloud engineers create and review a high-level block diagram of your project architecture, verify your containerization/migration needs, and confirm your service configurations, interdependencies, and data migration requirements. We also complete a compliance assessment to ensure your project meets all required compliance guidelines. Together, Teams choose a working-session cadence that aligns with your project needs and timeline.&#x20;
+In Assessment and Project Planning, DuploCloud's engineers review your architecture, the infrastructure and tools in scope, and your compliance requirements. Together, we decide which [Marketplace agents](../marketplace-agents/README.md) cover your goals, whether any need configuring for your environment, and which custom agents to build. Our teams also agree on a working-session cadence that fits your timeline.
+
+By the end of this phase, your team has access to the portal and a detailed project plan. No workloads have been deployed and no existing infrastructure has been connected yet.
+
+### Your Team Provides:
+
+* Confirmation of the services, environments and tools in scope.
+* Questions or feedback on the project plan.
+* Input for the working-session plan.
+
+### DuploCloud Provides:
+
+* A list of in-scope services and their status.
+* A project plan for the initial deployment.
+* A proposed structure of workspaces, providers and scopes.
+* An assessment of which Marketplace agents to use and which custom agents to build.
+* Portal access for your team.
+* A recurring working-session schedule.
+
+## Phase 3. Initial Deployment
+
+In this phase, DuploCloud's engineers set up your development environment. We connect your cloud accounts, clusters, repositories and tools as providers, activate the agents in the plan, and build any custom agents. During the working sessions, we train your team on the platform as we go.
+
+If you're connecting existing infrastructure, we map your existing development environments and namespaces, connect them to the agents for observability and security, and test the agentic workflows against them. We aim to cover most of the use cases in scope.
 
 {% hint style="info" %}
-In this phase we confirm if the Agents that are available out-of-the-box accomplish the required automation goals or we need to tweak those Agents or write new ones.&#x20;
+In large organizations, onboarding aims to cover a representative set of use cases, and your internal teams extend it from there. In smaller organizations, onboarding can often cover nearly every use case and continue through to production.
 {% endhint %}
 
-By the conclusion of this phase, we will provide you with a DuploCloud Portal your Team can access and detailed information about the project plan. So far no new workload has been deployed or an existing infrastructure been imported into the Dev Environment.
+### Your Team Provides:
 
-### Your Team Provides:&#x20;
-
-* Verification of your project's containerization needs, service configurations, interdependencies, and data migration requirements.
-* Project plan questions or feedback.
-* Input for the creation of a working session plan.
+* Any necessary application changes.
+* Testing and sign-off of the development environment.
 
 ### DuploCloud Provides:
 
-* List of in-scope services and their statuses.
-* Project plan for the initial workload deployment.
-* Confirmation of Tenant structure.
-* Assessment of any new AI Agents that should be built (if any).
-* A DuploCloud Portal with access for your Team.
-* Recurring working session schedule.
+* A working development environment with the agreed agents, for testing.
+* Training on the platform during the working sessions.
+* Custom agents, where they're in scope.
 
-## Phase 3. Initial Workload Deployment
+## Phase 4. CI/CD and Release Management
 
-In this phase, DuploCloud engineers deploy your Dev Environment, which includes all in-scope services and applications. During deployment working sessions, we provide your Team with comprehensive DuploCloud Platform training. Teams discuss and complete any necessary application-level changes and move on to app containerization, secret management, and Kubernetes configuration (where required). Finally, we review the Dev Environment and your Team's test plan.  &#x20;
+In CI/CD and Release Management, we identify the services and pipelines in scope, agree on how agents fit into your release process, and set it up. For example, the [GitHub CI/CD Workflows](../marketplace-agents/github-ci-cd-workflows/README.md) agent can start, approve and follow your GitHub Actions runs. We also train your team to extend the setup to new services.
 
-If we are importing existing infrastructure then we would map out the existing Dev Namespaces, wire them to the DuploCloud observability and security solution as appropriate and test out agentic workflows. We aim to accomplish a majority of required use cases.&#x20;
+### Your Team Provides:
 
-{% hint style="info" %}
-In large organizations during onboarding we only aim to achieve a representative set of use cases unlike a smaller organization where we can cover pretty much all use case and are ready to go live in a production environment fully managed by DuploCloud.
-{% endhint %}
-
-### Your Team Provides:&#x20;
-
-* Necessary application changes.
-* Dev Environment testing and signoff.
+* Input on your pipelines and release process.
+* Participation in knowledge sharing, training and demos.
 
 ### DuploCloud Provides:
 
-* A complete Dev Environment deployment for testing.
-* Training on the DuploCloud Platform during deployment work sessions.
-* Terraform code that can be used as a template for new environments, if needed.
-* Custom AI Agent where applicable
-
-## Phase 4. CI/CD & Release Management
-
-The CI/CD & Release Management phase involves identifying Services and Tenants to implement pipelines, selecting and agreeing on a pipeline implementation logic, and building the pipelines. DuploCloud builds an operational CI/CD pipeline for each Service and trains your Team to add and modify CI/CD pipelines in the future. &#x20;
-
-### Your Team Provides:&#x20;
-
-* Input for CI/CD pipeline development.
-* Participation in information/knowledge sharing, training, and demo.
-
-### DuploCloud Provides:
-
-* An operational CI/CD pipeline for each of the project’s Services.
-* Training so your Team can add and modify pipelines.
+* A working release process for the services in scope.
+* Training so your team can extend it to new services.
 
 ## Phase 5. Production Deployment
 
-The fifth phase, Production Deployment, focuses on the Production environment. During this phase, the DuploCloud Team works with your Team to confirm your high-availability requirements and apply any needed adjustments. We also review and update infrastructure component scale parameters (e.g., CPU and memory utilization) and monitoring and alerting configurations. Lastly, we review data migration requirements and formulate a production cutover plan.&#x20;
+Production Deployment focuses on your production environment. DuploCloud's team works with yours to confirm your high-availability requirements and apply any needed adjustments. We also review scale parameters, monitoring and alerting configuration, and data migration requirements, and agree on a production cutover plan.
 
-In large organization this covers only a subset of environments or use cases. The internal Teams take over from here and continue the process.
+In large organizations, this phase covers a subset of environments or use cases, and your internal teams continue from there.
 
 ### Shared Responsibilities
 
-* Deploy the Production environment
-* Test the Production environment
-* Stabilize production applications
+* Deploy the production environment.
+* Test the production environment.
+* Stabilize production applications.
 
-## Phase 6. Onboarding Signoff
+## Phase 6. Onboarding Sign-off
 
-Onboarding Signoff ensures that your Team is prepared for the following stages of support and operations, where you’ll receive ongoing maintenance assistance. We review your ongoing support needs, discuss your plans for the next 3 to 6 months, and establish the next steps with the Operations Team to ensure a smooth handover and continuity of service. On top of that, the DuploCloud Team delivers an updated architecture diagram, providing a clear and current overview of the system's structure. Lastly, we ask you for feedback about the onboarding experience, which is crucial for assessing the process and identifying areas for improvement.
+Onboarding Sign-off makes sure your team is ready to run the platform day to day. We review your ongoing support needs, discuss your plans for the next 3 to 6 months, and agree on next steps with DuploCloud's support team so the handover is smooth. DuploCloud also delivers an updated architecture diagram. Finally, we ask for your feedback on the onboarding experience, which helps us improve the process.
 
-### Your Team Provides:&#x20;
+### Your Team Provides:
 
 * Feedback about the onboarding experience.
 
 ### DuploCloud Provides:
 
-* An outline of your next steps with the Operations Team.
+* An outline of your next steps with DuploCloud's support team.
 * An updated architecture diagram.

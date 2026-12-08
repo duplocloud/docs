@@ -1,41 +1,34 @@
 ---
 description: >-
-  Support features included with the product and how to contact DuploCloud
-  Support
+  How to contact DuploCloud Support, and what support covers
 ---
 
 # Getting Help with DuploCloud
 
-DuploCloud offers hands-on 24/7 support for all customers via Slack or email. Automation and developer self-service are at the heart of the DuploCloud Platform. We are dedicated to helping you achieve hands-off automation as fast as possible via rapid deployment of managed services or customized Terraform scripts using our exclusive Terraform provider. Additionally, you can access various help options, including product documentation and customer support, directly from the DuploCloud Portal. For real-time answers tailored specifically to your organization's needs, ask customer support about Ask DuploCloud, our AI-powered assistant.
+How you get help depends on your plan. Starter users get community support; Pro and Enterprise include 24×7 support from DuploCloud's engineers. See [Plans and Support](duplocloud-support-options-standard-vs.-managed-operations.md) for what each plan includes.
 
 ## How to Contact DuploCloud for Support
 
-* Use the customer Slack or Microsoft Teams channel created during onboarding.
-* Email us at support@duplocloud.net.
-* Click the chat icon (<img src="../.gitbook/assets/Screenshot (314).png" alt="" data-size="line">) in the DuploCloud Portal to post your question. If we are unable to respond immediately, we will automatically create a ticket for you and someone from the DuploCloud engineering team will reach out to you ASAP
+* **Starter:** ask in the [DuploCloud community on Slack](https://join.slack.com/t/duplocloudcommunity/shared_invite/zt-4gumr4k13-wZ5cWedXcoo9I7SOUS2t9w), or email [support@duplocloud.net](mailto:support@duplocloud.net).
+* **Pro and Enterprise:** use the shared Slack or Microsoft Teams channel created during onboarding, or email [support@duplocloud.net](mailto:support@duplocloud.net).
+* **Problems with the AI's behaviour:** email [ai-reporting@duplocloud.net](mailto:ai-reporting@duplocloud.net). See [Reporting AI Concerns](../reporting-ai-concerns.md).
 
-## DuploCloud Support Features
+## What Support Covers
 
-Some of the support features we offer include:
+On Pro and Enterprise, support includes help with:
 
-* Debugging Agent performance and hallucinations.
-* Configuring changes in your public cloud infrastructures and associated Kubernetes (K8s) Constructs managed by DuploCloud.
-* Setting up CI/CD Pipelines.
-* Cloud Migration from any existing platform.
-* Proactive, tailored EKS Cluster Upgrades designed for minimum downtime impact.
-* Accelerated onboarding of existing Services.
-* Troubleshooting and debugging for:
-  * Apps and Services crashing.
-  * Slow of crashing OpenSearch or Database Instances.
-  * Proof-of-Concepts (PoCs) for third-party integrations, including roll-out to the development environment.
-  * Downtime during rolling Upgrades.
-  * Investigation and clarification of public cloud provider billing increases. Many times DuploCloud can suggest a more cost-effective alternative.
-  * Consolidation of third-party tools for which you currently subscribe that are included with your DuploCloud subscription.
-  * Adding a CI/CD Pipeline for a new Service.
+* Setting up, configuring and troubleshooting Marketplace agents and agents you build.
+* Debugging agent performance and unexpected AI behaviour, such as hallucinations.
+* Connecting providers and designing workspaces, scopes and permission sets.
+* Cloud and Kubernetes resources that the platform's agents manage, including Kubernetes upgrades.
+* Integrating agents with your CI/CD pipelines.
+* Investigating unexpected cloud cost increases.
+
+For hands-on work beyond support, such as migrations, on-call SRE or penetration testing, see [Expert Services](duplocloud-support-options-standard-vs.-managed-operations.md#expert-services).
 
 ## Unsupported or Partially Supported Features
 
-We cover most of your DevOps needs, but there are some limitations. Examples of needs we do not or only partially support include:
+Support has some limits. Examples of needs we do not or only partially support include:
 
 * Patching an application inside a Docker image.
 * Monitoring alerts in a Network Operations Center (NOC).
