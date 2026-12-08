@@ -187,7 +187,7 @@ Yes. DuploCloud always runs in your environment, never as a shared service:
 
 The portal ships as a Helm chart. You upgrade with `helm upgrade`, and you choose when — nothing is applied to your environment without you. Portals deployed with Cloud Setup can be checked for drift with **Check for changes**. Release notes for every version are in [Product Updates](product-updates.md).
 
-Agents update on their own schedule: an administrator updates a Marketplace agent from **AI Admin → Marketplace**, and a new version loads in the background without restarting the portal. See [Activate and Manage Agents](armor/extensions.md).
+Agents update on their own schedule: an administrator updates a Marketplace agent from **Administration → Marketplace**, and a new version loads in the background without restarting the portal. See [Activate and Manage Agents](armor/extensions.md).
 
 </details>
 
@@ -303,7 +303,7 @@ What the agent can access is set separately, by the [scopes](armor/providers/REA
 
 <summary>What are Marketplace agents, and which are available?</summary>
 
-Marketplace agents are ready-made agents built and maintained by DuploCloud. An administrator activates them from **AI Admin → Marketplace**. They include [Security Center](marketplace-agents/security-center/README.md), [AWS Cost Intelligence](marketplace-agents/aws-cost-intelligence/README.md), [SRE Workbench](marketplace-agents/sre/README.md), [DAST](marketplace-agents/dast/README.md), [Standard Observability](marketplace-agents/standard-observability/README.md), [GitHub CI/CD Workflows](marketplace-agents/github-ci-cd-workflows/README.md), [Instance Scheduler](marketplace-agents/instance-scheduler/README.md), [Kubernetes Upgrader](marketplace-agents/kubernetes-upgrade/README.md), [CVE Patch Agent](marketplace-agents/cve-agent/README.md) and the [Infrastructure Agent](aws-extension/aws-extension/README.md).
+Marketplace agents are ready-made agents built and maintained by DuploCloud. An administrator activates them from **Administration → Marketplace**. They include [Security Center](marketplace-agents/security-center/README.md), [AWS Cost Intelligence](marketplace-agents/aws-cost-intelligence/README.md), [SRE Workbench](marketplace-agents/sre/README.md), [DAST](marketplace-agents/dast/README.md), [Standard Observability](marketplace-agents/standard-observability/README.md), [GitHub CI/CD Workflows](marketplace-agents/github-ci-cd-workflows/README.md), [Instance Scheduler](marketplace-agents/instance-scheduler/README.md), [Kubernetes Upgrader](marketplace-agents/kubernetes-upgrade/README.md), [CVE Patch Agent](marketplace-agents/cve-agent/README.md) and the [Infrastructure Agent](aws-extension/aws-extension/README.md).
 
 See [Marketplace Agents](marketplace-agents/README.md) for the full list and [Agent Marketplace and Buying Agents](getting-started/marketplace.md) for how to get them.
 
@@ -446,7 +446,7 @@ A clean result means clean against Security Center's checks, not that your organ
 
 <summary>How much work is it to set up and maintain agents and skills?</summary>
 
-Marketplace agents and platform skills are maintained by DuploCloud. An administrator updates a Marketplace agent from **AI Admin → Marketplace**, and the new version loads in the background. Agents and skills you build yourself are yours to maintain.
+Marketplace agents and platform skills are maintained by DuploCloud. An administrator updates a Marketplace agent from **Administration → Marketplace**, and the new version loads in the background. Agents and skills you build yourself are yours to maintain.
 
 Skills encode their logic as explicit, versioned instructions — not trained weights. Updating a skill means editing text, not retraining a model.
 
@@ -651,7 +651,7 @@ Yes. Administrators manage login providers, including Okta and Keycloak, under *
 
 Git is connected as a Provider — the same way cloud accounts, Kubernetes and observability tools are:
 
-1. In **AI Admin → Workspaces → Providers**, open **Source Control** and click **+ Add Provider**.
+1. Go to **Administration → Settings → Providers → IT**, open the **Source Control** tab and click **+ Add Provider**.
 2. Follow the wizard: provider details, then credentials (for GitHub, a GitHub App or a token), then a scope that defines which repositories it covers.
 3. Attach the scope to a workspace, and select it on the tickets that need it.
 

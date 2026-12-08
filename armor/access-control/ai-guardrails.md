@@ -22,11 +22,19 @@ Credentials are never passed to the agent directly or stored in session context.
 
 ### Read-Only by Default
 
-The agent operates in read-only mode unless write permissions have been explicitly granted. Remediation actions — anything that modifies infrastructure — require human approval before execution.
+The agent operates in read-only mode unless write permissions have been explicitly granted. Remediation actions — anything that modifies infrastructure — require human approval before execution, unless an administrator has pre-approved them as described below.
 
 ### Human Approval Workflow
 
-Every proposed command or infrastructure change is surfaced to an engineer for review before it is applied. The agent proposes; the engineer approves. No action is taken autonomously on infrastructure.
+By default, every command the agent proposes is surfaced to an engineer for review before it runs. The agent proposes; the engineer approves.
+
+Administrators decide what may run without asking:
+
+* **[Command Policies](command-policy.md)** at the system, workspace or project level can auto-approve commands that match an allow list and always refuse commands that match a block list.
+* **Per-ticket rules** — **Approve All**, auto-approval patterns, and **Remember for this ticket** on an approval — loosen or tighten approval for one ticket.
+* **Some agents act on a schedule or trigger**, such as [Instance Scheduler](../../marketplace-agents/instance-scheduler/README.md) schedules and [SRE Workbench](../../marketplace-agents/sre/README.md) auto-investigation rules, within the settings and access an administrator has approved. Each Marketplace agent's **Permissions and Safety** page lists what it does on its own.
+
+Block rules always win, and anything not covered by a rule waits for a person.
 
 For a full description of the approval flow, see [Human Approval Requirements](../tickets.md).
 
@@ -37,7 +45,7 @@ External [MCP server](../mcp-servers/README.md) tool calls go through the same k
 The card in chat shows **"I can run the following tools for you:"**, listing each tool with its name and an **MCP: `<server-name>`** badge. Expand **Details** to see the MCP server, description, and the exact inputs the agent wants to pass. Three actions are available: **Approve**, **Reject** (opens a reason field), or **Ignore**.
 
 {% hint style="info" %}
-There's no "always allow" option — every MCP tool call is gated individually, regardless of how many times that tool has been approved before. This is separate from the [Command Execution Permissions](../tickets.md) auto-approve/auto-reject patterns, which apply only to shell commands, not MCP tools.
+By default every MCP tool call is gated individually, regardless of how many times that tool has been approved before. A ticket's **MCP Tool Permissions** can change that — approving or rejecting all tools, or every tool on chosen servers, or tools matching a pattern — and rejection wins over approval. See [Controlling which tools the agent may call](../mcp-servers/README.md#controlling-which-tools-the-agent-may-call). These settings are separate from the [Command Execution Permissions](../tickets.md) for shell commands.
 {% endhint %}
 
 If you don't act on a pending approval right away, it doesn't time out or error — it stays exactly as-is, actionable indefinitely, even across page reloads or if you come back days later. Approving it later picks the tool call back up without needing to repeat any context.
