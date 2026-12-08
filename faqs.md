@@ -10,17 +10,17 @@ description: >-
 
 <details>
 
-<summary>What does DuploCloud's infrastructure look like at a high level?</summary>
+<summary>What is DuploCloud, and how is it built?</summary>
 
-DuploCloud runs within your own cloud account. The platform itself is a small footprint — a few Docker containers, a MongoDB instance, and a few S3 buckets.
+DuploCloud is a platform for building and running AI agents that work on your infrastructure: AWS, Azure, GCP, Kubernetes, Git and the DevOps tools around them. It has three parts:
 
-The product has three main layers:
+1. **ARMOR** runs Claude as a service your team can share. It provides workspaces, role-based access control, providers, credentials and token management.
+2. **Agents** are complete applications built on ARMOR, each with its own UI, API and MCP server. Use ready-made agents from the [Agent Marketplace](marketplace-agents/README.md) or build your own.
+3. **Agent Studio and the DevKit** are where you build agents. You describe what the agent should do in plain English, and it is built and deployed for you.
 
-1. **Workspace** — the organizational unit where all DevOps work is orchestrated. Each Workspace bundles together Scopes (access to your infrastructure) and Personas (sets of Skills that define how the agent behaves). You can create multiple Workspaces and invite users to specific ones, giving different teams precisely the access and capabilities they need.
-2. **AI DevOps Platform** — the work surface for task-level and project-level objectives. Accessible via web browser, Slack, Teams, or directly in an IDE, this is where tickets are created and assigned to the agent. For simple one-off tasks, create a Ticket directly. For large, complex work, use Projects — which break the work into a Spec, Plan, and Tasks that the agent executes with your oversight.
-3. **Integrations** — the connectivity layer that links the agent to your actual infrastructure through cloud providers (AWS, GCP, Azure), Kubernetes clusters (EKS, AKS, GKE), Git repositories (GitHub, GitLab, Bitbucket), observability tools, and MCP servers. Access is granted through Providers and Scopes, with temporary just-in-time credentials passed to the agent at execution time.
+You can try the whole platform on your own machine with the [DevKit](getting-started/install-the-devkit.md). For your team, the portal runs in a Kubernetes cluster in your own cloud account. Your existing Terraform, clusters and pipelines are not migrated or replaced: agents reach them through the [Providers](armor/providers/README.md) and scopes you control.
 
-Your existing infrastructure — Terraform state, Kubernetes clusters, CI/CD pipelines — is not migrated or replaced. The agent connects to it through the integrations layer using the permissions you define.
+See [The Three-Layer Architecture](introduction/the-three-layer-architecture.md) for details.
 
 </details>
 
@@ -28,17 +28,17 @@ Your existing infrastructure — Terraform state, Kubernetes clusters, CI/CD pip
 
 <summary>What makes DuploCloud different from using Claude Code or similar AI coding tools?</summary>
 
-DuploCloud is an AI DevOps platform, not a single-user coding assistant. The key differences:
+DuploCloud is a platform for teams, not a single-user coding assistant. The key differences:
 
-**1. Shared system of intelligence — context doesn't live on individual laptops** With Claude Code or Cursor, every session starts from scratch. Work done by one engineer isn't visible to teammates, investigations can't be handed off mid-task, and the same context has to be re-established every time. DuploCloud centralises this: every ticket, investigation, and outcome is stored in a shared knowledge base. The second time a similar task runs — a migration, a compliance check, a cluster upgrade — the agent already knows your environment and asks significantly fewer questions.
+**1. Shared system of intelligence — context doesn't live on individual laptops.** With Claude Code or Cursor, every session starts from scratch. Work done by one engineer isn't visible to teammates, investigations can't be handed off mid-task, and the same context has to be re-established every time. DuploCloud keeps every ticket and its outcome in a shared workspace, and [Agent Memories](armor/agents/agent-memories.md) carry your conventions into every new ticket, so the agent asks fewer questions the second time.
 
-**2. Team collaboration and handoff** A task started by one engineer can be continued by another without losing context. Projects, tickets, and plans are visible across the team in a shared workspace, and the agent can work on team members' tasks simultaneously.
+**2. Team collaboration and handoff.** A task started by one engineer can be continued by another without losing context. Projects, tickets and plans are visible across the team in a shared workspace, and the agent can work on several team members' tasks at once.
 
-**3. Scale and security — credentials managed centrally, not tied to individual laptops** DuploCloud manages credentials at the platform level, generating scoped, temporary access per ticket. Because the platform runs in your cloud rather than on a developer's laptop, it isn't constrained by local machine availability, access, or session limits. The agent is also restricted to the specific repositories and cloud accounts defined in the Scope for that task — it cannot reach outside its boundaries to gather context, which is a common failure mode with local AI tools.
+**3. Scale and security — credentials managed centrally, not tied to individual laptops.** DuploCloud manages credentials at the platform level, and the LLM never sees raw credentials. Each ticket is limited to the scopes selected for it, so the agent can't reach outside the repositories and cloud accounts you allowed.
 
-**4. Always-on, not session-bound** A long-running task continues after hours, results are surfaced when complete, and the system keeps working while the team is offline.
+**4. Always-on, not session-bound.** A long-running task continues after hours, results are surfaced when complete, and the system keeps working while the team is offline.
 
-If your team already uses Claude Code or Cursor for local development, DuploCloud acts as the coordination and record-keeping layer on top — making individual AI work visible, auditable, and collaborative at the team level.
+If your team already uses Claude Code, the two work together: the [DevKit](getting-started/install-the-devkit.md) works as a Claude Code plugin for building agents, and the [Duplo Claude Plugin](armor/additional-components/duplo-claude-plugin.md) links Claude Code sessions to DuploCloud projects and tickets.
 
 </details>
 
@@ -46,7 +46,7 @@ If your team already uses Claude Code or Cursor for local development, DuploClou
 
 <summary>We already have DevOps engineers. Why would we use DuploCloud?</summary>
 
-The same reason companies with thousands of software engineers still give every developer Claude Code or Cursor: AI tools act as a force multiplier, not a replacement. Your engineers direct the work; DuploCloud's AI DevOps Agent handles the repetitive and time-consuming parts — routine infrastructure tickets, compliance evidence collection, PR reviews, EKS optimisation passes, cost analysis — so your team can focus on higher-leverage work.
+The same reason companies with thousands of software engineers still give every developer Claude Code or Cursor: AI tools act as a force multiplier, not a replacement. Your engineers direct the work; DuploCloud's agents handle the repetitive and time-consuming parts — routine infrastructure tickets, compliance checks, PR reviews, Kubernetes upgrades, cost analysis — so your team can focus on higher-leverage work.
 
 For teams with lean or overloaded DevOps functions, this means eliminating the intake ticket backlog and reducing context-switching. For larger teams, it means running complex projects in parallel rather than sequentially, and removing single points of failure when engineers are unavailable.
 
@@ -58,23 +58,13 @@ DuploCloud also handles work that falls between the cracks of typical DevOps too
 
 <summary>We don't have a dedicated DevOps engineer. Is DuploCloud a viable alternative to hiring one?</summary>
 
-For many teams, yes. A dedicated DevOps engineer typically costs $150–200K or more per year in salary; DuploCloud starts at a fraction of that. Beyond cost, the platform works continuously — tickets can run after hours, the agent can monitor your environment around the clock, and there's no on-call rotation.
+For many teams, yes. The platform works continuously — tickets can run after hours and agents can watch your environment around the clock.
 
-The clearest fit is teams where routine deployments, compliance evidence collection, cost optimisation, and incident triage consume significant engineering time that your existing team has to absorb.
+The clearest fit is teams where routine deployments, compliance checks, cost optimisation and incident triage consume significant engineering time that your existing team has to absorb.
 
-DuploCloud is not a substitute for a senior engineer making complex architectural decisions. But for the recurring, execution-heavy work that typically occupies most of a DevOps engineer's time, the platform handles it faster and at lower cost.
+DuploCloud is not a substitute for a senior engineer making complex architectural decisions. But for the recurring, execution-heavy work that typically occupies most of a DevOps engineer's time, the platform handles it faster.
 
-If you're at the stage of considering your first DevOps hire, a 30-day PoC scoped to tasks from your actual backlog is a practical way to evaluate whether the platform covers what you'd be hiring for.
-
-</details>
-
-<details>
-
-<summary>Is DuploCloud similar to Heroku in terms of simplicity?</summary>
-
-Yes — the ease of use is comparable. Teams often start on Heroku for its simplicity and move to AWS for production scale; DuploCloud is designed to give you Heroku-like simplicity on top of AWS (and GCP and Azure), without the cost and limitations of Heroku at scale.
-
-The main differences: DuploCloud gives you access to the full breadth of cloud-native services that Heroku abstracts away, and DuploCloud plus your cloud provider is generally significantly more cost-effective at higher traffic volumes. The added flexibility does introduce some complexity, but DuploCloud's support and AI agent are there to absorb that complexity rather than pass it to your team.
+A practical way to find out is to try it against tasks from your actual backlog: start free with the [DevKit](getting-started/install-the-devkit.md), or contact the team to scope a guided evaluation.
 
 </details>
 
@@ -82,9 +72,9 @@ The main differences: DuploCloud gives you access to the full breadth of cloud-n
 
 <summary>How long does it take to get started?</summary>
 
-The platform is designed to be operational quickly. Setup involves deploying a few Docker containers, connecting your cloud and Git providers, and configuring the AI DevOps Platform with the appropriate Skills and Scopes. All of which can be done in a few minutes, not days.
-
-The 30-day PoC is structured to deliver measurable results against real infrastructure within the first sprint. Please contact the team to start scoping your onboarding.
+* **The DevKit** installs with one script on your machine. From there you can connect a provider and [activate a Marketplace agent](getting-started/try-a-marketplace-agent.md) in a few minutes.
+* **Your first agent** built from one of the [worked examples](getting-started/build-your-own-agent/README.md) takes a couple of hours.
+* **A shared portal in your own cloud** is deployed with the Cloud Setup wizard. Allow time to review the plan, and for DNS and certificate validation, which can take up to 45 minutes. See [Deploy to Your Cloud](getting-started/deploy-to-your-cloud.md).
 
 </details>
 
@@ -92,11 +82,10 @@ The 30-day PoC is structured to deliver measurable results against real infrastr
 
 <summary>What does DuploCloud set up for us during onboarding?</summary>
 
-DuploCloud's team handles the initial platform setup as part of onboarding. This includes deploying the platform to your cloud environment, connecting your cloud and Git providers, and configuring your Workspaces, Skills, Scopes, and MCP server integrations for your ticketing and observability tools.
+It depends on how you start:
 
-The overall onboarding flow follows the same structure as before — dev deployment, evaluation, QA, production cutover — but the project plan is now managed inside the product rather than a spreadsheet, so your team can track and collaborate on it in real time.
-
-The team will also configure Skills to reflect your code conventions and operational standards before handoff, so the agent is working to your patterns from day one.
+* **Self-serve.** You install the DevKit, connect your providers and deploy your portal with Cloud Setup yourself. The [Quick Start](getting-started/choose-your-path.md) walks through each step, and the DuploCloud community on Slack can help.
+* **With DuploCloud's team.** On Pro and Enterprise plans, a Forward Deployed Engineer onboards your team: setting up your portal, connecting your cloud and Git providers, configuring workspaces, skills and scopes, and helping you choose the agents and services that fit. See [pricing](https://duplocloud.com/pricing/) for what each plan includes.
 
 </details>
 
@@ -104,35 +93,21 @@ The team will also configure Skills to reflect your code conventions and operati
 
 <summary>What responsibilities remain with our team after onboarding?</summary>
 
-Your team retains ownership of the application layer — delivering containers, managing dependencies and patches within those containers, and making business decisions about what to build and prioritise. DuploCloud owns running the application and all associated cloud and infrastructure concerns: provisioning, scaling, compliance, cost management, and day-to-day operational work.
+Agents act on your behalf, within the access and approvals you set. Your team decides which agents to run, which providers and scopes they can use, and which actions need a person's approval, and reviews what the agents propose and produce. Your team also keeps ownership of your applications — the code, the containers and everything inside them.
 
-In practice:
-
-* **Application ownership** — your team owns Docker containers, application code, and anything inside them.
-* **Infrastructure ownership** — DuploCloud manages cloud infrastructure, Kubernetes configuration, CI/CD pipeline setup, compliance controls, and operational runbooks.
-* **Decision authority** — your team retains final approval on every infrastructure change before it is executed. Engineers direct the work; the agent and DuploCloud's operations team execute it.
-
-The platform is self-service once onboarded — your engineers can initiate and approve tickets directly — but the standard expectation during onboarding is that DuploCloud's team drives the work while your team reviews and approves.
+How much hands-on help you get from DuploCloud's engineers depends on your plan. Pro and Enterprise include 24×7 support, and Expert Services add DuploCloud engineers working with your team on migrations, day-2 operations, on-call SRE and compliance programs. See [pricing](https://duplocloud.com/pricing/).
 
 </details>
 
 <details>
 
-<summary>Who performs the day-to-day DevOps work — the AI agent, DuploCloud engineers , or our team?</summary>
+<summary>Who performs the day-to-day DevOps work — the AI agents, DuploCloud engineers, or our team?</summary>
 
-All three, depending on the work and service model:
+All three, depending on the work and your plan:
 
-**The AI agent** handles execution — running commands, generating infrastructure plans, analysing logs, producing diffs, and surfacing results for approval. Every action requires human sign-off before it is applied.
-
-**DuploCloud's engineers** configure and maintain the agent, and handle work that requires human judgment — complex incidents, sensitive infrastructure changes, and anything outside the agent's defined Scope. Under the fully managed model, DuploCloud's team is accountable for outcomes, not just tooling.
-
-**Your engineers** direct priorities, review and approve proposed changes, and own the application layer. Once onboarded, the platform is designed to be self-service — your team can run tickets directly without going through DuploCloud.
-
-The balance shifts based on which service tier you choose:
-
-* **Fully managed** — DuploCloud's team owns day-to-day execution; your team sets direction and approves changes.
-* **Hybrid** — your team handles routine work; DuploCloud handles complex or sensitive tasks.
-* **Self-serve** — your team runs everything; DuploCloud provides the platform and support.
+* **Agents** do the execution — running commands, generating infrastructure plans, analysing logs, producing diffs and surfacing results. Commands that aren't pre-approved wait for a person's approval.
+* **Your engineers** direct priorities, review and approve proposed changes, and own the application layer. The platform is self-service: your team can run tickets directly.
+* **DuploCloud's engineers** help according to your plan: community support on Starter, 24×7 support and Forward Deployed Engineer onboarding on Pro and Enterprise, and hands-on Expert Services (such as an SRE service or FedRAMP managed service) as add-ons. See [pricing](https://duplocloud.com/pricing/).
 
 </details>
 
@@ -140,11 +115,9 @@ The balance shifts based on which service tier you choose:
 
 <summary>Does deploying DuploCloud change or disrupt our existing infrastructure?</summary>
 
-No. DuploCloud deploys as a small set of containers inside your existing cloud account — it connects to your infrastructure rather than replacing it. Your Terraform state, Kubernetes manifests, CI/CD pipelines, and running workloads are not touched during onboarding.
+No. The portal installs with its Helm chart in its own namespace. If you choose to reuse an existing network, cluster or storage in Cloud Setup, those resources are used as-is and never modified, and nothing is created until you review and approve the plan. Your Terraform state, Kubernetes manifests, CI/CD pipelines and running workloads are not touched.
 
 If you choose to stop using DuploCloud, your infrastructure continues running exactly as it was; nothing is locked in.
-
-Onboarding typically requires about one meeting per week from your side — DuploCloud's team handles the setup, configuration, and integration work.
 
 </details>
 
@@ -158,9 +131,11 @@ The new namespace is specifically designed to enforce isolation from your existi
 
 <details>
 
-<summary>Why is HDv2 deployed in prod by default, even if I have multiple portals?</summary>
+<summary>Do we need a separate portal for each environment (prod, staging, dev)?</summary>
 
-A single HDv2 instance in your prod account can manage all of your environments — prod, nonprod, staging, and more — through its multi-provider model. This reduces operational overhead and aligns with HDv2's design as a unified control plane. Multiple deployments are available if explicitly required, but a single prod deployment is the recommended default.
+Usually not. One portal can connect many cloud accounts and clusters as providers, and workspaces and scopes keep production and non-production access separate. Users only reach what their permission sets allow, so adding a developer to the portal doesn't give them production access.
+
+Each portal is its own environment with its own license, bound to its hostname. Run more than one only when you need them fully separated.
 
 </details>
 
@@ -168,9 +143,9 @@ A single HDv2 instance in your prod account can manage all of your environments 
 
 <summary>Can DuploCloud scan our existing infrastructure and identify what still needs to be done?</summary>
 
-Yes — this is the standard starting point for any project. When you create a Project Plan, you provide the platform with access to your Git repositories and cloud accounts (via Scopes). The planning phase scans what already exists and generates tasks only for what's missing or non-compliant with the target spec.
+Yes — this is the standard starting point for any [Project](armor/projects.md). When you create a Project, you give the agent access to your Git repositories and cloud accounts through scopes. The agent drafts a spec of the current state and your goals, then a plan, and generates tasks only for what's missing or non-compliant with the target.
 
-If you're partway through a migration, the agent picks up from where your team left off — assessing the current state, identifying the remaining gaps, and producing a prioritized task list with code reviews for each delta. You don't start from scratch.
+If you're partway through a migration, the agent picks up from where your team left off — assessing the current state, identifying the remaining gaps, and producing a prioritised task list. You don't start from scratch.
 
 </details>
 
@@ -178,16 +153,18 @@ If you're partway through a migration, the agent picks up from where your team l
 
 <summary>What cloud providers and platforms are supported?</summary>
 
-| Category            | Supported                                                                 |
-| ------------------- | ------------------------------------------------------------------------- |
-| Cloud               | AWS, GCP, Azure                                                           |
-| Kubernetes          | EKS, AKS, GKE, RHOS                                                       |
-| Git                 | GitHub, GitLab, Bitbucket                                                 |
-| Observability       | OpenTelemetry, Datadog, New Relic, Sentry                                 |
-| Incident Management | Grafana Alert Manager, Datadog, New Relic, Sentry, PagerDuty, Incident.io |
-| Extended access     | MCP Servers (any system with an MCP endpoint)                             |
+| Category             | Supported                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------- |
+| Cloud                | AWS, Azure, GCP                                                                             |
+| Kubernetes           | EKS, AKS, GKE, self-managed and on-prem Kubernetes                                          |
+| Git                  | GitHub, GitLab, Bitbucket                                                                   |
+| Observability        | Datadog, New Relic, Sentry                                                                  |
+| Incident management  | PagerDuty                                                                                   |
+| GRC                  | Vanta, Drata                                                                                |
+| Other tools          | Jira, Notion, Heroku                                                                        |
+| Extended access      | MCP servers (any system with an MCP endpoint), such as [Linear](getting-started/integrating-mcp-servers/linear.md) |
 
-See [Providers](armor/providers/README.md) for the full list and setup instructions.
+See [Connecting Providers](getting-started/integrating-providers/README.md) for setup instructions for each one.
 
 </details>
 
@@ -195,33 +172,186 @@ See [Providers](armor/providers/README.md) for the full list and setup instructi
 
 <summary>Do you support self-hosted or on-premise deployments?</summary>
 
-DuploCloud runs within your own cloud environment — your infrastructure, your accounts, your data. The platform ensures sensitive data never leaves your cloud environment.
+Yes. DuploCloud always runs in your environment, never as a shared service:
 
-For customers with strict data residency or on-premise requirements, contact [support@duplocloud.net](mailto:support@duplocloud.net) to discuss deployment options.
+* **Your cloud account.** Cloud Setup deploys the portal into your AWS, Azure or GCP account.
+* **Your own Kubernetes.** The portal is a single Helm chart that runs on any conformant Kubernetes cluster, including self-managed clusters on-premises. See [Install with Helm](getting-started/installation/systems-integrator-installation-guide.md).
+* **Air-gapped sites** can use an offline license that never contacts DuploCloud. See [Licensing](getting-started/licensing.md).
+* **Your machine.** The DevKit runs the whole platform locally.
 
 </details>
 
 <details>
 
-<summary>How are updates and security patches delivered for self-hosted deployments?</summary>
+<summary>How are updates and security patches delivered?</summary>
 
-Updates are delivered as new Helm chart versions and Docker image tags. The platform consists of 3–4 containers — updating means pulling the new images and running a Helm upgrade, with no data migration required in typical releases.
+The portal ships as a Helm chart. You upgrade with `helm upgrade`, and you choose when — nothing is applied to your environment without you. Portals deployed with Cloud Setup can be checked for drift with **Check for changes**. Release notes for every version are in [Product Updates](product-updates.md).
 
-DuploCloud maintains a regular release cadence and notifies customers when updates are available. Security patches are released on an accelerated schedule as needed. Because the platform is self-hosted, you control the timing of all updates — nothing is applied to your environment automatically.
-
-For teams who want automated update management, the platform can be configured to watch for new image tags and apply updates through your existing CD pipeline or GitOps workflow.
+Agents update on their own schedule: an administrator updates a Marketplace agent from **AI Admin → Marketplace**, and a new version loads in the background without restarting the portal. See [Activate and Manage Agents](armor/extensions.md).
 
 </details>
 
-## Agents & Customisation
+## DevKit and Deployment
+
+<details>
+
+<summary>What is the DevKit, and is it free?</summary>
+
+The [DevKit](getting-started/install-the-devkit.md) runs the whole DuploCloud platform in containers on your own machine. You can connect your cloud accounts, try Marketplace agents, and build your own agents with Claude Code.
+
+It's free to start. The first time you run it, the DevKit requests a trial license for the email address you give it, and DuploCloud sends a verification link. See [Licensing](getting-started/licensing.md).
+
+</details>
+
+<details>
+
+<summary>Should we use the DevKit or deploy DuploCloud to our cloud?</summary>
+
+The DevKit is for you, on your machine — for trying agents and building your own. To let your team share agents, tickets and workspaces, deploy a portal into your own AWS, Azure or GCP account.
+
+You can deploy from the DevKit with the free Cloud Setup agent, or yourself with Terraform or Helm. See [Deploy to Your Cloud](getting-started/deploy-to-your-cloud.md).
+
+</details>
+
+<details>
+
+<summary>What does Cloud Setup create in our cloud account?</summary>
+
+Cloud Setup uses the provider you connected in your own DevKit — you don't share cloud credentials with DuploCloud. It shows you an infrastructure plan and an application plan, and nothing is created until you approve each one. With the recommended options, it creates:
+
+**AWS**
+
+* VPC with public and private subnets in three zones, and a NAT gateway
+* EKS cluster with a managed node group
+* EFS file system for shared agent storage
+* S3 buckets for files and user data
+* ACM certificate, and Route 53 records if you choose Route 53 mode
+* Cluster add-ons: AWS Load Balancer Controller, EFS CSI driver and external-dns
+* The portal, in the `helpdesk` namespace, with IAM roles for its services and for Bedrock
+* An S3 state bucket (private, versioned and encrypted)
+
+**Azure**
+
+* Resource group and virtual network with a NAT gateway
+* Application gateway as the public entry point
+* AKS cluster with workload identity
+* Azure Files (NFS) shared storage, reached through a private endpoint
+* Microsoft Foundry account for Claude (keyless) and a managed identity for the portal
+* The portal, in the `helpdesk` namespace
+* A storage account for deployment state
+
+**GCP**
+
+* VPC with Cloud NAT
+* Regional GKE Standard cluster with private nodes and Workload Identity
+* Filestore shared storage (or an existing share)
+* Cloud Storage buckets for files and user data
+* Google-managed certificate
+* Keyless service accounts for the portal and Vertex AI
+* The portal, in the `helpdesk` namespace
+* A Cloud Storage state bucket
+
+You can reuse an existing network, cluster, storage or bucket instead; reused resources are never modified. Cloud costs depend on your region and on what you reuse. LLM usage is billed separately by your model provider. See [Cloud Setup](getting-started/installation/README.md) and the [AWS](getting-started/installation/aws-installation.md), [Azure](getting-started/installation/azure-installation.md) and [GCP](getting-started/installation/gcp-installation.md) pages for details.
+
+</details>
+
+<details>
+
+<summary>Can we install DuploCloud with Helm on our own Kubernetes cluster?</summary>
+
+Yes. The [Systems Integrator guide](getting-started/installation/systems-integrator-installation-guide.md) covers installing the Helm chart yourself and lists what the cluster must provide: ingress, shared (RWX) and block storage, TLS, DNS, an identity provider and access to an LLM. It has been tested on EKS, AKS, GKE and self-managed clusters.
+
+</details>
+
+<details>
+
+<summary>How does licensing work?</summary>
+
+Every DuploCloud deployment needs a license issued by DuploCloud:
+
+* **Trial** — for the DevKit, bound to your email address and requested automatically on first run.
+* **Free-tier environment** — for a portal in your own cloud, bound to the portal's hostname.
+* **Customer** — for production deployments, issued through your account team.
+
+The license sets the limits the platform enforces, shown on the portal's **License** tab. Without a valid license, existing work keeps running but creating anything new is blocked. See [Licensing](getting-started/licensing.md).
+
+</details>
+
+<details>
+
+<summary>What is the DuploCloud Console?</summary>
+
+The [DuploCloud Console](getting-started/console.md) is your DuploCloud account, separate from your portal and DevKit. It's where you get and renew licenses, manage your environments, activate and buy agents, and manage the people in your company.
+
+</details>
+
+## Agents & Marketplace
+
+<details>
+
+<summary>What's the difference between an agent, a persona and a skill?</summary>
+
+* **An agent** is the AI worker plus everything around it. The [Duplo Agent](armor/agents/README.md) is the built-in agent that works on your tickets and projects. Marketplace agents and agents you build add their own pages, workflows, APIs and skills to the portal.
+* **A skill** is a folder of instructions, plus optional scripts and templates, that teaches the agent how to do one kind of task. See [Skills](armor/skills/README.md).
+* **A persona** bundles skills for a role, with an optional system prompt. You pick personas when you create a ticket. See [Personas](armor/personas.md).
+
+What the agent can access is set separately, by the [scopes](armor/providers/README.md) attached to the workspace and ticket.
+
+</details>
+
+<details>
+
+<summary>What are Marketplace agents, and which are available?</summary>
+
+Marketplace agents are ready-made agents built and maintained by DuploCloud. An administrator activates them from **AI Admin → Marketplace**. They include [Security Center](marketplace-agents/security-center/README.md), [AWS Cost Intelligence](marketplace-agents/aws-cost-intelligence/README.md), [SRE Workbench](marketplace-agents/sre/README.md), [DAST](marketplace-agents/dast/README.md), [Standard Observability](marketplace-agents/standard-observability/README.md), [GitHub CI/CD Workflows](marketplace-agents/github-ci-cd-workflows/README.md), [Instance Scheduler](marketplace-agents/instance-scheduler/README.md), [Kubernetes Upgrader](marketplace-agents/kubernetes-upgrade/README.md), [CVE Patch Agent](marketplace-agents/cve-agent/README.md) and the [Infrastructure Agent](aws-extension/aws-extension/README.md).
+
+See [Marketplace Agents](marketplace-agents/README.md) for the full list and [Agent Marketplace and Buying Agents](getting-started/marketplace.md) for how to get them.
+
+</details>
+
+<details>
+
+<summary>Can we build and deploy our own agents?</summary>
+
+Yes. Describe what the agent should do in plain English, then build it with Agent Studio in your portal, or in the DevKit with Claude Code. [Build Your Own Agent](getting-started/build-your-own-agent/README.md) has worked examples for AWS, Azure, GCP, Kubernetes, Git and other tools.
+
+A build produces one file, `extension.zip`. You can upload it in the portal, push it from the DevKit or CI, or install it from GitHub releases. See [Deploy Your Own Agents](getting-started/deploy-your-own-agents.md). Your agents stay private to your company.
+
+</details>
+
+<details>
+
+<summary>Are agents and skills built only by DuploCloud, or can others contribute?</summary>
+
+Marketplace agents and the built-in platform skills are built and maintained by DuploCloud, in close collaboration with customers and partners, and only DuploCloud publishes agents to the Agent Marketplace. Each one ships with a quality bar and has been validated against real workloads.
+
+The platform is fully extensible. You can build your own private agents, write your own skills, override the built-in platform skills, or add skills published by third-party vendors — for example, HashiCorp's Terraform skills, Pulumi's skills or Microsoft's Azure skills. See [Skills](armor/skills/README.md).
+
+</details>
+
+<details>
+
+<summary>What are platform skills, and can we change them?</summary>
+
+Platform skills are built-in skills that load automatically for certain kinds of ticket, such as resource and project tickets. You can't edit them directly. To change how the agent handles those tickets, create your own skill and add a Skill Mapping override for that ticket type. Overrides apply across the whole platform. See [Platform Skills and Overrides](armor/skills/platform-skills-and-overrides.md).
+
+</details>
+
+<details>
+
+<summary>What exactly counts as a ticket?</summary>
+
+A ticket is a task you give the agent. Each ticket is its own Claude session, limited to the scopes and command permissions chosen for it. You can create one directly from the HelpDesk, or a [Project](armor/projects.md) creates tickets from its plan. See [Tickets](armor/tickets.md).
+
+</details>
 
 <details>
 
 <summary>Do you use MCP servers or APIs to access AWS, Kubernetes, etc.?</summary>
 
-It depends on the agent. For AWS and Kubernetes, the platform primarily uses the CLI — LLMs have strong CLI comprehension and it provides precise, auditable execution. For third-party systems that publish MCP servers (observability tools, ticketing systems, etc.), DuploCloud uses those MCP endpoints directly.
+It depends on the agent and the task. For AWS and Kubernetes, the agent primarily uses the CLI — LLMs have strong CLI comprehension and it provides precise, auditable execution. For third-party systems that publish MCP servers (observability tools, ticketing systems, etc.), DuploCloud uses those MCP endpoints directly. See [MCP Servers](armor/mcp-servers/README.md).
 
-The agent is flexible. DuploCloud's core value is in the overall orchestration layer — the agent can be modified or replaced for your specific environment. See [MCP Servers](armor/mcp-servers/) for configuration details.
+The agent runtime is flexible too: you can register your own agent runtime as an Agent SDK.
 
 </details>
 
@@ -229,12 +359,9 @@ The agent is flexible. DuploCloud's core value is in the overall orchestration l
 
 <summary>How do you handle long-running jobs?</summary>
 
-The platform supports two communication modes:
+Every task runs inside a ticket, not a browser session, so it keeps running and recording its progress when you close the page. You or a colleague can come back to it at any time. Long conversations are compacted automatically as they approach the model's context limit, so the agent keeps going instead of failing.
 
-* **Synchronous** — for short, fast-turnaround tasks where the result is returned inline.
-* **Pub-sub (asynchronous)** — for long-running tasks such as code reviews that require a code checkout, analysis, and structured output. The agent publishes results when complete; no session needs to remain open.
-
-Long-running tasks like generating code reviews or large deployments use the pub-sub model automatically.
+Agents built for long operations, such as Kubernetes Upgrader or CVE Patch Agent, run them as tracked jobs with their own status and limits.
 
 </details>
 
@@ -242,9 +369,18 @@ Long-running tasks like generating code reviews or large deployments use the pub
 
 <summary>Is agent memory persistent?</summary>
 
-The agent is stateless — each execution starts fresh with the context provided in the ticket. Persistence lives at the help desk layer: every ticket maintains a full history of the investigation, actions taken, and outcomes. This history is stored in the platform's Knowledge Base and is accessible to the agent when working on related tickets.
+Yes. Each workspace has [Agent Memories](armor/agents/agent-memories.md): short Markdown notes about your team, conventions, projects and references that the agent loads on every ticket in that workspace. Memories are curated by your administrators, not silently inferred by the agent. Workspace memory is on by default, and any ticket can opt out.
 
-The result is shared, searchable memory at the system level without the agent needing to carry state between runs. The agent working on a follow-up ticket can query prior work, and human team members can review or build on the full investigation history.
+Separately, every ticket keeps its full history and files in the workspace, so colleagues and later tickets can build on earlier work.
+
+</details>
+
+<details>
+
+<summary>How are Agent Memories different from the Knowledge Base?</summary>
+
+* **[Agent Memories](armor/agents/agent-memories.md)** are short facts and conventions written by your administrators. They load on every ticket in the workspace.
+* **The [Knowledge Base](armor/knowledge-base.md)** holds your own documents, such as runbooks, architecture notes and PDFs, in a vector database. The agent searches it read-only, and only on tickets that have the Knowledge Base's scope attached.
 
 </details>
 
@@ -252,14 +388,13 @@ The result is shared, searchable memory at the system level without the agent ne
 
 <summary>How do you give the AI agent context?</summary>
 
-Context is assembled from four layers and delivered to the agent as part of each ticket:
+Context comes from several layers, assembled for each ticket:
 
-1. **Graph database** — DuploCloud maintains a graph of your infrastructure that captures relationships between hosts, services, pods, dependencies, and cloud resources — giving the agent a structured, queryable map of your environment rather than just flat text.
-2. **Knowledge Base retrieval** — the platform uses vector search over the platform's Knowledge Base (previous tickets, runbooks, architecture notes) to pull relevant prior work into the prompt.
-3. **Skills** — best practices, guardrails, and operational patterns are encoded as Skills and included in the agent's system prompt. This is how domain expertise is consistently applied without relying on the model to infer it.
-4. **Scope credentials** — the agent receives temporary, just-in-time credentials scoped to the exact resources it's permitted to access, so it has the access it needs without ever needing to ask for it.
-
-The result is a multi-layer context strategy: graph relationships for infrastructure awareness, vector retrieval for institutional knowledge, Skills for operational expertise, and Scopes for safe execution.
+1. **Scopes** — the cloud accounts, clusters, repositories and tools the ticket can use. The LLM never sees raw credentials.
+2. **Personas and skills** — role-based bundles of instructions, scripts and templates that encode how your team does the work.
+3. **Agent Memories** — workspace facts and conventions loaded on every ticket.
+4. **Knowledge Base** — read-only search over your own documents, when its scope is attached.
+5. **Ticket context** — the files you attach and the conversation so far, plus the workspace's shared history.
 
 </details>
 
@@ -267,13 +402,11 @@ The result is a multi-layer context strategy: graph relationships for infrastruc
 
 <summary>Does the agent ask clarifying questions when a task is underspecified?</summary>
 
-Yes — this is built into the Project flow. When you create a Project, the first step is a Spec: the agent interviews you, surfaces the configuration decisions that matter, and drafts a structured description of what it understands you want before doing anything.
+Yes — this is built into the Project flow. When you create a [Project](armor/projects.md), the first step is a spec: the agent interviews you, surfaces the configuration decisions that matter, and drafts a structured description of what it understands you want before doing anything.
 
-The spec phase exists precisely for the "I don't know what I don't know" problem — it prompts for choices you might not have thought to specify (retention policies, failover behaviour, access patterns, environment boundaries) rather than silently assuming defaults. Once you've reviewed and confirmed the spec, the agent generates a detailed plan and task list for your approval before any execution begins.
+The spec phase exists for the "I don't know what I don't know" problem — it prompts for choices you might not have thought to specify (retention policies, failover behaviour, access patterns, environment boundaries) rather than silently assuming defaults. Once you've reviewed and confirmed the spec, the agent generates a plan and task list for your approval before any execution begins.
 
-On the first run of a new task type, the agent asks more questions to understand your environment and preferences. On subsequent similar tasks, it asks significantly fewer — the knowledge base retains what it learned about your setup, so you're not re-explaining your conventions from scratch each time.
-
-For one-off Help Desk tickets, the agent works with the context it has and follows up inline if clarification is needed before taking an action.
+On individual tickets, the agent can stop and ask you a question mid-task instead of guessing. Conventions you record as Agent Memories apply on every ticket in the workspace, so you don't have to repeat them.
 
 </details>
 
@@ -281,21 +414,21 @@ For one-off Help Desk tickets, the agent works with the context it has and follo
 
 <summary>Does DuploCloud's AI actually execute tasks, or does it just give recommendations?</summary>
 
-It executes. When assigned a ticket, DuploCloud's agent runs real commands against your infrastructure — `kubectl` operations, AWS CLI calls, Terraform plans and applies — and surfaces the results for your review before any changes are committed.
+It executes. When assigned a ticket, the agent runs real commands against your infrastructure — `kubectl` operations, cloud CLI calls, Terraform plans and applies — and surfaces the results for your review.
 
-The workflow is: the agent takes action, produces a diff or output, and presents it with an explanation. You approve or reject before anything is applied. For example, an EKS cost optimisation ticket might result in the agent analysing 12 nodes, identifying memory and CPU inefficiencies across workloads, and proposing specific resource adjustments — all executable in one click after your review.
+By default, the agent asks before every command that isn't pre-approved: it shows the command, and you approve or reject it. Administrators can pre-approve or block command patterns, and each Marketplace agent's **Permissions and Safety** page lists what it does on its own and what needs approval.
 
-This is different from advisory tools that generate recommendations you implement manually. The work happens inside DuploCloud, with a human in the approval loop.
+This is different from advisory tools that generate recommendations you implement manually. The work happens inside DuploCloud, with a person in the approval loop.
 
 </details>
 
 <details>
 
-<summary>Why use specialized personas rather than one agent with all skills?</summary>
+<summary>Why bundle skills into personas instead of giving the agent every skill?</summary>
 
-A single agent with all skills would have a very broad system prompt — which degrades LLM performance. Smaller, focused context windows produce more accurate and reliable outputs than large, all-encompassing ones.
+A single agent with every skill would have a very broad system prompt — which degrades LLM performance. Smaller, focused context produces more accurate and reliable output than a large, all-encompassing one. Personas let you load only the skills a task needs.
 
-Specialized personas also make it easier to enforce security boundaries. An agent scoped to Kubernetes operations has no access to your Git credentials or AWS account — it can only do what its Scope allows. Mixing all capabilities into one agent would require broader permissions and increase the blast radius of any mistake.
+Access is controlled separately: the scopes attached to the workspace and the ticket decide what the agent can reach, whichever persona it uses.
 
 </details>
 
@@ -303,45 +436,21 @@ Specialized personas also make it easier to enforce security boundaries. An agen
 
 <summary>Can the AI agent assist with compliance evidence collection and audit preparation?</summary>
 
-Yes — this is one of the platform's core use cases. The agent can run scheduled compliance checks across your cloud environments and produce structured evidence artifacts automatically.
+Yes. [Security Center](marketplace-agents/security-center/README.md) checks your AWS accounts against the SOC 2 Security criteria. It runs point-in-time scans across accounts and regions, monitors for new gaps continuously, and collects SOC 2 evidence from your AWS configuration. An AI agent prepares a fix for each gap, and nothing changes in your account until someone approves it. Gaps can also open Jira tickets and post Slack alerts.
 
-Specific capabilities include:
-
-* Cross-account scans against compliance controls (SOC 2, HITRUST, ISO 27001)
-* Continuous drift detection: the agent flags resources that fall out of compliance between audit cycles, rather than discovering gaps at audit time
-* Evidence packaging for auditor review, drawn from ticket history, logs, and live environment state
-* GRC platform integration: the agent keeps controls green in platforms like Drata and Vanta by flagging issues as they arise
-* Persistent runbooks and control attestation in the knowledge base, making each subsequent audit cycle faster
-
-The agent operates with read-only scope by default. Remediation actions require explicit human approval before execution — the platform notifies; it does not auto-remediate.
-
-For teams who want DuploCloud to take accountability for compliance outcomes — evidence collection, ongoing control monitoring, and auditor liaison — this is available as a managed service.
+A clean result means clean against Security Center's checks, not that your organization is SOC 2 compliant. SOC 2 also covers people and processes outside AWS. For other frameworks, such as HIPAA, PCI, HITRUST, NIST or FedRAMP, contact the team.
 
 </details>
 
 <details>
 
-<summary>Are the prebuilt agent and skills built only by DuploCloud, or can others contribute?</summary>
+<summary>How much work is it to set up and maintain agents and skills?</summary>
 
-The prebuilt agent and skills are developed and maintained by DuploCloud, in close collaboration with customers and partners. They are not community-sourced in the open-source sense — this means every skill ships with a quality bar and has been validated against real workloads.
+Marketplace agents and platform skills are maintained by DuploCloud. An administrator updates a Marketplace agent from **AI Admin → Marketplace**, and the new version loads in the background. Agents and skills you build yourself are yours to maintain.
 
-That said, the platform is fully extensible. You can build your own skills, modify existing ones, or use skills published by third-party vendors. For example, Hashicorp publishes a Terraform skill that you can plug directly into the agent.
+Skills encode their logic as explicit, versioned instructions — not trained weights. Updating a skill means editing text, not retraining a model.
 
-</details>
-
-<details>
-
-<summary>How much work is it to set up and maintain the agent and skills?</summary>
-
-Initial setup is handled by DuploCloud's team as part of onboarding — the DevOps agent, personas, Skills, and Scopes are configured against your environment before you run your first task.
-
-Ongoing maintenance depends on which service model you choose:
-
-* **Fully managed** — DuploCloud's operations team owns the agent, keeps Skills updated, and is accountable for task outcomes. You direct the work (priorities, what to tackle next); the team handles the rest.
-* **Hybrid** — your team runs day-to-day tasks, with DuploCloud available for complex or sensitive work.
-* **Self-serve** — your team owns configuration and upkeep. The prebuilt agent and Skills are maintained by DuploCloud and require no ongoing effort from you, but custom agent Skills you configure yourself are your responsibility.
-
-Skills encode their logic as explicit, versioned instructions — not trained weights. Updating a Skill means editing text, not retraining a model. Prebuilt Skills don't accumulate drift over time.
+If you'd rather not do the setup yourself, a Forward Deployed Engineer onboards your team on Pro and Enterprise plans. See [pricing](https://duplocloud.com/pricing/).
 
 </details>
 
@@ -349,29 +458,21 @@ Skills encode their logic as explicit, versioned instructions — not trained we
 
 <summary>Can we automate our existing runbooks and release processes?</summary>
 
-Yes — this is a direct use case. Documented processes (release checklists, hotfix procedures, incident runbooks) can be converted into Skills, which the agent executes step-by-step with the same guardrails applied to any other task: scoped credentials, human approval before execution, and a full audit trail.
+Yes — this is a direct use case. Documented processes (release checklists, hotfix procedures, incident runbooks) can be converted into skills, which the agent executes step by step with the same guardrails applied to any other task: scoped access, human approval before execution by default, and a full audit trail.
 
-The conversion is straightforward: your runbook becomes a structured Skill that the agent follows. On a release trigger, the agent works through the steps, surfaces any exceptions or decisions that require human input, and completes the process. Engineers stay in the loop without needing to run every command themselves.
-
-For teams running hotfixes and deployments every few days with a manual process, this is typically one of the first workflows automated after onboarding.
+The conversion is straightforward: your runbook becomes a structured skill that the agent follows. On a release trigger, the agent works through the steps, surfaces any exceptions or decisions that require human input, and completes the process. Engineers stay in the loop without needing to run every command themselves.
 
 </details>
 
 <details>
 
-<summary>What LLMs are supported</summary>
+<summary>Which LLMs and providers does DuploCloud support?</summary>
 
-The DuploCloud DevOps agent uses LLMs from Anthropic. Haiku, Sonnet, or Opus can be consumed from LLM Providers AWS Bedrock, GCP Vertex, or Azure Foundry.
+The agent runs on Anthropic's Claude models (Haiku, Sonnet and Opus). In your cloud, it reaches them through AWS Bedrock, Google Vertex AI or Microsoft Foundry in your own account, or through the Anthropic API directly with your own API key. The DevKit can also use your Anthropic API key or an Anthropic-compatible gateway.
 
-</details>
+Administrators choose which models are allowed, and the default, for the whole platform, a workspace or a project, using LLM Mappings. Users can pick an allowed model for each ticket. See [LLM Models](armor/agents/llm-models.md).
 
-<details>
-
-<summary>What AI back-ends does DuploCloud use, and why?</summary>
-
-DuploCloud works with managed LLM services from major cloud providers — AWS Bedrock, GCP Vertex AI, and Azure AI Foundry, for example — depending on your cloud environment. Using managed services means your data stays within your own cloud account and is not used to train third-party models. This is important for enterprise security and compliance requirements.
-
-The platform is model-agnostic at the agent level. DuploCloud's team continuously evaluates new models as they are released and updates default model assignments based on what performs best for each task type — reasoning-heavy tasks like Terraform plan analysis may use a different model than higher-volume tasks like log summarisation. Customers can always override the default and choose specific models for the agent.
+For what data goes to the model provider, see [What data leaves our environment](#what-data-leaves-our-environment-and-is-it-used-to-train-models).
 
 </details>
 
@@ -383,7 +484,34 @@ In practice, yes. LLMs perform better against widely adopted, open-standard plat
 
 This doesn't mean proprietary platforms aren't supported — they are. But for complex tasks like troubleshooting, cost optimisation, and infrastructure generation, you'll typically get more accurate and detailed output on Kubernetes-based environments.
 
-If you're choosing between platforms and AI-assisted operations is a priority, DuploCloud will factor this into its recommendation during the scoping phase.
+</details>
+
+<details>
+
+<summary>What is the Infrastructure Agent?</summary>
+
+The [Infrastructure Agent](aws-extension/aws-extension/README.md) provisions and operates cloud infrastructure from end to end. You describe what you want, such as a network, a Kubernetes cluster or a database, and the agent provisions it, reports back and keeps it in step with your request. You can also connect infrastructure you already run.
+
+It uses one resource model for every supported cloud — AWS, Azure and Oracle Cloud today, with GCP coming — from network and cluster baselines down to environments, resource groups and the resources in them. See the [Policy Model](aws-extension/aws-extension/policy-model/README.md).
+
+</details>
+
+<details>
+
+<summary>Can we use DuploCloud from Claude Code, Claude Desktop or our IDE?</summary>
+
+Yes, in two ways:
+
+* The [Duplo Claude Plugin](armor/additional-components/duplo-claude-plugin.md) links Claude Code sessions to DuploCloud projects and tickets, so specs and plans are approved on the platform.
+* The [DuploCloud MCP server](armor/additional-components/configuring-duplo-mcp-server.md) lets Claude Desktop or Claude Code create tickets and manage workspaces, skills and providers.
+
+</details>
+
+<details>
+
+<summary>Can we work with the agent from Slack?</summary>
+
+Yes. Mention the DuploCloud bot in a connected channel. It creates a ticket with the workspace, agent and scopes you choose, streams progress into the thread, asks for command approval there, and posts the result. See [Slack Integration](armor/additional-components/slack-integration.md).
 
 </details>
 
@@ -391,9 +519,11 @@ If you're choosing between platforms and AI-assisted operations is a priority, D
 
 <details>
 
-<summary>Can you show us some Jenkins agents?</summary>
+<summary>Which CI/CD systems does DuploCloud work with?</summary>
 
-Yes — DuploCloud has deployed Jenkins agents for multiple customers. The DuploCloud DevOps agent supports Jenkins and GitHub Actions pipeline troubleshooting. Please contact the team to arrange a targeted demonstration.
+Git repositories (GitHub, GitLab and Bitbucket) are connected as [Providers](getting-started/integrating-providers/README.md). For GitHub Actions, the [GitHub CI/CD Workflows](marketplace-agents/github-ci-cd-workflows/README.md) agent starts, approves and follows workflow runs, and explains failures.
+
+Other CI systems, such as Jenkins, aren't covered by a ready-made agent today. You can build one with Agent Studio or the DevKit, or contact the team to scope it. Pipelines can also call the DuploCloud API with [user tokens](armor/access-control/user-tokens.md).
 
 </details>
 
@@ -401,7 +531,9 @@ Yes — DuploCloud has deployed Jenkins agents for multiple customers. The Duplo
 
 <summary>Can we use our existing Terraform, Helm, or other IaC?</summary>
 
-Yes. The platform includes a Terraform Skill out of the box, covering plan, apply, state management, and error handling. Helm and Kubernetes deployments are handled by the DevOps agent and Skills. External Skill packages from HashiCorp and Pulumi can also be made available to the agent. Your existing IaC files, modules, and conventions are used as-is — the agent works with your code, not a replacement for it.
+Yes. A built-in platform skill imports your existing Terraform repositories and runs plans and applies against them. Helm and Kubernetes deployments are handled by the agent and skills, and third-party skill packages such as HashiCorp's and Pulumi's can be added. Your existing IaC files, modules and conventions are used as-is — the agent works with your code, not a replacement for it.
+
+The [Infrastructure Agent](aws-extension/aws-extension/README.md) is different: it provisions new infrastructure through its own resource model rather than through your Terraform.
 
 </details>
 
@@ -409,14 +541,15 @@ Yes. The platform includes a Terraform Skill out of the box, covering plan, appl
 
 <summary>Will AI-generated code follow our internal conventions and patterns?</summary>
 
-Yes. Two mechanisms ensure this:
+Yes. Three mechanisms ensure this:
 
-1. **Repository access** — the agent with access to your infrastructure repository reads your existing code before generating anything new. It infers your naming conventions, module structure, and organisational patterns and applies them to new output rather than falling back on generic defaults.
-2. **Skills** — you can explicitly encode your standards as a Skill (module naming conventions, required tags, resource organisation patterns). Skills are included in the agent's system prompt and applied consistently to every task regardless of who initiates it.
+1. **Repository access** — the agent reads your existing code before generating anything new. It infers your naming conventions, module structure and organisational patterns and applies them to new output rather than falling back on generic defaults.
+2. **Skills and Agent Memories** — you can explicitly encode your standards (module naming conventions, required tags, resource organisation patterns) as skills or workspace memories, so they apply to every task regardless of who starts it.
+3. **Workspace system prompt** — a workspace can carry its own system prompt for every ticket in it.
 
 For Terraform specifically, the agent generates code within your existing directory structure and variable conventions. If the agent is uncertain about a convention, it surfaces the decision in the spec or plan phase for you to confirm before generating any code.
 
-Code review is part of the standard workflow. The platform presents the diff in the ticket interface alongside the agent's reasoning before any changes are applied — you're never committed to output you haven't reviewed.
+Code review is part of the standard workflow: the ticket shows each file change as a diff alongside the agent's reasoning.
 
 </details>
 
@@ -424,14 +557,9 @@ Code review is part of the standard workflow. The platform presents the diff in 
 
 <summary>Can proposed infrastructure changes be delivered as a pull request before being applied?</summary>
 
-Yes. For infrastructure-as-code changes, the platform supports two execution modes:
+Yes. For Terraform, the agent edits your code, runs `fmt`, `validate` and `plan`, and then stops. You choose whether to apply, push to the branch, or open a pull request (GitHub, GitLab or Bitbucket). Each of those steps needs your approval. On any ticket, you can also simply ask the agent to open a PR instead of applying. Some agents work only through pull requests: CVE Patch Agent opens PRs and never merges them, and Security Center and DAST deliver their fixes as PRs.
 
-* **Direct apply** — the agent generates the plan, presents the diff for your approval in the ticket interface, and applies it after sign-off.
-* **Pull request mode** — the agent opens a PR with the proposed changes against your repository. The change is applied only after your team merges it through your standard review process.
-
-PR mode is the recommended approach for teams that want changes to flow through existing Git review workflows — code owners, required reviewers, branch protection rules, and CI checks all apply as normal.
-
-For teams using GitOps (Flux, ArgoCD), PR mode integrates naturally — the agent opens the PR, your pipeline detects the merge, and the change is applied by the reconciler in the usual way.
+PRs go through your normal review process, so code owners, required reviewers, branch protection and CI checks all apply. With GitOps (Flux, ArgoCD), merging the PR is what triggers the change.
 
 </details>
 
@@ -439,9 +567,9 @@ For teams using GitOps (Flux, ArgoCD), PR mode integrates naturally — the agen
 
 <summary>Does DuploCloud support GitOps workflows (Flux, ArgoCD)?</summary>
 
-Yes. The agent can be configured with custom Skills for GitOps tools like Flux and ArgoCD. The platform's core model — the agent operating on your Git repositories with scoped access and a full audit trail of proposed changes — maps naturally to GitOps pull-based delivery.
+Yes. The agent can be configured with custom skills for GitOps tools like Flux and ArgoCD. The platform's core model — the agent operating on your Git repositories with scoped access and a full audit trail of proposed changes — maps naturally to GitOps pull-based delivery.
 
-The agent, configured for GitOps, can manage Flux Kustomizations, HelmReleases, and GitRepository resources alongside your existing reconciliation workflow. Contact the team to scope a GitOps configuration for your environment.
+Configured for GitOps, the agent can manage Flux Kustomizations, HelmReleases and GitRepository resources alongside your existing reconciliation workflow. Contact the team to scope a GitOps configuration for your environment.
 
 </details>
 
@@ -452,18 +580,8 @@ The agent, configured for GitOps, can manage Flux Kustomizations, HelmReleases, 
 Terraform variable management is addressed at three levels:
 
 1. **System of record** — variables and configuration are backed by your Git repositories. The platform treats your existing repo structure as the source of truth and works within it rather than replacing it.
-2. **Scope-based access control** — each environment (dev, staging, production) is modeled as a separate Scope with its own credentials and boundaries. The DevOps agent only accesses the variables relevant to the Scope it's operating in, preventing cross-environment leakage.
-3. **Skills** — Terraform Skills encode best practices for module structure, variable organization, and environment promotion patterns, ensuring consistency across environments regardless of which team member or agent is making changes.
-
-If you're partway through a migration, the platform can scan your existing repositories and cloud accounts to identify gaps and generate a remediation plan.
-
-</details>
-
-<details>
-
-<summary>How does DuploCloud integrate with our existing CI/CD pipeline?</summary>
-
-Git repositories (GitHub, GitLab, Bitbucket) are modeled as [Providers](armor/providers/README.md) with scoped access. The DuploCloud DevOps agent integrates with Jenkins and GitHub Actions for pipeline troubleshooting and automation. For deeper pipeline integration, custom Skills can be configured to fit your specific workflow.
+2. **Scope-based access control** — each environment (dev, staging, production) can be modelled as a separate scope with its own credentials and boundaries. The agent only accesses what the scopes on its ticket allow, preventing cross-environment leakage.
+3. **Skills** — Terraform skills encode best practices for module structure, variable organisation and environment promotion patterns, ensuring consistency across environments regardless of which team member or agent is making changes.
 
 </details>
 
@@ -471,21 +589,19 @@ Git repositories (GitHub, GitLab, Bitbucket) are modeled as [Providers](armor/pr
 
 <summary>Does DuploCloud integrate with project management tools like Jira, Notion, and GitHub?</summary>
 
-Yes. The platform connects to project management and documentation tools through the Provider and MCP server model.
+Yes. Jira, Notion and GitHub connect as [Providers](getting-started/integrating-providers/README.md), and tools such as [Linear](getting-started/integrating-mcp-servers/linear.md) connect as MCP servers. Within the scope's permissions, the agent can read, create and update Jira issues and Notion pages, and open pull requests on your repositories from a ticket.
 
-Jira and GitHub are supported as out-of-the-box integrations — the agent can create, update, and link Jira tickets to DuploCloud tasks, and open pull requests on your repositories directly from a ticket. Documentation tools like Notion can be connected via MCP servers to provide the agent with access to your specs and design documents during the planning phase.
-
-A common workflow: a spec lives in Notion, the agent reads it during the project planning phase, generates a detailed task breakdown, and creates corresponding Jira tickets. As tasks are completed, the Jira tickets update to reflect progress. The full project history is retained in DuploCloud, while your existing project tracking system remains the system of record.
+A common workflow: a spec lives in Notion, the agent reads it while planning a Project, generates a task breakdown, and creates matching Jira issues. Some agents also open tickets for you — for example, AWS Cost Intelligence and Security Center can create Jira tickets.
 
 </details>
 
 <details>
 
-<summary>We already use Drata, Vanta, or Thoropass. Does DuploCloud replace them?</summary>
+<summary>We already use Drata or Vanta. Does DuploCloud replace them?</summary>
 
-No — they're complementary. GRC platforms like Drata, Vanta, and Thoropass identify compliance gaps and manage the audit workflow. DuploCloud does the technical work to close those gaps: building controls into your infrastructure, remediating findings, and keeping them green as your environment evolves.
+No — they're complementary. GRC platforms like Drata and Vanta identify compliance gaps and manage the audit workflow. DuploCloud does the technical work to close those gaps: building controls into your infrastructure, remediating findings, and keeping them fixed as your environment evolves.
 
-A common pattern: your GRC platform flags a control as failing; DuploCloud's agent identifies the root cause, proposes a remediation, and executes it after your approval. DuploCloud integrates directly with GRC platforms to keep control statuses current.
+A common pattern: your GRC platform flags a control as failing; DuploCloud's agent identifies the root cause, proposes a remediation, and executes it after your approval. You can connect Vanta or Drata as a Provider so the agent can read their findings in a ticket.
 
 </details>
 
@@ -493,42 +609,61 @@ A common pattern: your GRC platform flags a control as failing; DuploCloud's age
 
 <details>
 
-<summary>Do we need full admin access?</summary>
+<summary>Do we need to give DuploCloud full admin access?</summary>
 
-No. You don't need to grant any access to get started. DuploCloud's stack runs as a few Docker containers alongside a MongoDB instance and two S3 buckets — no privileged access to your environment is required upfront.
+No. You can start with the [DevKit](getting-started/install-the-devkit.md), which runs on your own machine with no access to your environment until you connect a provider.
 
-Access is granted on your terms through [Providers](armor/providers/README.md) and Scopes. The platform uses IAM permissions defined in each Scope to generate temporary, just-in-time credentials that are passed to the agent as part of the ticket. You control exactly what the agent can and cannot touch.
+When you deploy a portal, Cloud Setup needs permission to create its network, cluster, storage and DNS records in your account. It shows you the plan first, and everything it creates stays in your account. See [Cloud Setup](getting-started/installation/README.md).
 
-</details>
-
-<details>
-
-<summary>The AI HelpDesk runs in our prod environment — does that mean it has full access to everything?</summary>
-
-No. Access is entirely determined by the permissions you choose to grant. For example, you can give the AI Suite Kubernetes-only access to a staging portal while withholding AWS access entirely. The platform operates as a single control plane that connects to multiple providers, each scoped to exactly what you allow.
+What agents can touch is set separately, through [Providers](armor/providers/README.md), scopes and [permission sets](armor/access-control/permission-sets.md). You control exactly what the agent can and cannot reach.
 
 </details>
 
 <details>
 
-<summary>If HDv2 only runs in prod, how do nonprod users access it — and does adding them to prod give them prod access?</summary>
+<summary>Does running the DuploCloud portal in our production account give it access to everything?</summary>
 
-Users are added to the prod portal but their access is strictly scoped within DuploCloud to allow only what is provided to it. Access is determined by assigned scopes, not by where the portal is deployed. A user can also be assigned to multiple Workspaces with different scopes — for example, read-only prod and full-access nonprod.
+No. Where the portal runs doesn't decide what it can reach. Agents act only through the scopes attached to a workspace and a ticket, and users reach only what their [permission sets](armor/access-control/permission-sets.md) allow. For example, one workspace can have a Kubernetes-only staging scope and no AWS access at all, while another has read-only production access.
+
+A user can belong to several workspaces with different access, such as read-only production and full-access non-production.
 
 </details>
 
 <details>
 
-<summary>How do you give access to Git?</summary>
+<summary>How do we control who can do what?</summary>
 
-Git is modeled as a Provider — the same way AWS, Kubernetes, and observability tools are. To give the DevOps agent Git access:
+With role-based access control. A [permission set](armor/access-control/permission-sets.md) is a reusable bundle of allow and deny rules over workspaces and the resources in them, and deny always wins over allow. You attach permission sets to [users](armor/access-control/users.md) directly or through [user groups](armor/access-control/user-groups.md). Administrators have full access. See [Access Control](armor/access-control/README.md).
 
-1. Navigate to **Providers** and add your Git provider (GitHub, GitLab, or Bitbucket).
-2. Add your repository credentials under the **Credentials** tab.
-3. Create a **Scope** — a named token with defined boundaries over specific repositories.
-4. When creating a ticket, select the appropriate Scope.
+</details>
 
-See [Providers](armor/providers/README.md) for step-by-step instructions.
+<details>
+
+<summary>Do you support single sign-on with Okta, Azure AD or other identity providers?</summary>
+
+Yes. Administrators manage login providers, including Okta and Keycloak, under **Identity Providers**, alongside built-in username and password sign-in. DuploCloud can also sync users and groups from Azure AD or Okta, creating, updating and deactivating accounts to match. See [Azure AD & Okta User Sync](armor/access-control/azure-ad-okta-user-sync.md).
+
+</details>
+
+<details>
+
+<summary>How do you give the agent access to Git?</summary>
+
+Git is connected as a Provider — the same way cloud accounts, Kubernetes and observability tools are:
+
+1. In **AI Admin → Workspaces → Providers**, open **Source Control** and click **+ Add Provider**.
+2. Follow the wizard: provider details, then credentials (for GitHub, a GitHub App or a token), then a scope that defines which repositories it covers.
+3. Attach the scope to a workspace, and select it on the tickets that need it.
+
+See [GitHub](getting-started/integrating-providers/github.md), [GitLab](getting-started/integrating-providers/gitlab.md) or [Bitbucket](getting-started/integrating-providers/bitbucket.md) for step-by-step instructions.
+
+</details>
+
+<details>
+
+<summary>Can each engineer use their own cloud identity instead of a shared credential?</summary>
+
+Yes. With [user-level credentials](armor/providers/user-level-credentials.md), any user can override a scope's shared credential with their own — for example their own AWS IAM role or Kubernetes token — from their profile. The override applies only to that user's own messages on tickets. Background work keeps using the shared credential.
 
 </details>
 
@@ -536,9 +671,20 @@ See [Providers](armor/providers/README.md) for step-by-step instructions.
 
 <summary>How are credentials stored and secured?</summary>
 
-Credentials are stored in DuploCloud or referenced from your own secrets manager. The platform uses them to generate scoped, temporary access at execution time — credentials are never passed to the agent directly or stored in session context.
+Credentials are stored on Providers in your portal, which runs in your own environment. Scopes bind them to workspaces, and the LLM never sees raw credentials. On top of that:
 
-Each Scope defines the exact resources the DevOps agent can access. Guardrails can further restrict specific resources, operations, or environments within that Scope. See [AI DevOps Policy Model](armor/ai-devops-policy-model.md) — Provider and Scope.
+* Users can replace a shared credential with their own through [user-level credentials](armor/providers/user-level-credentials.md).
+* MCP server configurations use `${credential.*}` placeholders, so stored configs never contain secrets. See [Credential Masking for MCP Servers](armor/mcp-servers/credential-masking-for-mcp-servers.md).
+* Registered secret values are redacted before they reach the LLM. See [AI Guardrails](armor/access-control/ai-guardrails.md).
+* Sensitive fields are masked in the [Audit Trail](armor/helpdesk/audit-trail.md).
+
+</details>
+
+<details>
+
+<summary>Can pipelines or scripts call the DuploCloud API?</summary>
+
+Yes, with [user tokens](armor/access-control/user-tokens.md). Users create API tokens from their profile. Each token is shown only once, expires after 365 days by default, and can be revoked at any time, and administrators can revoke any user's tokens.
 
 </details>
 
@@ -546,21 +692,13 @@ Each Scope defines the exact resources the DevOps agent can access. Guardrails c
 
 <summary>What is the audit trail for AI actions?</summary>
 
-Every ticket maintains a full context and audit trail throughout its lifecycle — what the agent was asked to do, what it proposed, what was approved, and what was executed. Completed task history is stored in the platform's Knowledge Base, queryable for future reference.
+There are three complementary layers:
 
-</details>
+* **Ticket history** — every ticket keeps what the agent was asked to do, what it proposed, what was approved and what was executed, including diffs of file changes.
+* **The [Audit Trail](armor/helpdesk/audit-trail.md)** — administrators can search a record of every change made through the API, failed and denied requests, and live-session activity, with the user and a masked payload. It exports to CSV and can be shipped to your own S3, Azure Blob or Google Cloud Storage for long-term retention. Only Administrators and AI Studio Admins can open it.
+* **Your cloud's own audit logs** — agent actions go through standard cloud and Kubernetes APIs, so your cloud provider's audit logging records every call, with the identity used and the timestamp, in your account and independent of DuploCloud.
 
-<details>
-
-<summary>What visibility do we have into every action taken in our cloud environment?</summary>
-
-There are two complementary layers:
-
-**DuploCloud ticket history** — every ticket maintains a complete record of what the agent was asked to do, what commands it proposed, what was approved, and what was executed, including the full diff for any changes. This history is searchable from the Knowledge Base.
-
-**Cloud-native audit trails** — all agent actions are executed through standard cloud and infrastructure interfaces, and appear in your existing audit infrastructure. Your cloud provider's audit logging records every API call the agent makes, including the identity it used and the timestamp. These records live in your account, independent of DuploCloud.
-
-If an incident needs investigation, you can trace through both layers: the DuploCloud ticket shows the intent, the approval, and the exact commands proposed; your cloud provider's logs show the corresponding API calls with credentials and timestamps.
+If an incident needs investigating, you can trace through all three: the ticket shows the intent and the approval, the Audit Trail shows who did what in DuploCloud, and your cloud logs show the matching API calls.
 
 </details>
 
@@ -568,15 +706,34 @@ If an incident needs investigation, you can trace through both layers: the Duplo
 
 <summary>How do you protect our environment from the AI agent?</summary>
 
-Protection is enforced at the infrastructure level, not just the policy level — meaning the constraints are structural and cannot be bypassed by the agent regardless of what it's asked to do.
+Several layers apply to every agent action:
 
-Three layers apply:
+1. **Scoped access** — the agent can only use the scopes attached to its workspace and ticket. If a scope doesn't allow an action, the agent can't do it, whatever it's asked.
+2. **Approval by default** — every command that isn't covered by an approval rule waits for a person to approve it. MCP tool calls are gated separately.
+3. **Rules you control** — administrators decide what can run without asking, using [command policies](armor/access-control/command-policy.md) at the system, workspace or project level and per-ticket rules. Block rules always win.
+4. **Access control** — [permission sets](armor/access-control/permission-sets.md) decide which users can use which workspaces and scopes.
+5. **Skills as guardrails** — operational standards and safety checks are encoded as explicit, versioned skills.
+6. **Audit** — every action is recorded in the ticket and the [Audit Trail](armor/helpdesk/audit-trail.md).
 
-1. **Scoped credentials** — the agent receives temporary, just-in-time credentials generated from the Scope you assign to the ticket. Those credentials carry only the permissions you defined. If the Scope doesn't include permission to modify a particular resource or environment, the agent cannot do it — not because it's been instructed not to, but because the credentials don't allow it.
-2. **Skills as guardrails** — operational guardrails (safety checks, approval steps, resource boundaries) are encoded as Skills and applied to every task. Skills are explicit, versioned instructions evaluated before execution — not model-dependent inference that could vary between runs.
-3. **Human approval before every execution** — the agent proposes changes and waits for explicit human approval before applying anything. No action is taken autonomously on production infrastructure.
+Some agents act on a schedule or trigger, such as Instance Scheduler schedules and SRE Workbench auto-investigation rules — but only within the settings and access an administrator has approved. See [AI Guardrails](armor/access-control/ai-guardrails.md).
 
-The posture is: make bad outcomes structurally impossible first, then add Skills and approval flows as additional layers on top.
+</details>
+
+<details>
+
+<summary>Can we block specific commands, or let safe ones run without asking?</summary>
+
+Yes, with [command policies](armor/access-control/command-policy.md). A command policy has an allow list and a block list of patterns, mapped at the system, workspace or project level. Commands matching the allow list run without asking, commands matching the block list are always refused, and block always wins. Anything else waits for a person to approve it. Individual tickets can add their own rules on top.
+
+</details>
+
+<details>
+
+<summary>How are MCP servers secured, and do their tools need approval?</summary>
+
+MCP server configurations use `${credential.<key>}` placeholders that are resolved for each request, so the stored configuration never holds secrets. MCP servers that use OAuth can also be connected and kept authorised. See [Credential Masking for MCP Servers](armor/mcp-servers/credential-masking-for-mcp-servers.md).
+
+Every MCP tool call needs approval unless the ticket's MCP tool permissions auto-approve it. See [MCP Servers](armor/mcp-servers/README.md).
 
 </details>
 
@@ -584,11 +741,9 @@ The posture is: make bad outcomes structurally impossible first, then add Skills
 
 <summary>What if a user accidentally pastes credentials or secrets into a prompt?</summary>
 
-DuploCloud applies a security validation Skill to the agent. When the agent detects that a prompt contains patterns consistent with secrets — API keys, access tokens, passwords, or cloud provider credentials — it refuses to process the request and returns a warning explaining why.
+Users shouldn't need to put credentials in prompts at all: credentials are managed on Providers and used through scopes, and the LLM never sees them.
 
-More broadly, the platform is designed so that users never need to supply credentials in prompts at all. Credentials are managed at the Scope level and injected as temporary, just-in-time credentials at execution time. If a user tries to bypass this by pasting credentials directly, the security Skill acts as a catch.
-
-For stronger guarantees, Scopes can be configured to remove sensitive credential access from the user-facing layer entirely — the agent simply doesn't have the access to misuse.
+As a safety net, secret values registered in the platform are replaced with `[REDACTED]` in both the agent's input and output. You can also turn on your cloud's own guardrails — such as Amazon Bedrock Guardrails, deployed in your account — to filter credentials and other sensitive data. See [AI Guardrails](armor/access-control/ai-guardrails.md).
 
 </details>
 
@@ -596,7 +751,7 @@ For stronger guarantees, Scopes can be configured to remove sensitive credential
 
 <summary>What compliance certifications does DuploCloud have?</summary>
 
-DuploCloud is SOC 2 certified. Full security documentation is available for procurement review. The platform is used by customers in regulated industries including fintech and healthcare. Contact [support@duplocloud.net](mailto:support@duplocloud.net) for compliance documentation.
+DuploCloud is SOC 2 certified. Full security documentation is available for procurement review. The platform is used by customers in regulated industries including fintech and healthcare. Contact [support@duplocloud.com](mailto:support@duplocloud.com) for compliance documentation.
 
 </details>
 
@@ -604,19 +759,24 @@ DuploCloud is SOC 2 certified. Full security documentation is available for proc
 
 <summary>Does DuploCloud provide SOC 2 certification or conduct security audits?</summary>
 
-No — DuploCloud is not an auditor and does not issue certifications. What DuploCloud does is ensure your infrastructure meets SOC 2, HIPAA, HITRUST, PCI, and other framework requirements on an ongoing basis: compliance controls are built directly into every deployment, the agent continuously scans for drift, and evidence is collected and packaged automatically for auditor review.
+No. DuploCloud isn't an auditor and doesn't issue certifications. It helps you prepare: [Security Center](marketplace-agents/security-center/README.md) finds and fixes SOC 2 Security gaps in AWS and collects the evidence from your configuration. When you're ready for formal attestation, you engage a qualified auditor directly or through your GRC platform. DuploCloud can introduce you to auditors.
 
-When you're ready for formal attestation, you engage a qualified auditor directly (or through your GRC platform). DuploCloud can connect you with auditors and provides the infrastructure evidence and control documentation they need.
-
-Penetration testing is available as a DuploCloud service offering, which is typically the final step before audit submission.
+For security testing, the free [DAST agent](marketplace-agents/dast/README.md) runs automated scans of your web apps and APIs with OWASP ZAP. It sorts the findings and can open pull requests that fix them. If you need a manual penetration test with a findings report for your auditor, DuploCloud offers one as an Expert Service (see [pricing](https://duplocloud.com/pricing/)).
 
 </details>
 
 <details>
 
-<summary>Does the AI agent collect data in any capacity?</summary>
+<summary>What data leaves our environment, and is it used to train models?</summary>
 
-No. The agent only accesses metrics and logs from within your own cloud account, and only with your approval before any action is taken. No data leaves your account, and no data collection occurs beyond what is needed to respond to your request.
+Your prompts, the context the agent gathers, and agent outputs go to the LLM provider configured for your deployment. That's AWS Bedrock, Google Vertex AI or Microsoft Foundry in your own cloud account, or the Anthropic API if you configure it directly. Whether the provider may use that data is governed by your agreement with them.
+
+DuploCloud doesn't use your data to train AI models offered to other customers, and claims no ownership of your agents or data (see the [Terms of Service](https://duplocloud.com/legal/terms-of-service)).
+
+What DuploCloud does receive:
+
+* **License check-ins.** An online license contacts the DuploCloud Console at startup and every 6 hours. Air-gapped installs can use an offline license that never does.
+* **Usage data.** License IDs, versions, feature usage and error reports. It doesn't include the contents of your agents or data unless you opt into product analytics.
 
 </details>
 
@@ -624,14 +784,11 @@ No. The agent only accesses metrics and logs from within your own cloud account,
 
 <details>
 
-<summary>Who is responsible for AI's mistakes and how do I protect against them?</summary>
+<summary>Who is responsible for the AI's mistakes, and how do we protect against them?</summary>
 
-There are two layers of protection:
+Agents act on your behalf, within the access and approvals you set, so your team decides what each agent can reach and which actions need a person's sign-off. The platform is built to make those decisions enforceable: scoped access, approval by default, command policies and a full audit trail. See [How do you protect our environment from the AI agent?](#how-do-you-protect-our-environment-from-the-ai-agent)
 
-1. **Deterministic, permission-based controls** — the Scope you assign to the DevOps agent defines exactly what IAM permissions it gets. The platform uses those permissions to generate temporary credentials passed to the agent as part of the ticket. The agent cannot act outside those boundaries regardless of what it's asked to do.
-2. **Skills** — best practices and operational guardrails are encoded directly into the agent's Skills. Skills define not just what the agent can do, but how it should do it, including safety checks and approval steps.
-
-DuploCloud's human operations team also acts as a reliability layer — reviewing complex work and stepping in when something requires human judgment.
+If you see the AI behave in a way that concerns you, report it — see [Reporting AI Concerns](reporting-ai-concerns.md).
 
 </details>
 
@@ -639,19 +796,28 @@ DuploCloud's human operations team also acts as a reliability layer — reviewin
 
 <summary>What happens when the AI agent encounters an error during execution?</summary>
 
-The default behaviour when the agent hits an error is to stop, surface the error with an explanation, and wait for human review — not to attempt self-remediation or find an alternative path to completion.
+When a command fails, the agent shows you the error and explains what it was trying to do and what it thinks the options are. It doesn't run anything else without your say-so: by default, every command that isn't covered by an approval rule pauses for you to **Approve**, **Reject** or **Ignore**. So any retry or alternative approach waits for your approval.
 
-The agent presents:
+That default already gives you one-step-at-a-time execution. If you've loosened it for a ticket, with **Approve All** or auto-approval patterns, matching commands run without asking. Tighten the ticket's command permissions again for sensitive work.
 
-* What it was attempting to do
-* The specific error it encountered
-* What it believes the options are, and whether it can proceed safely
+For large changes, use a [Project](armor/projects.md). The agent drafts a spec and plan for you to review before any work starts, so missing prerequisites (permissions, dependencies, resources in an unexpected state) surface before execution.
 
-For multi-step tasks (a Kubernetes upgrade, an infrastructure apply across environments), you can configure the agent to execute one step at a time, requiring explicit approval before each subsequent action — so you're never committed to a full sequence before reviewing each step individually.
+Agents built for risky operations add their own safeguards. For example, [Kubernetes Upgrader](marketplace-agents/kubernetes-upgrade/README.md) runs only the exact plan you approve. It stops before the next step if an add-on is unhealthy. It never rolls back finished steps, so a failed job can be resumed from where it stopped.
 
-If the agent identifies that it lacks the prerequisites to complete a task — a missing dependency, insufficient permissions, a resource not in the expected state — it surfaces this during the plan phase before any execution begins. The intent is to fail fast and verbosely, not to proceed into a half-complete state.
+</details>
 
-The agent doesn't take autonomous "best-effort" alternative paths. If you approved a specific plan and an error occurs, the agent stops at the point of failure and reports back. Any retry or alternative approach requires your explicit instruction.
+<details>
+
+<summary>Does anything run automatically or on a schedule?</summary>
+
+Yes, for some agents, and only within settings an administrator controls:
+
+* [Instance Scheduler](marketplace-agents/instance-scheduler/README.md) stops and starts instances on the schedules you set.
+* [SRE Workbench](marketplace-agents/sre/README.md) rules can start investigations automatically when matching alerts arrive. Commands still follow the alert hub's approval rules.
+* [Security Center](marketplace-agents/security-center/README.md) monitors your accounts continuously, read-only. Fixes still need approval.
+* [DAST](marketplace-agents/dast/README.md) scans start as soon as someone with permission starts them.
+
+Each agent's **Permissions and Safety** page lists what it does on its own and what needs approval.
 
 </details>
 
@@ -661,15 +827,15 @@ The agent doesn't take autonomous "best-effort" alternative paths. If you approv
 
 No — the platform is designed to make AI work transparent and inspectable, not to replace your team's understanding.
 
-Every ticket maintains a complete record of what the agent was asked to do, every command it proposed, the approval that preceded each step, and the outcome — including diffs for any infrastructure changes. Your engineers can follow every action in detail.
+Every ticket keeps a complete record of what the agent was asked to do, every command it proposed, the approvals, and the outcome — including diffs of file changes. Your engineers can follow every action in detail.
 
 Beyond passive visibility:
 
-* The agent explains its reasoning, or can be prompted to provide reasoning, in plain language before each approval step, so your team learns from the work as it happens rather than receiving a black-box result.
-* The Ticket History stores every investigation as a record — your team can review how a problem was previously solved or why a particular approach was taken.
+* The agent explains its reasoning, or can be asked to, in plain language before each approval step, so your team learns from the work as it happens rather than receiving a black-box result.
+* Ticket history keeps every investigation — your team can review how a problem was solved before, or why a particular approach was taken.
 * Skills encode operational standards as readable text instructions, not trained model weights — your team can inspect exactly what guardrails govern the agent's behaviour.
 
-Your engineers remain in the approval loop for every proposed change. The platform doesn't execute autonomously unless explicitly asked to; it proposes and waits. Teams that want to validate everything the AI does can do so at the ticket level before any change is applied.
+By default, your engineers approve every command that isn't pre-approved, so teams that want to validate everything the AI does can do so at the ticket level.
 
 </details>
 
@@ -677,17 +843,11 @@ Your engineers remain in the approval loop for every proposed change. The platfo
 
 <summary>Can the AI agent be trusted to make compliance decisions, or does human judgment still have a role?</summary>
 
-For technically deterministic compliance work — scanning environments for misconfigurations, collecting evidence against a control, verifying that a resource meets a specific policy — the agent performs reliably and can run autonomously within its defined Scope.
+For technically deterministic compliance work — scanning environments for misconfigurations, collecting evidence against a control, verifying that a resource meets a specific policy — the agent performs reliably within its scopes.
 
-For judgment-heavy decisions — interpreting ambiguous regulatory requirements, determining whether a specific implementation satisfies a regulator's intent, or navigating evolving frameworks like the EU AI Act or global data privacy laws — human expertise remains essential. The platform is built around this distinction: the agent proposes findings and actions, humans review and approve before anything is executed. DuploCloud's human operations team is available throughout for guidance on implementation decisions, not just execution.
+For judgment-heavy decisions — interpreting ambiguous regulatory requirements, deciding whether an implementation satisfies a regulator's intent, or navigating evolving frameworks like the EU AI Act or global data privacy laws — human expertise remains essential. The platform is built around this distinction: the agent proposes findings and fixes, and people review and approve before anything is changed.
 
-Three layers apply to every agent action:
-
-1. **Scoped access** — the agent receives only the IAM permissions defined in the ticket's Scope and cannot act outside those boundaries.
-2. **Skills** — compliance patterns and guardrails are encoded as Skills and applied consistently, independent of model inference.
-3. **Human approvals** — changes to infrastructure or configuration require explicit sign-off before execution.
-
-The practical model: the agent automates evidence collection, continuous monitoring, and remediation recommendations; humans review what those findings mean and decide what to do about them.
+The practical model: the agent automates evidence collection, continuous monitoring and remediation proposals; people decide what those findings mean and what to do about them.
 
 </details>
 
@@ -695,11 +855,21 @@ The practical model: the agent automates evidence collection, continuous monitor
 
 <summary>How do LLM model updates work, and will they affect the agent?</summary>
 
-DuploCloud is model-agnostic. Each agent is configured to use a specific model through your cloud provider's managed LLM service (e.g., AWS Bedrock, Azure Foundry, Google Vertex), which you control. Model updates are not applied automatically — you decide when to change the model the agent uses.
+Your administrators control which models the agent can use. LLM Mappings set the allowed models and the default for the whole platform, a workspace or a project, and users can pick an allowed model per ticket. A new model is only used once it's enabled and allowed in a mapping. See [LLM Models](armor/agents/llm-models.md).
 
-DuploCloud monitors model performance across its customer base and makes recommendations when a newer model produces meaningfully better results for a specific task type (e.g., Kubernetes operations, Terraform plan analysis). These are recommendations, not forced updates.
+Because skills encode best practices as explicit, versioned instructions, agent behaviour stays consistent as models evolve — the guardrails don't change with the model.
 
-Because Skills encode best practices as explicit, versioned instructions, agent behavior remains consistent even as underlying models evolve — the guardrails don't change with the model.
+</details>
+
+<details>
+
+<summary>Can we see and cap AI usage and spend?</summary>
+
+Yes. Administrators get a built-in [Analytics](armor/analytics.md) dashboard with ticket volume, cost and quota usage by workspace, user and scope, plus project and user activity. Agent sessions can also be traced in LangFuse.
+
+To cap spend, set [quotas](armor/access-control/quotas.md): daily or monthly limits per ticket, user, workspace or the whole platform. The limit is checked before each message; the message that crosses it still completes.
+
+LLM usage itself is billed by your model provider, in your own cloud account or Anthropic account.
 
 </details>
 
@@ -707,19 +877,19 @@ Because Skills encode best practices as explicit, versioned instructions, agent 
 
 <summary>What happens to our data if we stop using DuploCloud?</summary>
 
-Your infrastructure stays in your accounts — Terraform state, Kubernetes manifests, and all provisioned cloud resources remain fully under your control and continue operating. The Knowledge Base and audit trail are your data, stored in your own repositories (generally, as markdown files) and in DuploCloud's vector database, and can be exported at any time. DuploCloud does not own or lock in any of the artifacts produced.
+Your infrastructure stays in your accounts — Terraform state, Kubernetes manifests and all provisioned cloud resources remain under your control and keep running. The portal itself, including ticket history, runs in your own environment, and the Knowledge Base is a database you provision. The Audit Trail can be shipped to your own storage. DuploCloud does not own or lock in any of the artifacts produced.
 
 </details>
 
 <details>
 
-<summary>How quickly can we revoke DuploCloud's access if we stop using the platform?</summary>
+<summary>How quickly can we revoke DuploCloud's access?</summary>
 
-Immediately. Access is managed through standard cloud credentials and the Provider/Scope model — removing the access credentials your cloud and Git providers granted to DuploCloud is sufficient. There are no proprietary access mechanisms that require a support ticket or offboarding process from DuploCloud to remove.
+Immediately. Agents work through the credentials on your Providers, so removing or revoking those credentials in your cloud and Git accounts cuts off access. There are no proprietary access mechanisms that need a support ticket or offboarding process from DuploCloud.
 
-Your infrastructure continues operating normally after revocation. The platform doesn't hold runtime state that needs to be migrated — it operates as a coordination layer on top of your existing cloud, Kubernetes, and Git setup. Removing access doesn't disrupt deployed workloads, running pipelines, or any provisioned cloud resources.
+Within the portal, you can also revoke [user tokens](armor/access-control/user-tokens.md), deactivate users or remove them from your identity provider's groups, and delete user-level credentials.
 
-The Knowledge Base and ticket history are stored in your own repositories and can be exported at any time. Nothing is locked behind DuploCloud's access credentials.
+Your infrastructure keeps running normally after revocation. Removing access doesn't disrupt deployed workloads, running pipelines or provisioned cloud resources.
 
 </details>
 
@@ -727,164 +897,19 @@ The Knowledge Base and ticket history are stored in your own repositories and ca
 
 <summary>How does DuploCloud help with cloud cost visibility and unexpected cost increases?</summary>
 
-The DuploCloud agent can audit your cloud environment for common cost drivers — unused or oversized resources, missing VPC endpoints generating data egress charges, untagged infrastructure with no cost attribution, and instances left running after workloads moved to managed services.
+Two Marketplace agents focus on cloud cost:
 
-Cost savings are attributed to specific tickets in the audit trail, giving you a clear record of what was changed and why.
+* [AWS Cost Intelligence](marketplace-agents/aws-cost-intelligence/README.md) is read-only and never changes your AWS account. It gives ready-made views of cost and usage, anomalies, budgets, tag attribution, idle resources and Graviton opportunities, and gathers every saving in one place. A saving counts only once AWS's own daily cost confirms it. It can open tickets in the HelpDesk, Jira or ClickUp.
+* [Instance Scheduler](marketplace-agents/instance-scheduler/README.md) stops and starts instances on a schedule, so non-production resources don't run when nobody uses them.
 
-</details>
-
-## Pricing & Billing
-
-<details>
-
-<summary>What is the limit on the number of tokens?</summary>
-
-There is no token-based billing. DuploCloud charges based on **tickets** (tasks completed) and **nodes under management** (infrastructure resources managed by the platform) — not on LLM token consumption. Think of it as the cost of a DevOps engineer for a fraction of the price. Contact the team for a business proposal with specific pricing assurances.
+For the cost of DuploCloud's own AI usage, see the [Analytics](armor/analytics.md) dashboard.
 
 </details>
 
 <details>
 
-<summary>Does using DuploCloud's AI result in additional LLM costs on top of the platform fee?</summary>
+<summary>How do we report a problem with the AI's behaviour?</summary>
 
-Yes, but they are typically small and predictable. When the agent runs, it invokes LLMs through managed cloud services — AWS Bedrock, GCP Vertex AI, or Azure AI Foundry — that run within your own cloud account. Those token costs appear as standard cloud charges in your bill at the provider's listed rates. DuploCloud does not add a markup.
-
-DuploCloud's own billing model does not charge per token — you pay per ticket and per node under management, not per API call. This means your platform costs don't scale unpredictably with usage volume.
-
-For most workloads, the LLM charges per ticket are low relative to the engineering time saved. For teams with cost sensitivity, the agent can be configured to start with minimal Skills and add them incrementally — a lower-token baseline for initial evaluation that can be extended as the platform proves value.
-
-</details>
-
-<details>
-
-<summary>What exactly counts as a "ticket"?</summary>
-
-A ticket is a unit of work assigned to the AI agent. In the workflow, a human approves a Task generated from a Project Plan — at that point, the Task becomes a Ticket and is dispatched to the agent for execution. Each ticket corresponds to one discrete, agent-executed action or investigation. See [AI Helpdesk - Tickets](https://github.com/duplocloud/docs/blob/main/ai-suite/ai-helpdesk/tickets.md) for details.
-
-</details>
-
-<details>
-
-<summary>What does "nodes under management" mean?</summary>
-
-Nodes under management refers to the infrastructure resources — servers, Kubernetes nodes, cloud instances — that DuploCloud actively monitors and operates on. This forms the second dimension of pricing alongside tickets, reflecting the scope of infrastructure the platform is responsible for.
-
-</details>
-
-<details>
-
-<summary>What's included in the 30-day PoC?</summary>
-
-The PoC gives you a working DevOps agent running against your real infrastructure. DuploCloud's human operations team — infrastructure engineers, Kubernetes specialists, and security practitioners — is included to support setup, review complex work, and ensure the PoC runs against tasks from your actual backlog. Contact the team to scope a PoC around your specific environment.
-
-</details>
-
-<details>
-
-<summary>Does DuploCloud track ROI metrics — tickets resolved, PRs generated, time saved?</summary>
-
-Activity is tracked at the ticket level — every completed task records what was done, what commands were executed, what changes were proposed and approved, and how long it took. This data is queryable via the agent: you ask in natural language and it queries project history directly, answering questions like "how many tickets were completed this sprint," "what was the infrastructure cost delta over this project," or "how does AI-assisted throughput compare to estimated manual effort."
-
-An analytics dashboard is on the roadmap. Agent-level observability is already built in: the agent emits OpenTelemetry traces and metrics (latency, failure rates, success rates) to your cloud's monitoring stack (e.g., AWS X-Ray), enabling benchmarking of agent performance over time.
-
-For PoC engagements, the team can structure the evaluation around specific KPIs — establishing a baseline before the PoC starts and measuring against it at the end. A common methodology is comparing the token cost and human oversight time for a given project done with distributed local AI tools against the same project run centrally through DuploCloud.
-
-</details>
-
-<details>
-
-<summary>What does it cost to run DuploCloud in my cloud account?</summary>
-
-DuploCloud AI HelpDesk runs inside a Kubernetes cluster in your own cloud account. Infrastructure costs depend on whether you are deploying into a **dedicated new cluster** or an **existing cluster** with available capacity. Estimates below cover the DuploCloud platform components only — not your existing workloads or LLM usage.
-
-**AWS (EKS)**
-
-_Scenario 1 — Dedicated installation (new EKS cluster)_
-
-| Resource                  | Details                                      | Estimated Monthly Cost |
-| ------------------------- | -------------------------------------------- | ---------------------- |
-| EKS control plane         | Managed Kubernetes cluster                   | \~$72                  |
-| Worker nodes              | 2× `t3a.large` (minimum recommended)         | \~$110                 |
-| EFS filesystem            | Shared storage for agent working directories | \~$10–15               |
-| Application Load Balancer | HTTPS ingress                                | \~$10–18               |
-| ACM certificate           | TLS for your portal domain                   | Free                   |
-| **Total**                 |                                              | **\~$202–215/month**   |
-
-_Scenario 2 — Existing EKS cluster_
-
-If you already have an EKS cluster with available node capacity, only the incremental resources are added:
-
-| Resource                  | Details                                            | Estimated Monthly Cost                       |
-| ------------------------- | -------------------------------------------------- | -------------------------------------------- |
-| EFS filesystem            | New filesystem provisioned for HelpDesk storage    | \~$10–15                                     |
-| Application Load Balancer | New ALB for HelpDesk ingress                       | \~$10–18                                     |
-| Additional node capacity  | Only if existing nodes cannot absorb HelpDesk pods | $0–$55/node                                  |
-| **Total**                 |                                                    | **\~$20–90/month** (excluding any new nodes) |
-
-Costs vary by region. `us-east-1` is typically the least expensive AWS region.
-
-***
-
-**GCP (GKE)**
-
-_Scenario 1 — Dedicated installation (new GKE cluster)_
-
-| Resource                   | Details                                         | Estimated Monthly Cost |
-| -------------------------- | ----------------------------------------------- | ---------------------- |
-| GKE cluster management fee | Standard zonal cluster                          | \~$74                  |
-| Worker nodes               | 2× `e2-standard-2`                              | \~$98                  |
-| Cloud Filestore            | Shared NFS volume (1 TB minimum for basic tier) | \~$204                 |
-| Cloud Load Balancing       | HTTPS forwarding rule                           | \~$18                  |
-| **Total**                  |                                                 | **\~$394/month**       |
-
-Cloud Filestore's 1 TB minimum provisioned size is the largest single cost driver on GCP.
-
-_Scenario 2 — Existing GKE cluster_
-
-| Resource                 | Details                                            | Estimated Monthly Cost                     |
-| ------------------------ | -------------------------------------------------- | ------------------------------------------ |
-| Cloud Filestore          | New instance for HelpDesk storage (1 TB minimum)   | \~$204                                     |
-| Cloud Load Balancing     | New forwarding rule for HelpDesk ingress           | \~$18                                      |
-| Additional node capacity | Only if existing nodes cannot absorb HelpDesk pods | $0–$49/node                                |
-| **Total**                |                                                    | **\~$222/month** (excluding any new nodes) |
-
-If your cluster already has an existing Filestore instance with available capacity, it can be shared — removing that $204 cost.
-
-***
-
-**Azure (AKS)**
-
-_Scenario 1 — Dedicated installation (new AKS node pool)_
-
-| Resource                     | Details                                      | Estimated Monthly Cost |
-| ---------------------------- | -------------------------------------------- | ---------------------- |
-| AKS cluster management       | Managed Kubernetes control plane             | Free                   |
-| Worker nodes                 | 2× `Standard_D2s_v3` (minimum recommended)   | \~$140                 |
-| Azure Application Gateway v2 | HTTPS ingress                                | \~$180                 |
-| Azure Blob NFS Premium       | Shared storage for agent working directories | \~$20                  |
-| **Total**                    |                                              | **\~$340/month**       |
-
-Azure Application Gateway has a significant fixed hourly cost (\~$0.246/hr) that dominates the estimate.
-
-_Scenario 2 — Existing AKS cluster_
-
-| Resource                     | Details                                            | Estimated Monthly Cost                                 |
-| ---------------------------- | -------------------------------------------------- | ------------------------------------------------------ |
-| Azure Blob NFS Premium       | New storage account for HelpDesk                   | \~$20                                                  |
-| Azure Application Gateway v2 | New gateway, or shared with existing if available  | \~$0–$180                                              |
-| Additional node capacity     | Only if existing nodes cannot absorb HelpDesk pods | $0–$70/node                                            |
-| **Total**                    |                                                    | **\~$20–200/month** (depending on App Gateway sharing) |
-
-If your organization already runs an Azure Application Gateway, the HelpDesk ingress can be configured to share it — removing the largest cost item from the incremental estimate.
-
-***
-
-**What is not included in these estimates:**
-
-* **LLM usage** — when the agent runs, it invokes models through AWS Bedrock, GCP Vertex AI, or Azure AI Foundry running inside your account. Those charges appear separately in your cloud bill at standard provider rates. See [Does using DuploCloud's AI result in additional LLM costs?](faqs.md#does-using-duploclouds-ai-result-in-additional-llm-costs-on-top-of-the-platform-fee) for details.
-* **Your existing workloads** — DuploCloud deploys into a dedicated namespace and does not affect the cost of services already running in your account.
-* **DuploCloud platform fee** — the figures above are cloud infrastructure costs only; the DuploCloud subscription fee is separate.
-
-All figures are approximate and based on standard on-demand pricing in major regions. Actual costs vary by region, reserved instance discounts, and existing infrastructure that can be shared.
+Email [ai-reporting@duplocloud.net](mailto:ai-reporting@duplocloud.net). Anyone can report, and receipt is acknowledged within one business day. See [Reporting AI Concerns](reporting-ai-concerns.md).
 
 </details>
