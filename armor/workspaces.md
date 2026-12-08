@@ -6,7 +6,7 @@ description: This is where it all comes together!
 
 A Workspace is the central entity that ties everything together — attach any number of Scopes and Personas to it. You can create multiple Workspaces and invite users to each one, enabling clear separation of responsibilities across your organization.
 
-Open **Workspaces** from the AI Admin sidebar. Each Workspace appears as a card showing its LLM and scope counts, the Personas attached to it, and when it was last updated. Use the search box and the **Persona**, **Agent**, and **Scope** filters to narrow the list, and the menu on each card to **Edit**, **Delete**, or **View** a Workspace.
+Open **Administration → Workspaces**. Each Workspace appears as a card showing its LLM and scope counts, the Personas attached to it, and when it was last updated. Use the search box and the **Persona**, **Agent**, and **Scope** filters to narrow the list, and the menu on each card to **Edit**, **Delete**, or **View** a Workspace.
 
 <figure><img src="../.gitbook/assets/workspaces-01-list.png" alt="Workspaces list with the Add Workspace button highlighted"><figcaption></figcaption></figure>
 

@@ -17,7 +17,7 @@ This document explains how to create a new Permission Set Group in the DuploClou
 
 ## Step 1 — Navigate to the Group Tab
 
-Go to **AI Admin → Access Control** in the left-hand navigation, then click the **Group** tab. This lists all existing groups and how many permission sets each one carries.
+Go to **Administration → Access Control** in the left-hand navigation, then click the **Group** tab. This lists all existing groups and how many permission sets each one carries.
 
 ![Step 1 — Group tab](../../.gitbook/assets/groups-step-01-access-control.png)
 

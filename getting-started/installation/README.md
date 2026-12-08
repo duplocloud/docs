@@ -126,7 +126,7 @@ If you change any answer after a plan, the plan is marked out of date and you re
 
 ### Apply and finish
 
-Each deploy runs inside the DevKit extension, not through an AI model. You can watch the live log and safely leave the page. When the second stage finishes, the page shows **Helpdesk is live** with your portal URL and how to sign in for the first time.
+Each deploy runs inside the Cloud Setup agent, not through an AI model. You can watch the live log and safely leave the page. When the second stage finishes, the page shows **Helpdesk is live** with your portal URL and how to sign in for the first time.
 
 If the load balancer is still starting, the page says so. Choose **Refresh** after a few minutes. If you chose a different DNS provider, the page lists the DNS records to create at your provider.
 

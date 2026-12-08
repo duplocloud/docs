@@ -82,7 +82,7 @@ The DevKit stores its trial license for you (see above). For a portal you run yo
 | Method                     | When to use                                                                    | How                                                                          |
 | -------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
 | **Helm values** (install)  | New installs, GitOps-managed deployments, and anywhere the token should be part of the deployed configuration | Set `secrets.licensingToken` in `values.yaml` before `helm install`          |
-| **License page** (manual)  | Applying a license after install, replacing a lapsed or re-issued license, recovering from a failed license without a redeploy | **AI Admin → Access Control → License → Apply New License** (steps below)    |
+| **License page** (manual)  | Applying a license after install, replacing a lapsed or re-issued license, recovering from a failed license without a redeploy | **Administration → Access Control → License → Apply New License** (steps below)    |
 
 Both methods result in the same thing: a verified license persisted in the platform database and in force immediately. A license applied from the License page survives restarts and upgrades. When more than one token has been supplied, the **most recently issued** one wins — a token older than the one already installed is refused.
 
@@ -121,7 +121,7 @@ Use this when the deployment is already running — for example when the Helm va
 
 #### Step 1 — Navigate to Access Control → License
 
-Go to **AI Admin → Access Control** in the left-hand navigation and click the **License** tab. The page shows the installed license (if any) at the top and the entitlement limits in the table below.
+Go to **Administration → Access Control** in the left-hand navigation and click the **License** tab. The page shows the installed license (if any) at the top and the entitlement limits in the table below.
 
 ![Step 1 — License tab](../.gitbook/assets/license-step-01-license-tab.png)
 
@@ -177,6 +177,14 @@ An expired license does not stop the platform. Users can still sign in, and exis
 
 * **DevKit trial:** the DevKit warns you from seven days before expiry and on every run afterwards, but keeps starting. Running it again cannot produce a new license, because the address already has one. To renew, contact **sales@duplocloud.net**. If you are given a new token, install it with `./run.sh --license <jwt>`.
 * **Environment license:** request a renewed license from DuploCloud (or your account team), then apply it from the License page or through Helm values.
+
+***
+
+## When you reach a license limit
+
+If an action would go over a limit in your license, such as adding a user, workspace, provider or agent, or opening a ticket past the monthly allowance, the portal refuses it and opens a **License limit reached** window instead of an error. It explains which limit was hit and lists ways to reach DuploCloud sales: email (with a copy button), Slack, and **Book a call**. The same contacts are on the License tab.
+
+When you bulk-create tickets, the batch stops at the first refusal. The remaining rows stay **Pending**, so you can send them again once the limit is raised.
 
 ***
 

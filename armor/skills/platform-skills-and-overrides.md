@@ -20,7 +20,7 @@ DuploCloud ships a set of built-in skills. The platform loads one of them automa
 | `duplo-iac-terraform-import` | Imports existing Terraform repositories and runs Terraform actions for them. |
 | `duplo-extension-ticket` | Runs the provisioning ticket for an extension. |
 
-Built-in skills are seeded when the platform starts, and they can't be edited or deleted. To see them, go to **AI Admin → Skills → Skills** and turn on **Show Built-In**.
+Built-in skills are seeded when the platform starts, and they can't be edited or deleted. To see them, go to **Administration → Settings → Skills → Skills** and turn on **Show Built-In**.
 
 ![Skills list with Show Built-In turned on](<../../.gitbook/assets/platform-skills-02-built-in-skills.png>)
 
@@ -28,7 +28,7 @@ Built-in skills are seeded when the platform starts, and they can't be edited or
 
 Each ticket the platform creates has an **Origin Type** (what created it, such as `Project`, `Network` or `AWSRdsInstance`) and a **Sub Type** (the specific job, such as `project-planner` or `aws-network-baseline`). The platform default table maps each Origin Type and Sub Type pair to a skill, and to provision and deprovision timeouts.
 
-To see the table, go to **AI Admin → Skills → Skill Mapping** and click **View Defaults**.
+To see the table, go to **Administration → Settings → Skills → Skill Mapping** and click **View Defaults**.
 
 ![Platform Default Skill Mappings](<../../.gitbook/assets/platform-skills-01-defaults-modal.png>)
 
@@ -50,7 +50,7 @@ The skill you want to use must already exist. The **Override Skills** list shows
 
 ### Add an override
 
-1. Go to **AI Admin → Skills → Skill Mapping**. The page lists existing overrides, with a summary of how many there are and how many set their own timeouts. Click **Add Override**.
+1. Go to **Administration → Settings → Skills → Skill Mapping**. The page lists existing overrides, with a summary of how many there are and how many set their own timeouts. Click **Add Override**.
 
     ![Skill Mapping page](<../../.gitbook/assets/platform-skills-03-skill-mapping-list.png>)
 

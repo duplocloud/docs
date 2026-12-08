@@ -19,7 +19,7 @@ Agents can then answer from your runbooks, policies, and internal procedures ins
 
 The Agent never receives the Provider's API key. When a knowledge base is provisioned, the platform mints a **read-only token for that one collection** and stores it on the knowledge base's Scope. Only that token reaches the Agent, and only for knowledge bases attached to the Ticket.
 
-Administrators manage Providers, embedding models, and knowledge bases under **AI Admin** > **Knowledge Base**. Workspace users see the knowledge bases their Workspace can search under **AI DevOps** > **KB**.
+Administrators manage Providers, embedding models, and knowledge bases under **Administration** → **Knowledge Base**. Workspace users see the knowledge bases their Workspace can search under **AI DevOps** > **KB**.
 
 ## Before you start
 
@@ -37,7 +37,7 @@ If you are unsure which applies to your environment, ask your DuploCloud adminis
 
 To register Qdrant as a Knowledge Base Provider, complete the following steps:
 
-1. In **AI Admin**, select **Knowledge Base**. The **Providers** tab lists the registered vector databases.
+1. Go to **Administration → Knowledge Base**. The **Providers** tab lists the registered vector databases.
 2. Click **Add Provider**.
 3. Enter a **Name**, and optionally a **Description**.
 4. Leave **Type** set to **Qdrant**.
@@ -58,7 +58,7 @@ Always include the port in the endpoint URL. The Agent's Qdrant client reads the
 
 A knowledge base can only use an embedding model an administrator has registered. To register one, complete the following steps:
 
-1. In **AI Admin** > **Knowledge Base**, select the **Models** tab.
+1. In **Administration** → **Knowledge Base**, select the **Models** tab.
 2. Click **Add Model**.
 3. Select the **Provider**: **AWS Bedrock**, **OpenAI**, or **Self-hosted (on-prem)**.
 4. Select a **Model ID**. Picking a listed model fills in its **Dimension**. You can also type a custom model ID and enter its dimension yourself.
@@ -76,7 +76,7 @@ When you click **Create**, the platform sends a test request to the model, so re
 
 To create a knowledge base, complete the following steps:
 
-1. In **AI Admin** > **Knowledge Base**, on the **Providers** tab, click the Provider's name.
+1. In **Administration** → **Knowledge Base**, on the **Providers** tab, click the Provider's name.
 2. Click **Add**.
 3. Complete the fields described below.
 4. Click **Create**.

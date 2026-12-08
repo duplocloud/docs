@@ -31,7 +31,7 @@ The fields and credential types differ for each system. Follow its page in [Conn
 {% step %}
 ### Give your workspace the scope
 
-A ticket can only use the scopes its workspace has. Open your workspace under **AI Admin → Workspaces**, go to the tab for the provider's category, and add your new scope. See [Viewing a Workspace](../armor/workspaces.md#viewing-a-workspace).
+A ticket can only use the scopes its workspace has. Open your workspace under **Administration → Workspaces**, go to the tab for the provider's category, and add your new scope. See [Viewing a Workspace](../armor/workspaces.md#viewing-a-workspace).
 {% endstep %}
 
 {% step %}

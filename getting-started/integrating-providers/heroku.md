@@ -32,7 +32,7 @@ Copy the token output — this is the value you will use in the **Credentials** 
 
 ## Step 1 — Navigate to Providers
 
-Go to **AI Admin → Providers** and click the **Other** tab.
+Go to **Administration → Settings → Providers** and click the **Other** tab.
 
 ![](<../../.gitbook/assets/heroku-step-02.png>)
 

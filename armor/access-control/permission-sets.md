@@ -19,7 +19,7 @@ A permission set is a reusable bundle of access rules. It isn't tied to a worksp
 
 ## Step 1 — Navigate to Access Control
 
-Go to **AI Admin → Access Control** in the left-hand navigation. The page opens on the **Permissions** tab by default, which lists all existing permission sets.
+Go to **Administration → Access Control** in the left-hand navigation. The page opens on the **Permissions** tab by default, which lists all existing permission sets.
 
 ![Step 1 — Permissions tab](../../.gitbook/assets/permission-sets-step-01-list.png)
 
@@ -116,6 +116,14 @@ The new permission set appears in the Permissions table with its workspace and g
 A permission set's **Scopes** control decides which cloud/Kubernetes scopes a *user* is allowed to invoke — for example, to request just-in-time AWS credentials or look up cluster details. It's checked only against rules set directly on a Workspace node.
 
 This is a different thing from a resource's own **scope binding** — the cloud credential a specific Cluster or Network was created or imported with (for example, a cluster's own `scopeId`, the credential it uses to talk to its cloud account). That binding lives on the resource itself, lives outside the permission-set tree, and isn't something a permission set grants or inherits. A cluster doesn't "inherit" a scope from a permission set, and a permission set doesn't change which scope a cluster or network was provisioned with — it only controls whether the signed-in user is allowed to use a given scope at all.
+
+***
+
+## Clone a permission set
+
+To start from an existing set, open the row's **⋮** menu in the Permissions list (or the set's own page) and click **Clone**. The Add form opens with the source's description and every rule filled in, and a name like `copy-of-<source>`. Change what you need and submit. The source set isn't changed, and group assignments aren't copied.
+
+You can clone the auto-created default sets too, even though they can't be edited or deleted. The clone's description reads "Based on <name>". A set's name can't start with `default-workspace-`, because that prefix is reserved for auto-created sets.
 
 ***
 

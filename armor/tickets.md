@@ -141,6 +141,14 @@ A comment thread on the ticket, separate from the agent conversation — use it 
 
 ---
 
+## Sending messages while the agent works
+
+You don't have to wait for the agent to finish. A message sent while it's working goes into a **Queued** tray above the input, which shows how many are waiting against the limit. Queued messages are sent in order as soon as the agent is free. Until then you can edit or remove each one.
+
+To attach files, drag them onto the chat input, or use the attach button. Files can go with a queued message too.
+
+---
+
 ## Approving commands as the agent works
 
 When the agent wants to run a command that isn't covered by an auto-approval rule, it pauses and asks. The proposed command is shown in full, with **Approve**, **Reject**, and **Ignore**, plus a **Remember for this ticket** option that turns your choice into a rule for the rest of the conversation.

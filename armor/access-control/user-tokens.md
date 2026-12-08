@@ -11,13 +11,13 @@ An API token lets an external application, script, or CI/CD pipeline authenticat
 ## Prerequisites
 
 * An authenticated user account (any role can create its own tokens)
-* The **Administrator** role to view all users' tokens under **AI Admin → Access Control → User Tokens**
+* The **Administrator** role to view all users' tokens under **Administration → Access Control → User Tokens**
 
 ***
 
 ## View All Tokens (Administrators)
 
-Go to **AI Admin → Access Control** and click the **User Tokens** tab. The cards at the top summarize every issued token: how many there are and their status, which users own them, how many active tokens never expire, and when a token was last used. The table lists each token's name, the last four characters of its value, its owner, when it was created and last used, when it expires, and its status (**Active**, **Expired**, or **Revoked**).
+Go to **Administration → Access Control** and click the **User Tokens** tab. The cards at the top summarize every issued token: how many there are and their status, which users own them, how many active tokens never expire, and when a token was last used. The table lists each token's name, the last four characters of its value, its owner, when it was created and last used, when it expires, and its status (**Active**, **Expired**, or **Revoked**).
 
 ![User Tokens tab](../../.gitbook/assets/user-tokens-step-01-user-tokens-tab.png)
 

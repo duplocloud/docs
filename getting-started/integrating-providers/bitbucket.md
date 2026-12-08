@@ -10,7 +10,7 @@ This guide walks through adding Bitbucket as a Source Control provider in DuploC
 
 ## Step 1 — Navigate to the Source Control Providers
 
-Go to **AI Admin** → **Providers** → **IT**, then click the **Source Control** tab. This lists all source control providers connected to your account.
+Go to **Administration** → **Settings** → **Providers** → **IT**, then click the **Source Control** tab. This lists all source control providers connected to your account.
 
 ![Source Control providers list](../../.gitbook/assets/bitbucket-step-02.png)
 

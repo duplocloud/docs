@@ -14,7 +14,7 @@ Daily limits reset at UTC midnight. Monthly limits reset on the first day of the
 
 ## Quota Definitions
 
-Go to **AI Admin → Access Control → Quota → Quota Definition**. The cards at the top summarize every definition: how many there are, how many no mapping uses yet (**Not applied**), the highest limit, and the most recently modified. The table lists each definition's name, description, period type, and USD limit.
+Go to **Administration → Access Control → Quota → Quota Definition**. The cards at the top summarize every definition: how many there are, how many no mapping uses yet (**Not applied**), the highest limit, and the most recently modified. The table lists each definition's name, description, period type, and USD limit.
 
 ![](../../.gitbook/assets/quota-step-01-definition-list.png)
 

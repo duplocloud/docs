@@ -4,17 +4,13 @@ description: Activate agents from the Agent Marketplace, and build your own in A
 
 # Agents
 
-{% hint style="info" %}
-This page reflects an in-progress rename: **Extensions** is becoming **Agents** in the portal. The change is merged but not yet in a release. If your sidebar still says **Extensions** and **Studio**, the same screens are there under the old names.
-{% endhint %}
-
 Agents add capabilities to the platform — API resources, menu entries, and skills — loaded at runtime without redeploying the portal. Whether you activate one from the Marketplace or build your own, the portal calls it an **agent**. The only place the old name remains is the package you upload, `extension.zip`.
 
 There are two places to work with agents, and they do different jobs:
 
 |                       | Where                               | What it's for                                                   |
 | --------------------- | ----------------------------------- | --------------------------------------------------------------- |
-| **Agent Marketplace** | **AI Admin → Marketplace**          | Activate published agents and manage what's running on the platform |
+| **Agent Marketplace** | **Administration → Marketplace**          | Activate published agents and manage what's running on the platform |
 | **Agent Studio**      | **Agent Studio** within a workspace | Build a new agent from a description                            |
 
 Start with the Marketplace — activating something that already exists needs no source control and no build.
@@ -23,7 +19,7 @@ Start with the Marketplace — activating something that already exists needs no
 
 ## Activating an agent
 
-Go to **AI Admin → Marketplace**. The **Agents** page has two tabs: **Activated Agents** and **Agent Marketplace**.
+Go to **Administration → Marketplace**. The **Agents** page has two tabs: **Activated Agents** and **Agent Marketplace**.
 
 ### Activated Agents
 

@@ -16,7 +16,7 @@ The Agent is used both for ad hoc tasks in [Tickets](../tickets.md) and as a par
 
 ## Adding Your Own Agent
 
-You can also connect your own agent runtime to the platform and let it work alongside the Duplo Agent. Agents are registered as **Agent SDKs** under **AI Admin → LLMs**; see [Agent SDKs](llm-models.md#agent-sdks) for the form and its settings.
+You can also connect your own agent runtime to the platform and let it work alongside the Duplo Agent. Agents are registered as **Agent SDKs** under **Administration → LLM Settings → LLMs**; see [Agent SDKs](llm-models.md#agent-sdks) for the form and its settings.
 
 ## Prompt Suggestions and Templates on the Ticket Screen
 

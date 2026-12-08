@@ -21,7 +21,7 @@ This example shows how to connect DuploCloud to an existing AWS account and run 
 {% step %}
 ### Create a Workspace with AWS and GRC scopes
 
-Navigate to **AI Admin → Workspaces** and create a Workspace. Attach both your AWS Provider scope and your GRC Provider scope. This gives the agent access to cross-reference your live AWS configuration against your compliance posture.
+Navigate to **Administration → Workspaces** and create a Workspace. Attach both your AWS Provider scope and your GRC Provider scope. This gives the agent access to cross-reference your live AWS configuration against your compliance posture.
 {% endstep %}
 
 {% step %}

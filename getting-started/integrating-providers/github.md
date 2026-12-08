@@ -10,7 +10,7 @@ This guide walks through adding GitHub as a Source Control provider in DuploClou
 
 ## Step 1 — Navigate to the Source Control Providers
 
-Switch to **AI Admin** using the product selector at the top of the left sidebar. Then go to **Workspaces** → **Providers** and click the **Source Control** tab. This lists every source control provider connected to your account.
+Switch to **AI Admin** using the product selector at the top of the left sidebar. Then go to **Administration** → **Settings** → **Providers** → **IT** and click the **Source Control** tab. This lists every source control provider connected to your account.
 
 ![Source Control providers list](../../.gitbook/assets/github-step-02.png)
 

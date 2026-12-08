@@ -10,7 +10,7 @@ This guide walks through adding Datadog as a provider in DuploCloud, configuring
 
 ## Step 1 — Navigate to the Observability Providers
 
-Go to **AI Admin** → **Providers** → **IT**, then click the **Observability** tab. This lists all observability providers connected to your account.
+Go to **Administration** → **Settings** → **Providers** → **IT**, then click the **Observability** tab. This lists all observability providers connected to your account.
 
 ![Observability providers list](../../.gitbook/assets/datadog-step-20.png)
 

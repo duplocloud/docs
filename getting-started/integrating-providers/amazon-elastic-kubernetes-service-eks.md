@@ -46,7 +46,7 @@ Once the stack shows `CREATE_COMPLETE`, copy the EKS Role ARN(s) from the **Outp
 
 ### Step 1 — Navigate to Kubernetes Providers
 
-Go to **AI Admin** → **Providers** → **IT**, then click the **Kubernetes** tab.
+Go to **Administration** → **Settings** → **Providers** → **IT**, then click the **Kubernetes** tab.
 
 ![Kubernetes providers list](../../.gitbook/assets/eks-step-02.png)
 
@@ -231,7 +231,7 @@ This returns a URL in the form `https://<id>.gr7.<region>.eks.amazonaws.com`. Yo
 
 ### Step 1 — Navigate to Kubernetes Providers
 
-Go to **AI Admin** → **Providers** → **IT**, then click the **Kubernetes** tab.
+Go to **Administration** → **Settings** → **Providers** → **IT**, then click the **Kubernetes** tab.
 
 ![Kubernetes providers list](../../.gitbook/assets/eks-step-02.png)
 

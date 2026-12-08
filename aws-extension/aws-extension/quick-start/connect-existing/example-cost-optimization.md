@@ -17,7 +17,7 @@ This example shows how to connect DuploCloud to an existing AWS account and imme
 {% step %}
 ### Add your AWS account as a Provider
 
-Navigate to **AI Admin → Providers** and add your AWS account. Supply an IAM role or access credentials with read access to your AWS resources, and set the scope to the regions you want the AI to analyze.
+Navigate to **Administration → Settings → Providers** and add your AWS account. Supply an IAM role or access credentials with read access to your AWS resources, and set the scope to the regions you want the AI to analyze.
 
 {% hint style="info" %}
 For a full guide on connecting AWS as a Provider, see [Integrating Providers](../../../../getting-started/integrating-providers/).
@@ -27,7 +27,7 @@ For a full guide on connecting AWS as a Provider, see [Integrating Providers](..
 {% step %}
 ### Create a Workspace
 
-Navigate to **AI Admin → Workspaces** and create a new Workspace. Attach the AWS Provider scope you just created. Assign a Persona that includes the relevant AWS skills.
+Navigate to **Administration → Workspaces** and create a new Workspace. Attach the AWS Provider scope you just created. Assign a Persona that includes the relevant AWS skills.
 {% endstep %}
 
 {% step %}

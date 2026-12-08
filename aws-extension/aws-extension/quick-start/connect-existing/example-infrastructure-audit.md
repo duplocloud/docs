@@ -24,7 +24,7 @@ An order service running on AWS EKS has no observability, no cost controls, no a
 {% step %}
 ### Connect your AWS and Kubernetes providers
 
-Navigate to **AI Admin → Providers** and verify:
+Navigate to **Administration → Settings → Providers** and verify:
 
 * Your **AWS Provider** is connected with credentials and scope covering the account and regions where your workload runs.
 * Your **Kubernetes Provider** is connected with scope covering the namespaces your service uses.

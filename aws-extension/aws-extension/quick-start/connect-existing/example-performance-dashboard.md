@@ -21,7 +21,7 @@ For full documentation on the dashboarding feature, see [AI Dashboards](../../..
 {% step %}
 ### Create a Workspace with your AWS scope
 
-Navigate to **AI Admin → Workspaces** and create a Workspace. Attach your AWS Provider scope covering the regions and resource types you want to monitor.
+Navigate to **Administration → Workspaces** and create a Workspace. Attach your AWS Provider scope covering the regions and resource types you want to monitor.
 {% endstep %}
 
 {% step %}
