@@ -36,12 +36,39 @@ Support has some limits. Examples of needs we do not or only partially support i
 * Database configuration.
 * Application Functional, Stress and Load testing.
 
-## How to Get Help From Within the DuploCloud Portal
+## Getting Help in the Portal
 
-From any page in the DuploCloud Portal, click the **Help** menu icon (<img src="../.gitbook/assets/help menu icon.png" alt="" data-size="line">) in the upper right (next to your name and person icon) to access a variety of tools and links for your self-service DevOps needs.
+### Ask AI
 
-<div align="left"><figure><img src="../.gitbook/assets/Screenshot (304).png" alt=""><figcaption><p>The <strong>Help</strong> menu in the DuploCloud Portal</p></figcaption></figure></div>
+Ask AI answers questions about DuploCloud from the current product documentation, without leaving the page you're on. Click **Ask AI** in the lower-right corner of any page.
 
-* **What's New**: Stay informed about the latest features and updates in the DuploCloud Platform.
-* **FAQs**: Access frequently asked questions to quickly find answers to common inquiries.
-* **Documentation**: Browse through our comprehensive product documentation to help you navigate the Platform and optimize your usage.
+<div align="left"><figure><img src="../.gitbook/assets/getting-help-02-ask-ai-launcher.png" alt="The Ask AI button" width="140"><figcaption></figcaption></figure></div>
+
+Type your question, or pick one of the suggested questions. You can attach a screenshot or a log with the paperclip. Each answer links to the doc pages it used.
+
+<div align="left"><figure><img src="../.gitbook/assets/getting-help-03-ask-ai-home.png" alt="Ask AI with suggested questions and Your questions" width="452"><figcaption><p>Ask AI, as an administrator sees it</p></figcaption></figure></div>
+
+* **Your questions** lists the questions you've asked, so you can search them and pick up where you left off. Administrators can switch to **All users** to read anyone's questions; only the person who asked can continue a question.
+* If an answer doesn't solve your problem, click **Didn't help? Create a HelpDesk ticket**. The HelpDesk form opens with your question filled in.
+
+Ask AI is on by default. An administrator can turn it off by adding the **Disable Ask AI (Mini Help Desk)** flag in [System Settings](../armor/settings.md).
+
+### Creating a ticket from any page
+
+The same panel has a **HelpDesk** tab, so you can hand a task to the agent without leaving the page you're on. **New ticket** takes a message, the LLM model and scopes, with personas, skills, memory and auto-approve under **Advanced**. **Previous tickets** lists your earlier tickets. See [Tickets](../armor/tickets.md).
+
+<div align="left"><figure><img src="../.gitbook/assets/getting-help-04-mini-helpdesk.png" alt="The HelpDesk tab with the New ticket form" width="452"><figcaption></figcaption></figure></div>
+
+On the HelpDesk's own ticket pages and on administration pages, the panel shows Ask AI only.
+
+### The Help menu
+
+Click the **Help** icon (**?**) in the upper-right corner of any page.
+
+<div align="left"><figure><img src="../.gitbook/assets/getting-help-01-help-menu.png" alt="The Help menu" width="225"><figcaption></figcaption></figure></div>
+
+* **What's New?** opens the [Product Updates](../product-updates.md), the release notes for each version.
+* **FAQs** opens the [FAQs](../faqs.md).
+* **Documentation** opens this documentation.
+* **Slack Community** opens an invitation to the DuploCloud community on Slack. It appears on portals you run with the DevKit or deploy to your own cloud.
+* **Trust Center** opens DuploCloud's Trust Center, with its security and compliance information.
