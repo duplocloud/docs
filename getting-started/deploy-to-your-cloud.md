@@ -45,4 +45,4 @@ Open the portal URL Cloud Setup gives you and sign in as the admin you set up in
 
 ## Get help
 
-Stuck on a step, or not sure which path fits? [Join the DuploCloud community on Slack](https://join.slack.com/t/duplocloudcommunity/shared_invite/zt-4gumr4k13-wZ5cWedXcoo9I7SOUS2t9w) and ask the DuploCloud team and other people running DuploCloud.
+Stuck on a step, or not sure which path fits? [Join the DuploCloud community on Slack](https://join.slack.com/t/duplocloudcommunity/shared_invite/zt-4giaauoyc-qWZS7cCJo36iUV18BeesPg) and ask the DuploCloud team and other people running DuploCloud.

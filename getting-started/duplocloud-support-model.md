@@ -9,7 +9,7 @@ How you get help depends on your plan. Starter users get community support; Pro 
 
 ## How to Contact DuploCloud for Support
 
-* **Starter:** ask in the [DuploCloud community on Slack](https://join.slack.com/t/duplocloudcommunity/shared_invite/zt-4gumr4k13-wZ5cWedXcoo9I7SOUS2t9w), or email [support@duplocloud.net](mailto:support@duplocloud.net).
+* **Starter:** ask in the [DuploCloud community on Slack](https://join.slack.com/t/duplocloudcommunity/shared_invite/zt-4giaauoyc-qWZS7cCJo36iUV18BeesPg), or email [support@duplocloud.net](mailto:support@duplocloud.net).
 * **Pro and Enterprise:** use the shared Slack or Microsoft Teams channel created during onboarding, or email [support@duplocloud.net](mailto:support@duplocloud.net).
 * **Problems with the AI's behaviour:** email [ai-reporting@duplocloud.net](mailto:ai-reporting@duplocloud.net). See [Reporting AI Concerns](../reporting-ai-concerns.md).
 

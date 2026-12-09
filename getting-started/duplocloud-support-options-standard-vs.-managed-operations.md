@@ -22,7 +22,7 @@ You can move from Starter to Pro later. Your agents and configuration carry over
 
 Starter is free and self-serve. You install the [DevKit](install-the-devkit.md), connect your providers, try Marketplace agents, build your own, and [deploy a portal to your cloud](deploy-to-your-cloud.md) yourself.
 
-For help, ask in the [DuploCloud community on Slack](https://join.slack.com/t/duplocloudcommunity/shared_invite/zt-4gumr4k13-wZ5cWedXcoo9I7SOUS2t9w), where the DuploCloud team and other people running DuploCloud answer questions, or email [support@duplocloud.net](mailto:support@duplocloud.net).
+For help, ask in the [DuploCloud community on Slack](https://join.slack.com/t/duplocloudcommunity/shared_invite/zt-4giaauoyc-qWZS7cCJo36iUV18BeesPg), where the DuploCloud team and other people running DuploCloud answer questions, or email [support@duplocloud.net](mailto:support@duplocloud.net).
 
 ## Pro and Enterprise
 
