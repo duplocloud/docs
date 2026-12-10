@@ -71,6 +71,40 @@ See [Credential Placeholders](credential-masking-for-mcp-servers.md) for the ful
 Placeholder keys are case-sensitive and must match the credential field names exactly — `${credential.token}` resolves a credential field named `token`, not `Token` or `TOKEN`.
 {% endhint %}
 
+
+### Require each user to sign in (OAuth)
+
+For an MCP server that uses OAuth, such as GitHub or Linear, turn on **Require each user to sign in (OAuth)** in the **Basic** section. Each user then authorizes the server once with their own account, and their own permissions on that service apply. Leave it off to use one shared credential for everyone.
+
+![Require each user to sign in turned on](../../.gitbook/assets/mcp-oauth-step-01-toggle.png)
+
+With it on, more fields appear:
+
+* **Fetch from server** — asks the server's **API Endpoint** what it advertises: the scopes it offers and whether it supports dynamic client registration. Nothing is saved. For a **Raw** config, the config must hold a single server entry with a `url`.
+* **Scopes** — the scopes to request when a user authorizes. Pick from the list that **Fetch from server** returns, or type your own. If you leave it empty, every scope the provider advertises is requested, so select only the ones the integration needs. The provider may grant fewer.
+* **Dynamic Client Registration** — on by default. DuploCloud registers itself with the provider automatically, so you don't need a Client ID or Client Secret.
+* **Client ID** and **Client Secret** — for a provider that doesn't support dynamic registration, turn **Dynamic Client Registration** off and enter the details of an OAuth app you registered with the provider. Leave **Client Secret** empty for a public client. The secret is stored encrypted and never shown again; leaving the field empty when editing keeps the stored one.
+
+When **Fetch from server** finds that the provider supports dynamic registration, it tells you to leave it on:
+
+![A provider that supports dynamic registration](../../.gitbook/assets/mcp-oauth-step-04-linear-probe.png)
+
+When the provider doesn't support it, the page asks for a Client ID instead, and warns you if no scopes are selected:
+
+![A provider that needs a Client ID](../../.gitbook/assets/mcp-oauth-step-03-github-client.png)
+
+When you register an OAuth app with the provider by hand, set its redirect (callback) URL to:
+
+```
+https://<your-helpdesk-host>/v1/aiservicedesk/mcp/oauth/callback
+```
+
+{% hint style="info" %}
+OAuth works only for servers reached over a URL. A server launched by a command in a raw config can't use it.
+{% endhint %}
+
+An OAuth server still needs a Scope (Stage 2) so it can be attached to tickets. The user's own token is sent as the `Authorization` header and replaces any `Authorization` value in the Resource Map, so you can **Skip** the Credentials section. See [Connecting an OAuth server from a ticket](#connecting-an-oauth-server-from-a-ticket) for what users see.
+
 ---
 
 ## Stage 2 — Create the Provider, credential, and Scope
@@ -142,6 +176,14 @@ Click **Create**. A confirmation appears, followed by an **Attach Scope to Works
 With the Scope configured, create a ticket and select that scope. The agent then has access to the server's tools for the life of that ticket, authenticated as described under [Scope](#scope) — tools are named `mcp__<server>__<tool>`.
 
 Before each request it handles, the agent rebuilds its MCP configuration from the ticket's scopes. For a raw-config server, every `${credential.*}` placeholder is resolved from the bound credentials at that point; a server whose config references a credential key that doesn't exist is left out. The stored MCP server record keeps only the placeholders, never the resolved secrets.
+
+### Connecting an OAuth server from a ticket
+
+When the agent needs an OAuth server that you haven't authorized yet, the turn pauses and a prompt appears above the message box: **Connect an integration to continue**. It lists each server that needs authorizing, with a **Connect** button.
+
+Click **Connect**. A pop-up window opens on the provider's sign-in and consent page. After you approve, the pop-up closes, the server shows **Connected**, and the agent carries on with the turn. If the pop-up is blocked, allow pop-ups for the site and click **Connect** again.
+
+You authorize each server once per Scope; later tickets that use the same Scope reuse the authorization. Access tokens are refreshed automatically, including mid-turn, so an expired token doesn't stop the agent. If the provider revokes access, the **Connect** prompt appears again the next time the agent needs the server.
 
 ### Controlling which tools the agent may call
 

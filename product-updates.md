@@ -108,7 +108,7 @@ Changes in: `Backend` `Frontend`
 
 ---
 
-**11.** `Feature` — **OAuth for MCP Servers**
+**11.** `Feature` — [**OAuth for MCP Servers**](armor/mcp-servers/README.md#require-each-user-to-sign-in-oauth)
 
 MCP servers that use OAuth can now be connected and kept authorized.
 - When a server needs authorization, the ticket shows a Connect prompt
