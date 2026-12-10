@@ -21,7 +21,7 @@
 ## Marketplace Agents
 
 * [Marketplace Agents](marketplace-agents/README.md)
-* [Activate and Manage Agents](armor/extensions.md)
+* [Activate and Manage Agents](armor/manage-agents.md)
 * [Security Center](marketplace-agents/security-center/README.md)
   * [Set Up](marketplace-agents/security-center/set-up.md)
   * [Use](marketplace-agents/security-center/use.md)
