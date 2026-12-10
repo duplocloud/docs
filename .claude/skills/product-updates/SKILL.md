@@ -305,7 +305,7 @@ Do not stop here. The changelog entry announces a feature; Step 4 makes sure the
 Docs describe what customers run, which is the **latest GA helm tag** — not `main`/`master`, which are ahead of it. Every code check, "does this control exist" test and screenshot in Step 4 is pinned to that release.
 
 1. Take the newest GA tag from Step 1 (the `v*` tag list; skip `rc-*`). For a standalone doc-refresh pass with no changelog run, take the newest `v*` tag from `gh api repos/duplocloud/helm/tags`.
-2. Read the image tags that chart pins: `git show <tag>:values.yaml` in `duplocloud/helm` (or `helpdesk-helm` for tags before the move) (backend `quay.io/duplocloud/backend`, UI `quay.io/duplocloud/duplo-ai-helpdesk-ui`, and the agent image).
+2. Read the image tags that chart pins: `git show <tag>:values.yaml` in `duplocloud/helm` (or `helpdesk-helm` for tags before the move) (backend `quay.io/duplocloud/backend`, UI `quay.io/duplocloud/duplo-ai-ui`, and the agent image).
 3. Find the source for each image tag in its repo, usually a `hotfix/<image-tag>` or release branch, otherwise a git tag. Check `git branch -r` and `git tag -l`. If none matches, stop and ask the user rather than falling back to `main`/`master`.
 4. Read code only from that ref (`git show <ref>:<path>`, `git grep ... <ref>`). Work merged to `main`/`master` after the cut is not shipped: don't document it, and don't treat its absence as a bug.
 5. Check what the capture environment (salesdemo or any other) actually runs against the chart tag. If it runs something different, write the text from the pinned release, take screenshots from the environment, and flag the gap to the user.
