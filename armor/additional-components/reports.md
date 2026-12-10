@@ -39,6 +39,18 @@ This is an in-app link, not a public one. Whoever opens it still needs to log in
 This is separate from **Share** in the same menu, which shares a report across workspaces rather than generating a link.
 {% endhint %}
 
+## Sharing a Report with Other Workspaces
+
+To make a report available in other workspaces, click **⋮** on the report row and select **Share**. The **Share Report** dialog lists the other AI workspaces you can access, each with a checkbox.
+
+1. Tick the workspaces you want to share the report with. Clear a checkbox to stop sharing with that workspace.
+2. To pick every workspace at once, tick **Select all (N)** above the list, where N is the number of workspaces listed. The checkbox is checked when every workspace is selected and shows a partly-checked state when only some are. Clear it to deselect them all. It is not shown when there is only one workspace to choose from.
+3. Save your changes. A confirmation message, **Sharing updated for report "\<report name\>"**, appears.
+
+No message appears if you cancel, or if you save without changing any selection.
+
+<!-- screenshot-needed: Share Report dialog showing the Select all (N) checkbox above the workspace list, partly checked -->
+
 ## Adding a Report
 
 Reports are sourced from files that an agent deposited into a ticket or project during its work. To register a file as a report:
