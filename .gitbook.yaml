@@ -14,6 +14,9 @@ redirects:
   armor/product-updates: product-updates.md
   armor/reporting-ai-concerns: reporting-ai-concerns.md
 
+  # Agents page renamed from extensions (Dec 2026)
+  armor/extensions: armor/manage-agents.md
+
   # Licensing moved out of Access Control
   armor/access-control/license: getting-started/licensing.md
 

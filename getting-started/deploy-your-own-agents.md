@@ -4,7 +4,7 @@ description: Build an agent in the DevKit and get it running in your own portal,
 
 # Deploy Your Own Agents
 
-You can deploy agents you build yourself to your own portal today. You build an agent in the [DevKit](install-the-devkit.md) on your machine, and the build produces one file, `extension.zip`. Getting that file into your portal takes one of two routes:
+You can deploy agents you build yourself to your own portal today. You build an agent in the [DevKit](install-the-devkit.md) on your machine, and the build produces one file, `agent.zip`. Builds from a DevKit older than December 2026 name it `extension.zip`. Both work the same way. Getting that file into your portal takes one of two routes:
 
 | Route | Best for |
 | --- | --- |
@@ -27,7 +27,7 @@ A free license limits how many agents a portal can run. The [License](licensing.
   ./scripts/build-extension.sh extensions/<name>
   ```
 
-  The bundle lands in `extensions/<name>/dist/extension.zip`.
+  The bundle lands in `extensions/<name>/dist/agent.zip`.
 
 ***
 
@@ -43,13 +43,13 @@ In your portal, go to **Administration → Marketplace** and click **Register**.
 {% step %}
 ### Choose the file
 
-Choose your `extension.zip` and click **Register**.
+Choose your `agent.zip` and click **Register**.
 
-![Register extension](../.gitbook/assets/extensions-step-05-register-modal.png)
+![Register agent](../.gitbook/assets/manage-agents-step-07-register-modal.png)
 {% endstep %}
 {% endstepper %}
 
-The agent loads straight away and appears under **Activated Agents**. To update it later, register a zip with a higher `version` in its `manifest.json`. For managing installed agents (disabling, deleting, and checking what each one adds), see [Agents](../armor/extensions.md).
+The agent loads straight away and appears under **Activated Agents**. To update it later, register a zip with a higher `version` in its `manifest.json`. For managing installed agents (disabling, deleting, and checking what each one adds), see [Agents](../armor/manage-agents.md).
 
 ***
 
@@ -70,7 +70,7 @@ Then build and deploy:
 
 ```bash
 ./scripts/build-extension.sh  extensions/<name>
-./scripts/deploy-extension.sh extensions/<name>/dist/extension.zip
+./scripts/deploy-extension.sh extensions/<name>/dist/agent.zip
 ```
 
 To build and deploy every agent in the repository at once, run `./scripts/build-all.sh` and then `./scripts/deploy-all.sh`. The `/duplo-extension` command in Claude Code also asks whether to build against your local stack or a remote portal. The full list of variables is under "Build and deploy target" in the DevKit's [configuration reference](https://github.com/duplocloud/devkit/blob/main/docs/configuration.md).
@@ -92,7 +92,7 @@ The build downloads the portal's SDK from `DUPLO_HOST`, so the portal must be re
 
 ## Publish versions as GitHub releases
 
-The DevKit's release workflow, `.github/workflows/release.yml`, cuts a GitHub release with `extension.zip` attached each time you bump `version` in an agent's `manifest.json` and push to `main`. This suits portals run by people other than the agent's builders: the release notes say what changed, and a portal admin downloads that release's `extension.zip` and [uploads it](#upload-it-in-the-portal) when they choose to update.
+The DevKit's release workflow, `.github/workflows/release.yml`, cuts a GitHub release with `agent.zip` attached each time you bump `version` in an agent's `manifest.json` and push to `main`. This suits portals run by people other than the agent's builders: the release notes say what changed, and a portal admin downloads that release's `agent.zip` and [uploads it](#upload-it-in-the-portal) when they choose to update.
 
 ***
 
@@ -110,7 +110,7 @@ Portals will soon require signed agents by default, and refuse an agent without 
 
 * **A namespace** in the [DuploCloud console](https://console.duplocloud.com): a prefix that your agents' manifest ids must start with. By default it's your domain reversed, so a company on `example.com` names its agents `com.example.billing` and so on.
 * **A signing key and its certificate**, created by your team in the console. The console shows the private key once, at creation. Store it as a CI secret.
-* **Signing in CI**, with the DevKit's `.github/actions/extension-sign` action. It writes `extension.zip.sig` next to the zip. See "Signing a build" in the DevKit's [releasing guide](https://github.com/duplocloud/devkit/blob/main/docs/releasing-extensions.md).
+* **Signing in CI**, with the DevKit's `.github/actions/extension-sign` action. It writes `agent.zip.sig` next to the zip. See "Signing a build" in the DevKit's [releasing guide](https://github.com/duplocloud/devkit/blob/main/docs/releasing-extensions.md).
 
 Until signing is enforced, both routes above work with unsigned agents.
 
@@ -118,6 +118,6 @@ Until signing is enforced, both routes above work with unsigned agents.
 
 ## Next steps
 
-* [Manage installed agents](../armor/extensions.md)
+* [Manage installed agents](../armor/manage-agents.md)
 * [Browse and buy agents from DuploCloud](marketplace.md)
 * [Build your own agent, step by step](build-your-own-agent/README.md)

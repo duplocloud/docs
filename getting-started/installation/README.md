@@ -14,7 +14,7 @@ If you already run Kubernetes and want to install the portal with Helm yourself,
 
 ## Find Cloud Setup
 
-1. In your DevKit or portal, open **Marketplace > Agent Marketplace**, find **Cloud Setup** and select **Activate**. Cloud Setup is free. See [Activate and Manage Agents](../../armor/extensions.md).
+1. In your DevKit or portal, open **Marketplace > Agent Marketplace**, find **Cloud Setup** and select **Activate**. Cloud Setup is free. See [Activate and Manage Agents](../../armor/manage-agents.md).
 2. Open **Settings > Cloud Setup** in the admin menu. This page lists your deployments, including any it finds in your connected cloud accounts under **Found in your cloud**. Start a new deployment from here.
 
 Cloud Setup is an admin tool. Platform administrators can use all of it. To let someone plan or deploy without making them an administrator, give them a permission set on the **Admin Workspace** that includes the Cloud Setup permissions (`cloud-deployment.plan`, `cloud-deployment.apply`, `cloud-deployment.secrets`, `cloud-deployment.license`, and `cloud-deployment.destroy` for removing a deployment).
