@@ -336,7 +336,7 @@ Changes in: `Frontend`
 
 ---
 
-**10.** `Feature` — **Manage PermissionSetGroup Membership**
+**10.** `Feature` — [**Manage PermissionSetGroup Membership**](armor/access-control/user-groups.md#managing-a-groups-users)
 
 Admins can now add users to and remove them from a PermissionSetGroup directly.
 
@@ -513,7 +513,7 @@ Changes in: `Frontend`
 
 ---
 
-**5.** `Enhancement` — **Permission Set Group Membership Management**
+**5.** `Enhancement` — [**Permission Set Group Membership Management**](armor/access-control/user-groups.md#managing-a-groups-users)
 
 Users can be added to and removed from a permission set group directly on the group's Users tab, and in integrated mode users can be mapped to a permission set from the user form.
 
