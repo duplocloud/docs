@@ -172,6 +172,7 @@
   * [Azure AD & Okta User Sync](armor/access-control/azure-ad-okta-user-sync.md)
   * [User Groups](armor/access-control/user-groups.md)
   * [User Tokens](armor/access-control/user-tokens.md)
+  * [OIDC Trusts](armor/access-control/oidc-trusts.md)
   * [Quotas](armor/access-control/quotas.md)
   * [AI Guardrails](armor/access-control/ai-guardrails.md)
   * [Command Policy](armor/access-control/command-policy.md)

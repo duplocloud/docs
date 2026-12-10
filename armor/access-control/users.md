@@ -32,6 +32,8 @@ Go to **Administration → Access Control** in the left-hand navigation, then cl
 
 In the top-right corner, click the **+ Add** button. The Add User page opens with **Email**, **Display Name**, **Role**, **Permission Set Groups**, and **Permission Sets** fields.
 
+To create an identity for a pipeline rather than a person, turn on **Service account** at the top of the form. A service account can't sign in interactively, and its name can't be changed later. [OIDC trusts](oidc-trusts.md) act as a service account.
+
 ![Step 2 — Add User form](../../.gitbook/assets/users-step-02-add-empty.png)
 
 ***
