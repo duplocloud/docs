@@ -34,6 +34,8 @@ Click **Create**.
 
 <!-- screenshot-needed: Add MCP Tool Policy form filled in -->
 
+A pattern must match the whole tool name, not just part of it. For example, `mcp__github__delete` does not match `mcp__github__delete_repo`; use `mcp__github__delete.*` to match both. Patterns are checked when you save, and a pattern that isn't a valid regular expression is rejected.
+
 {% hint style="info" %}
 A rule matches a tool by either of its names. A tool from a server named `k8s.prod` can be matched as `mcp__k8s.prod__x` or as `mcp__k8s_prod__x`, so a pattern written in either form is enforced.
 {% endhint %}
@@ -74,7 +76,8 @@ This means:
 * An admin allow applies even on a ticket set to **Reject All**, unless a block matches.
 * Auto-approved tools that match an admin block or a ticket rejected pattern are removed from the auto-approved list before the agent uses them, including tools auto-approved with a wildcard.
 * Blocks also apply to approval requests that are already pending.
-* If the policy can't be read, the call is rejected rather than allowed.
+* If the policy can't be read, or a block pattern takes too long to evaluate, the call is rejected rather than allowed. If the policy can't be resolved, no tools are auto-approved for that turn.
+* If several tools are requested together and one is blocked, the blocked tool is rejected and the others are not approved automatically.
 * When a rejection comes from a rule, the message names the rule that caused it: the admin policy level or the ticket's default action.
 
 The ticket's MCP dialog shows the inherited admin rules to every user, so people can see what an administrator has allowed or blocked.
