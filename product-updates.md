@@ -119,7 +119,7 @@ Changes in: `Backend` `Frontend` `Agent`
 
 ---
 
-**12.** `Feature` — **Ask AI Docs Q&A**
+**12.** `Feature` — [**Ask AI Docs Q&A**](getting-started/duplocloud-support-model.md#ask-ai)
 
 Ask questions about DuploCloud docs from the help desk, with files attached.
 - Answers come from the current product docs only
@@ -129,7 +129,7 @@ Changes in: `Backend` `Frontend` `Agent`
 
 ---
 
-**13.** `Enhancement` — **My Tickets and Ticket Renaming**
+**13.** `Enhancement` — [**My Tickets and Ticket Renaming**](armor/helpdesk/README.md#renaming-a-ticket)
 
 The ticket list has a My tickets view, and tickets can be renamed.
 - My tickets shows the tickets you created
@@ -298,10 +298,10 @@ Changes in: `Backend` `Frontend`
 
 ---
 
-**6.** `Feature` — **Ticket Multi-Select and Bulk Actions**
+**6.** `Feature` — [**Ticket Multi-Select and Bulk Actions**](armor/helpdesk/README.md#changing-several-tickets-at-once)
 
 Tickets can be selected in bulk from the list page.
-- Bulk delete sits alongside the other bulk actions
+- Change the status or priority of every selected ticket at once
 
 Changes in: `Frontend`
 
@@ -385,7 +385,7 @@ Changes in: `Helm`
 
 ---
 
-**15.** `Enhancement` — **Faceted Filter Counts on the Ticket List**
+**15.** `Enhancement` — [**Faceted Filter Counts on the Ticket List**](armor/helpdesk/README.md#filtering-and-searching)
 
 The counts next to each ticket filter now reflect the other filters you've applied, so you can see how many tickets each choice would return.
 
