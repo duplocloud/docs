@@ -98,7 +98,7 @@ Changes in: `Frontend` `Agent`
 
 ---
 
-**10.** `Feature` — **Duplo Login**
+**10.** `Feature` — [**Duplo Login**](armor/access-control/identity-providers.md)
 
 The portal now has built-in username and password sign-in, alongside your identity providers.
 - Admins manage login providers, including Okta and Keycloak, from Identity Providers

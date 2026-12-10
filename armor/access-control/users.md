@@ -78,3 +78,38 @@ A user who is a member of an identity-provider-synced group has that group membe
 Review the completed form, then click **Create User**. A green **Success** toast confirms the user was saved, and the new user appears at the top of the Users table with their role badge.
 
 ![Step 7 — Final users list](../../.gitbook/assets/users-step-07-final-list.png)
+
+***
+
+## Reset a user's password
+
+This applies when [**Sign in with Password**](identity-providers.md#password-sign-in) is turned on. Otherwise the password options don't appear.
+
+### Give a new user a temporary password
+
+In the Add User form, turn on **Set temporary password**, then click **Create User**.
+
+![Set temporary password in the Add User form](../../.gitbook/assets/users-step-08-add-user-temporary-password.png)
+
+The **Temporary password** window shows the password once, with the user's email, the sign-in URL, and when the password expires. Use **Copy all details**, share them with the user securely, then click **Done**. The user must choose their own password the first time they sign in.
+
+![Temporary password window](../../.gitbook/assets/users-step-09-temporary-password.png)
+
+### Reset an existing user's password
+
+Open the user and choose **Actions → Reset Password**. The **Reset password** window shows the user's current password status:
+
+* **Password**: **Not set**, **Temporary**, **Expired** or **Set**
+* **Expires**: when a temporary password stops working
+* **Next sign-in**: whether the user must choose a new password, or can't sign in until the password is reset
+* **Locked until**: shown when too many wrong passwords have locked the account
+
+![Reset password window](../../.gitbook/assets/users-step-10-reset-password.png)
+
+Click **Reset password**. The user is signed out of every session, and a new temporary password appears in the **Temporary password** window, shown once. The user must choose their own password at their next sign-in.
+
+You can also reset a password from the user's **Edit** page, which shows the password status next to the button. For a user with no password yet, the button is **Set temporary password**.
+
+Resetting your own password signs you out right away.
+
+How long a temporary password lasts, and when accounts lock, is set in the [password policy](identity-providers.md#set-the-password-policy).
