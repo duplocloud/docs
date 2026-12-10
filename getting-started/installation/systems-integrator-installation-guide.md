@@ -152,6 +152,8 @@ Pods need outbound access to:
 * The chosen LLM provider's API endpoints
 * The identity provider
 
+Which hosts the agents themselves can reach while working on a ticket is a separate setting, managed in the UI. See [Network Egress](../../armor/access-control/network-egress.md).
+
 Air-gapped deployment is not validated by this guide. Contact DuploCloud if you need to mirror images into a private registry.
 
 ### 1.11 Agent container privileges
