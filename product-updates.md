@@ -235,7 +235,7 @@ Changes in: `Agent` `Backend`
 
 ---
 
-**25.** `Feature` — **OIDC Trusts for Workloads**
+**25.** `Feature` — [**OIDC Trusts for Workloads**](armor/access-control/oidc-trusts.md)
 
 External workloads, such as CI pipelines, can now exchange their own OIDC token for a DuploCloud token, so they don't need long-lived API tokens.
 - Admins set up trusts under Access Control, with conditions on which tokens are accepted
