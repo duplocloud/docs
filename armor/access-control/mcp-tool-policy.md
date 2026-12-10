@@ -6,7 +6,7 @@ description: Set which MCP tools agents may use without asking and which they ma
 
 MCP Tool Policies let administrators define, once, which MCP tools an agent may call without asking and which it may never call — applied platform-wide, per workspace, or per project, rather than set up by hand on every ticket. An **MCP Tool Policy** holds the regex rules, and an **MCP Tool Policy Mapping** applies a policy to a scope. It works like [Command Policy](command-policy.md), but for MCP tool names.
 
-Go to **Administration → Guardrails → MCP Tool Policy**.
+Go to **Administration → Guardrails → MCP Tool Policy**. The page has two tabs: **Definitions** (the policies) and **Mappings**.
 
 <!-- screenshot-needed: MCP Tool Policy page showing the policy list and the Mappings tab -->
 
