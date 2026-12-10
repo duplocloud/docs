@@ -51,6 +51,18 @@ Type your question, or pick one of the suggested questions. You can attach a scr
 * **Your questions** lists the questions you've asked, so you can search them and pick up where you left off. Administrators can switch to **All users** to read anyone's questions; only the person who asked can continue a question.
 * If an answer doesn't solve your problem, click **Didn't help? Create a HelpDesk ticket**. The HelpDesk form opens with your question filled in.
 
+#### Do it for me
+
+When an answer lists steps to follow in the AI Studio pages, it can offer **Do it for me**. Ask AI then carries out the steps on the page you have open: it opens pages, fills in fields and clicks buttons for you, and each step shows in the chat and in a run card on the page.
+
+* You stay in control of changes. Ask AI does not save anything on its own: where a click would save a change, the page waits for you to approve it.
+* When a step needs a delete confirmation, Ask AI hands over to you and you click **Confirm** yourself.
+* Ask AI stays on the AI Admin and DevOps pages; it does not follow links that leave the portal.
+* On pages with a multi-step wizard, Ask AI works through the wizard one step at a time: it opens a step, fills in that step's fields, clicks its **Next**, and submits once the steps are done. You can see each step as it is filled.
+* When the run finishes, Ask AI reports in the chat how it went.
+
+<!-- screenshot-needed: An Ask AI answer with steps showing the Do it for me button, and the run card on the page while a run is in progress -->
+
 Ask AI is on by default. An administrator can turn it off by adding the **Disable Ask AI (Mini Help Desk)** flag in [System Settings](../armor/settings.md).
 
 ### Creating a ticket from any page
