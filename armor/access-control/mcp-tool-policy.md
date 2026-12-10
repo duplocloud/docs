@@ -8,7 +8,7 @@ MCP Tool Policies let administrators define, once, which MCP tools an agent may 
 
 Go to **Administration → Guardrails → MCP Tool Policy**. The page has two tabs: **Definitions** (the policies) and **Mappings**.
 
-<!-- screenshot-needed: MCP Tool Policy page showing the policy list and the Mappings tab -->
+![MCP Tool Policy page with the Policies and Mappings tabs and the policy list](../../.gitbook/assets/armor-access-control-mcp-tool-policy-mcp-tool-policy-page-with-the-policies-a.png)
 
 ***
 
@@ -32,7 +32,7 @@ Click **+ Add** and fill in:
 
 Click **Create**.
 
-<!-- screenshot-needed: Add MCP Tool Policy form filled in -->
+![Add MCP Tool Policy form filled in](../../.gitbook/assets/armor-access-control-mcp-tool-policy-add-mcp-tool-policy-form-filled-in.png)
 
 A pattern must match the whole tool name, not just part of it. For example, `mcp__github__delete` does not match `mcp__github__delete_repo`; use `mcp__github__delete.*` to match both. Patterns are checked when you save, and a pattern that isn't a valid regular expression is rejected.
 
@@ -56,7 +56,7 @@ Click **+ Add** and fill in:
 
 Click **Create**.
 
-<!-- screenshot-needed: Add MCP Tool Policy Mapping form at Workspace level -->
+![Add MCP Tool Policy Mapping form at Workspace level](../../.gitbook/assets/armor-access-control-mcp-tool-policy-add-mcp-tool-policy-mapping-form-at-work.png)
 
 ***
 
@@ -82,7 +82,7 @@ This means:
 
 The ticket's MCP dialog shows the inherited admin rules to every user, so people can see what an administrator has allowed or blocked.
 
-<!-- screenshot-needed: Ticket MCP dialog showing inherited admin rules -->
+![Ticket MCP Tool Approval Settings dialog showing the inherited admin policy rules](../../.gitbook/assets/armor-access-control-mcp-tool-policy-ticket-mcp-tool-approval-settings-dialog.png)
 
 With no policies mapped, MCP approval works as before.
 
