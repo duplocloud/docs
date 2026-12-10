@@ -354,6 +354,12 @@ Two possible reasons for receiving this message are:
 
 Ensure logging is set up and the correct Tenant is selected. If logs are still not appearing in the DuploCloud console and Filebeat indicates a bulk send failure, Elasticsearch may be out of disk space. In this case, check the disk space in the Default Tenant diagnostics history. If necessary, follow the steps to recognize and expand the volume on Linux as outlined in the AWS documentation to resolve this issue.
 
+### I see a "New version available" message, or "Couldn't load this page" / "Part of this page couldn't load".
+
+DuploCloud was updated while your browser tab was open. When the portal detects a new version, it shows a **New version available** message with a **Reload now** button. If you close the message, the portal loads the new version the next time you go to another page. A tab that has been hidden for more than an hour also reloads when you return to it, unless you have typed text into a field on the page.
+
+If you see **Couldn't load this page** or **Part of this page couldn't load**, the portal could not load part of the new version. Reload the browser page. If the problem persists, clear your browser cache.
+
 ### I'm receiving the message: `It took too long to check if you are authorized to access DuploCloud. Try refreshing the page and logging in again`.
 
 Clear your browser cache or use a private browsing window. If the problem persists, request assistance from DuploCloud to ensure a smooth login experience.
