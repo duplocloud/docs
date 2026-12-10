@@ -168,6 +168,7 @@
 * [Access Control](armor/access-control/README.md)
   * [Permission Sets](armor/access-control/permission-sets.md)
   * [Users](armor/access-control/users.md)
+  * [Identity Providers](armor/access-control/identity-providers.md)
   * [Azure AD & Okta User Sync](armor/access-control/azure-ad-okta-user-sync.md)
   * [User Groups](armor/access-control/user-groups.md)
   * [User Tokens](armor/access-control/user-tokens.md)
