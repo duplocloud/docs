@@ -58,6 +58,7 @@ When an answer lists steps to follow in the AI Studio pages, it can offer **Do i
 * You stay in control of changes. Ask AI does not save anything on its own: where a click would save a change, the page waits for you to approve it.
 * When a step needs a delete confirmation, Ask AI hands over to you and you click **Confirm** yourself.
 * Ask AI stays on the AI Admin and DevOps pages; it does not follow links that leave the portal.
+* On pages with a multi-step wizard, Ask AI works through the wizard one step at a time: it opens a step, fills in that step's fields, clicks its **Next**, and submits once the steps are done. You can see each step as it is filled.
 * When the run finishes, Ask AI reports in the chat how it went.
 
 <!-- screenshot-needed: An Ask AI answer with steps showing the Do it for me button, and the run card on the page while a run is in progress -->
