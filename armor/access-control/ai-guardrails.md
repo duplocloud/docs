@@ -31,6 +31,7 @@ By default, every command the agent proposes is surfaced to an engineer for revi
 Administrators decide what may run without asking:
 
 * **[Command Policies](command-policy.md)** at the system, workspace or project level can auto-approve commands that match an allow list and always refuse commands that match a block list.
+* **[MCP Tool Policies](mcp-tool-policy.md)** work the same way for MCP tools: allow and block lists applied at the system, workspace or project level. A block overrides a ticket's **Approve All**.
 * **Per-ticket rules** — **Approve All**, auto-approval patterns, and **Remember for this ticket** on an approval — loosen or tighten approval for one ticket.
 * **Some agents act on a schedule or trigger**, such as [Instance Scheduler](../../marketplace-agents/instance-scheduler/README.md) schedules and [SRE Workbench](../../marketplace-agents/sre/README.md) auto-investigation rules, within the settings and access an administrator has approved. Each Marketplace agent's **Permissions and Safety** page lists what it does on its own.
 

@@ -174,6 +174,7 @@
   * [Quotas](armor/access-control/quotas.md)
   * [AI Guardrails](armor/access-control/ai-guardrails.md)
   * [Command Policy](armor/access-control/command-policy.md)
+  * [MCP Tool Policy](armor/access-control/mcp-tool-policy.md)
 * [Settings](armor/settings.md)
 * [Incident Management](armor/incident-management.md)
 * [AI Dashboards](armor/ai-dashboards.md)
