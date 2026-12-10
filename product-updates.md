@@ -289,10 +289,10 @@ Changes in: `Frontend`
 
 ---
 
-**5.** `Feature` — **Share Reports Across Workspaces**
+**5.** `Enhancement` — [**Shared Reports Show Who Shared Them**](armor/additional-components/reports.md#sharing-a-report-with-other-workspaces)
 
-Reports can now be shared to other workspaces, not only within the workspace that created them.
-- Shared reports show who shared them and when
+A report shared from another workspace now shows who shared it and when.
+- The recipient's Reports list shows the sharer and the share date under the report name
 
 Changes in: `Backend` `Frontend`
 
@@ -1387,7 +1387,7 @@ Changes in: `Agent`
 
 ---
 
-**1.** `Feature` — **Cross-Workspace Report Sharing**
+**1.** `Feature` — [**Cross-Workspace Report Sharing**](armor/additional-components/reports.md#sharing-a-report-with-other-workspaces)
 
 Share AI reports with other workspaces directly from the report menu.
 - Reports can be shared with one or more workspaces via a multi-select dialog; shared reports appear in recipient workspaces with a clear indicator

@@ -36,7 +36,29 @@ Either way, the link is copied to your clipboard and opens straight to that repo
 {% hint style="info" %}
 This is an in-app link, not a public one. Whoever opens it still needs to log into DuploCloud and have access to the workspace the report belongs to — if they don't, they'll see "Report not found or no access." The link has no expiry and can't be revoked; it stays valid for as long as the report exists and the recipient's access doesn't change.
 
-This is separate from **Share** in the same menu, which shares a report across workspaces rather than generating a link.
+This is separate from **Share** in the same menu, which gives other workspaces their own copy of the report in their list — see [Sharing a Report with Other Workspaces](#sharing-a-report-with-other-workspaces).
+{% endhint %}
+
+## Sharing a Report with Other Workspaces
+
+A report belongs to the workspace it was added in. To make it available in other workspaces as well:
+
+1. Click **⋮** on the report's row and select **Share**.
+
+   ![Share in the row menu](../../.gitbook/assets/reports-v100-share-01-menu.png)
+2. In the **Share Report** dialog, check each workspace that should get the report. The list shows the other AI workspaces you have access to.
+
+   ![Share Report dialog](../../.gitbook/assets/reports-v100-share-02-dialog.png)
+3. Click **Save**.
+
+The report now appears in each selected workspace's Reports list with a **Shared** badge and a line showing who shared it and when. People in those workspaces can open, download and copy a link to it, but they can't share it further.
+
+To stop sharing, open **Share** again, uncheck the workspace and click **Save** — that workspace loses access straight away.
+
+A workspace that received a report can also drop it on its own: click **⋮** on the shared report, select **Remove**, and confirm. This removes it only from that workspace; the original stays where it was.
+
+{% hint style="info" %}
+For a report your workspace owns, **Remove** takes it off the Reports list in every workspace it was shared with. The underlying file in the ticket or project is not deleted.
 {% endhint %}
 
 ## Adding a Report
