@@ -10,42 +10,55 @@ The Audit Trail records who did what across the HelpDesk and AI Studio: every ch
 
 The Audit Trail is admin-only. You need the Administrator or AI Studio Admin role to open it. Audit records contain user emails, request paths and payloads, so the API refuses the search to anyone else even if they reach the URL.
 
-To open it, in the admin portal go to **Analytics** > **Observability** > **Audit Trail**. You can also open a single workspace's events from the **Audit Trail** tab on that workspace's page under **Workspaces**.
+To open it, in the admin portal go to **Analytics** > **Audit Trail**. You can also open a single workspace's events from the **Audit Trail** tab on that workspace's page under **Workspaces**.
+
+The cards at the top count the matching **Events**, and how many of them **Failed** (4xx and 5xx responses), were **Access Denied** (401 and 403) or were **Server Errors** (5xx).
 
 ### Search and filter events
 
-The filter bar at the top narrows the events shown in the table. Set the filters, then click **Search**.
+The filters apply as soon as you change them. Each one you've set shows as a chip next to **Applied**; click **×** on a chip to remove that filter, or **Reset** to clear them all.
 
-* **Workspace**: one workspace, **(All workspaces)** (the default for administrators), or **(No workspace)** for requests that never resolved one.
+* **Workspace**: one workspace, **(All Workspaces)** (the default for administrators), or **(No workspace)** for requests that never resolved one.
+* **Time Range**: **1 Hour**, **24 Hours** (the default), **7 Days**, **30 Days**, **All Time**, or **Custom** to pick **From** and **To** dates.
+* **Search**: matches anywhere in the request path, the action name, or the recorded payload. Case doesn't matter.
+
+Below those are more filters. Click **Fewer filters** to hide them; when they're hidden, **More filters** shows how many of them are set.
+
 * **Actor**: the user who made the request. Pick from the list or type an email.
-* **Search text**: matches anywhere in the request path, the action name, or the recorded payload. Case doesn't matter.
-* **From** and **To**: the date range. With no From date, the search covers the last 30 days.
-
-![The Audit Trail filtered by actor and search text, showing three persona events](../../.gitbook/assets/audit-trail-list-search.png)
-
-Click **More Filters** to add:
-
-* **Event Type**: for example `HTTP` for API requests, or `HUB_INVOKE`, `HUB_CONNECT` and `HUB_DISCONNECT` for live-session activity.
+* **Event Type**: for example API requests, or live-session connections, disconnections and calls.
 * **Action**: the API action that handled the request, for example `Personas.Update`.
-* **Status**: **Any**, exactly **200**, a class (**2xx**, **4xx**, **5xx**), or **Custom** to enter your own status-code range. Live-session events have no status code.
+* **Method**: `GET`, `POST`, `PUT`, `PATCH` or `DELETE`. **Hide reads** hides GET requests but keeps events that aren't API requests.
+* **Result**: **Any**, **Success** (2xx), **Failed** (4xx and 5xx), **Denied** (401 and 403), **Server Error** (5xx), or **Custom** to enter a status-code range.
 
-![More Filters expanded, with the status filter set to 2xx](../../.gitbook/assets/audit-trail-more-filters.png)
+Method and Result apply to API requests only. Live-session and system events have no status code.
 
-The table shows the total number of matching events, newest first, with the timestamp, actor, action, HTTP method, path, status code and elapsed time of each. **Reset** clears the filters and **Refresh** re-runs the current search.
+![Audit Trail filters, with Hide reads applied](../../.gitbook/assets/audit-trail-v100-step-01-filters.png)
 
-### View an event's payload
+The table shows the time, actor, workspace, operation and result of each event, with the elapsed time in milliseconds, newest first. Sorting by a column works for time ranges of 30 days or less. **Refresh** runs the search again.
 
-To see what a request sent, click the **⋮** menu on its row and choose **View Payload**.
+### View an event
 
-![The row menu with View Payload](../../.gitbook/assets/audit-trail-row-menu.png)
+Click a row to expand it. The details show:
 
-The payload opens in a viewer that you can switch between YAML and JSON, copy or download. Sensitive fields are already masked (see [What's captured](#whats-captured)), and payloads over 8 KB are cut short with `...[truncated]`.
+* **Event**: the event ID, the request ID (or connection ID for live-session events), the time and the event type. Each ID has a copy button.
+* **Who**: the actor, the signed-in user, any "on behalf of" identity, whether they're an admin, and the workspace.
+* The action, the method and URL, and the final status, or for live-session events the hub, method and result.
+* **Request Payload**: a masked copy of what the request sent (see [What's captured](#whats-captured)), cut short at 8 KB.
 
-![The payload of a persona update, shown as YAML](../../.gitbook/assets/audit-trail-payload.png)
+![An expanded audit event](../../.gitbook/assets/audit-trail-v100-step-02-detail.png)
 
-### Export to CSV
+Below the details:
 
-**Export CSV** downloads the events that match the last search you ran, with timestamp, event type, actor, action, method, path and status code. An export holds at most 200 rows. If more events match, you'll see an **Export Truncated** warning; narrow the date range or filters and export again.
+* **View event** opens the whole event.
+* **Copy event as JSON** copies it to the clipboard.
+* **Filter by this actor** and **Filter by this action** narrow the list to that actor or action.
+
+![The buttons below an expanded event](../../.gitbook/assets/audit-trail-v100-step-03-detail-actions.png)
+
+### Share or export a search
+
+* **Copy link to this search** copies a link that opens the Audit Trail with the same filters.
+* **Export CSV · first 200** downloads up to 200 of the events that match, with timestamp, event type, actor, action, method, path and status code. If more events match, narrow the time range or filters and export again.
 
 ### When search isn't enabled
 
@@ -53,7 +66,7 @@ The Audit Trail reads from a ClickHouse audit store. If the operator hasn't enab
 
 ## What's captured
 
-* **Write requests**: every POST, PUT, PATCH and DELETE, with the method, path, query string, status code, elapsed time, the action that handled it, and a masked copy of the request payload. Operators can add other methods, such as GET, with `Audit:Http:Methods`.
+* **Write requests**: every POST, PUT, PATCH and DELETE, with the method, path, query string, status code, elapsed time, the action that handled it, and a masked copy of the request payload. GET requests are not recorded by default; operators can turn them on with `Audit:Http:IncludeGetRequests` (`Audit__Http__IncludeGetRequests=true`), and exempt busy read actions with `Audit:Http:ExcludedActions`. A failed GET is always recorded.
 * **Failed requests**: any request that ends with a 4xx or 5xx status, including authentication failures (401, 403) and routing errors (404, 405) that never reach an action. If an action fails partway through, its event is still recorded.
 * **Live-session activity**: SignalR hub calls, connections and disconnections, with the hub, method and disconnect reason.
 * **Who made it**: the effective user, the signed-in user, the workspace, whether the user is an administrator, and any "on behalf of" identity for requests made by bots or Slack.

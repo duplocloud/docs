@@ -189,11 +189,11 @@ Changes in: `Backend`
 
 ---
 
-**20.** `Enhancement` — **Audit Trail Filters and Coverage**
+**20.** `Enhancement` — [**Audit Trail Filters and Coverage**](armor/helpdesk/audit-trail.md#search-and-filter-events)
 
 The Audit Trail can now be filtered by HTTP method, and records each request's final status.
 - Optional auditing of read (GET) requests
-- Slack notification threads include the audit request ID, so you can paste it into the Request ID filter
+- Each event's details show its request ID, with a copy button
 
 Changes in: `Backend` `Frontend`
 
