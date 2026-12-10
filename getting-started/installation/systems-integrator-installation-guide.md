@@ -36,10 +36,10 @@ Replace every value in angle brackets, such as `<ADMIN_EMAIL>`, before applying 
 
 ```bash
 # Inspect the latest published chart
-helm show chart oci://quay.io/duplocloud/helpdesk
+helm show chart oci://quay.io/duplocloud/duplo-ai
 
 # Inspect a specific version
-helm show chart oci://quay.io/duplocloud/helpdesk --version <VERSION>
+helm show chart oci://quay.io/duplocloud/duplo-ai --version <VERSION>
 ```
 
 ***
@@ -182,10 +182,10 @@ All configuration lives in a single `values.yaml`.
 
 ```bash
 # Full values.yaml with a comment describing every key
-helm show values oci://quay.io/duplocloud/helpdesk --version <VERSION> > helpdesk-values-defaults.yaml
+helm show values oci://quay.io/duplocloud/duplo-ai --version <VERSION> > helpdesk-values-defaults.yaml
 
 # The chart's README, including per-platform examples
-helm show readme oci://quay.io/duplocloud/helpdesk --version <VERSION> > helpdesk-README.md
+helm show readme oci://quay.io/duplocloud/duplo-ai --version <VERSION> > helpdesk-README.md
 ```
 
 Repeat this on every upgrade and diff against your values file. The tables below cover the values an integrator must decide on; treat the defaults shown as illustrative and defer to `helm show values` where they differ.
@@ -505,7 +505,7 @@ clickhouse:
 ### 3.1 Install the Helm chart
 
 ```bash
-helm install helpdesk oci://quay.io/duplocloud/helpdesk \
+helm install helpdesk oci://quay.io/duplocloud/duplo-ai \
   --version <VERSION> \
   --namespace helpdesk --create-namespace \
   --values values.yaml \

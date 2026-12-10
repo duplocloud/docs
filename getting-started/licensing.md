@@ -98,7 +98,7 @@ secrets:
 Then install or upgrade the release:
 
 ```bash
-helm upgrade --install helpdesk oci://quay.io/duplocloud/helpdesk \
+helm upgrade --install helpdesk oci://quay.io/duplocloud/duplo-ai \
   --version <VERSION> \
   --namespace helpdesk \
   --values values.yaml
