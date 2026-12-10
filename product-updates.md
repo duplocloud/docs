@@ -139,10 +139,10 @@ Changes in: `Backend` `Frontend`
 
 ---
 
-**14.** `Feature` — **Kubernetes Explorer**
+**14.** `Feature` — [**Kubernetes Explorer**](armor/additional-components/resources.md#kubernetes-resources)
 
 A new Kubernetes explorer lets you browse cluster resources in one place.
-- Kubernetes Secret values can be viewed in the Data tab
+- Kubernetes Secret values can be revealed in the details panel's Data section
 
 Changes in: `Frontend` `Backend`
 
