@@ -6,7 +6,7 @@ description: Set which shell commands agents may run without asking and which th
 
 Command Policies let administrators define, once, which shell commands an agent may run without asking and which it may never run — applied platform-wide, per workspace, or per project, rather than set up by hand on every ticket. A **Command Policy Definition** holds the regex rules, and a **Command Policy Mapping** applies a definition to a scope.
 
-Go to **Administration → Access Control → Command Policy**.
+Go to **Administration → Guardrails → Command Policy**. Command Policy used to be a tab under Access Control; old links to it redirect to the new location.
 
 ![Command Policy tab](../../.gitbook/assets/command-policy-step-01-definitions.png)
 
@@ -40,7 +40,7 @@ Click **Create**. Every pattern is checked when you save, and an invalid regex i
 Patterns are matched case-insensitively, and anywhere in the command — `kubectl get` also matches `sudo kubectl get pods`. Start a pattern with `^` to match only from the beginning of the command, as in `^kubectl get `.
 {% endhint %}
 
-A definition does nothing on its own until a mapping applies it. A definition can't be deleted while an active mapping still references it — delete the mapping first.
+A definition does nothing on its own until a mapping applies it. Definitions with no active mapping show a **Not mapped** badge in the list. A definition can't be deleted while an active mapping still references it — delete the mapping first.
 
 ***
 
