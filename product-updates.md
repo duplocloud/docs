@@ -207,7 +207,7 @@ Changes in: `Agent`
 
 ---
 
-**22.** `Enhancement` — **Network Egress Allow-All Option**
+**22.** `Enhancement` — [**Network Egress Allow-All Option**](armor/access-control/network-egress.md#allow-all-hosts)
 
 A Global-only setting allows all egress while still logging and refusing malformed hosts.
 
@@ -267,9 +267,9 @@ Changes in: `Frontend`
 
 ---
 
-**3.** `Feature` — **Network Egress Controls**
+**3.** `Feature` — [**Network Egress Controls**](armor/access-control/network-egress.md)
 
-Admins can now view and change the agent's network egress settings from System Settings.
+Admins can now view and change the agent's network egress settings from Agent Policies.
 - The egress allowlist can be configured and inspected; it's no longer a fixed list
 - Enforcement is now opt-in, so upgrades don't silently block calls to external APIs or self-hosted tools like Grafana. Deployments that already turned it on keep it on.
 - The Agent Policies → Network Egress page shows whether enforcement is currently active
