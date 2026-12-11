@@ -69,6 +69,18 @@ Cloud providers and other common services aren't allowed by default. To add the 
 
 The groups are DuploCloud, Cloud providers, Source forges, Package indexes and Infrastructure as code.
 
+### Add a provider's domains when you set up a scope
+
+When you add a provider or a scope, the **Set up scope** window opens. Below **Workspaces & Prompt Snippets** it has an optional **Network Egress** section, so you can allow a provider's domains without a separate trip to this page.
+
+* The section suggests domains found in the provider's settings, such as its account ID, metadata, non-secret credential URLs and cloud type. Fields marked sensitive are never used. Each suggestion is a chip; click **×** to remove any agents don't need, or type more domains and press **Enter**, a comma or a space.
+* Under **Add to**, choose **Global allow-list**, or **Workspace allow-lists** and select one or more **Workspaces**.
+* Click **Save**. Domains are added to the existing list; nothing already allowed is removed. The window shows progress for each list it updates.
+* **Save** is disabled while a domain is invalid, or when you choose **Workspace allow-lists** without selecting a workspace. A domain that overlaps a denied entry shows a warning: denials win, so agents still can't reach it.
+* If network egress isn't enforced, or agents can already reach the provider, the section shows a short note instead. Click **Add domains anyway** or **Add a domain** to open the editor.
+
+<!-- screenshot-needed: Set up scope window showing the Network Egress section with suggested domain chips and the Add to dropdown -->
+
 ***
 
 ## Denied Domains
