@@ -790,7 +790,7 @@ No. The UI checks periodically, and when you return to the tab, whether a new ve
 
 If part of the UI fails to load after an upgrade, it tries once to load the page again. If that fails too, it shows **Couldn't load this page** or **Part of this page couldn't load**. Refresh your browser to fix it.
 
-<!-- screenshot-needed: the "New version available" notice with the Reload now button -->
+![The "New version available" notice with a Reload now button, shown at the top of the DuploCloud UI](.gitbook/assets/faqs-the-new-version-available-notice-with-a.png)
 
 </details>
 
