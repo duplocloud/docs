@@ -85,17 +85,7 @@ Changes in: `Frontend` `Backend`
 
 ---
 
-**5.** `Feature` — **Contact Us Agent Status**
-
-Agents that are still in a lead-capture stage now show a Contact us link in place of Activate, Purchase, or Install.
-- Applies everywhere the agent appears: card, spotlight, recommended list, agent page, and as another agent's dependency
-- There's no way to reach checkout for these agents
-
-Changes in: `Frontend` `Backend`
-
----
-
-**6.** `Feature` — **Automatic Removal of Unlicensed Agents**
+**5.** `Feature` — **Automatic Removal of Unlicensed Agents**
 
 When an agent entitlement ends, the agent is now removed from the HelpDesk portal automatically.
 - Covers expired, cancelled, payment-failed, and staff-removed entitlements
@@ -104,7 +94,7 @@ Changes in: `Helm` `Backend`
 
 ---
 
-**7.** `Enhancement` — **Extensions Are Now Agents**
+**6.** `Enhancement` — **Extensions Are Now Agents**
 
 "Extension" is now "Agent" across the portal, Agent Studio, and the platform skills.
 - Audit Trail entries show the agent action instead of a generic extension load or delete
@@ -114,7 +104,7 @@ Changes in: `Frontend` `Backend` `Agent`
 
 ---
 
-**8.** `Feature` — [**Get Started Page**](getting-started/install-the-devkit.md#what-happens-on-first-run)
+**7.** `Feature` — [**Get Started Page**](getting-started/install-the-devkit.md#what-happens-on-first-run)
 
 Standalone installs now land on a Get Started page.
 - On a DevKit, links to Cloud Setup and to the Terraform and Helm repositories
@@ -124,7 +114,7 @@ Changes in: `Frontend`
 
 ---
 
-**9.** `Enhancement` — **Simpler Cloud Setup Agent**
+**8.** `Enhancement` — **Simpler Cloud Setup Agent**
 
 The Cloud Setup Agent is back under Settings, and it installs the 1.0.0 chart by default on AWS, Azure, and GCP.
 - The Helm chart version field is now under Advanced, since the default never needs changing
@@ -134,7 +124,7 @@ Changes in: `Frontend` `Agent`
 
 ---
 
-**10.** `Feature` — [**Duplo Login**](armor/access-control/identity-providers.md)
+**9.** `Feature` — [**Duplo Login**](armor/access-control/identity-providers.md)
 
 The portal now has built-in username and password sign-in, alongside your identity providers.
 - Admins manage login providers, including Okta and Keycloak, from Identity Providers
@@ -144,7 +134,7 @@ Changes in: `Backend` `Frontend`
 
 ---
 
-**11.** `Feature` — [**OAuth for MCP Servers**](armor/mcp-servers/README.md#require-each-user-to-sign-in-oauth)
+**10.** `Feature` — [**OAuth for MCP Servers**](armor/mcp-servers/README.md#require-each-user-to-sign-in-oauth)
 
 MCP servers that use OAuth can now be connected and kept authorized.
 - When a server needs authorization, the ticket shows a Connect prompt
@@ -155,7 +145,7 @@ Changes in: `Backend` `Frontend` `Agent`
 
 ---
 
-**12.** `Feature` — [**Ask AI Docs Q&A**](getting-started/duplocloud-support-model.md#ask-ai)
+**11.** `Feature` — [**Ask AI Docs Q&A**](getting-started/duplocloud-support-model.md#ask-ai)
 
 Ask questions about DuploCloud docs from the help desk, with files attached.
 - Answers come from the current product docs only
@@ -165,7 +155,7 @@ Changes in: `Backend` `Frontend` `Agent`
 
 ---
 
-**13.** `Enhancement` — [**My Tickets and Ticket Renaming**](armor/helpdesk/README.md#renaming-a-ticket)
+**12.** `Enhancement` — [**My Tickets and Ticket Renaming**](armor/helpdesk/README.md#renaming-a-ticket)
 
 The ticket list has a My tickets view, and tickets can be renamed.
 - My tickets shows the tickets you created
@@ -175,7 +165,7 @@ Changes in: `Backend` `Frontend`
 
 ---
 
-**14.** `Feature` — [**Kubernetes Explorer**](armor/additional-components/resources.md#kubernetes-resources)
+**13.** `Feature` — [**Kubernetes Explorer**](armor/additional-components/resources.md#kubernetes-resources)
 
 A new Kubernetes explorer lets you browse cluster resources in one place.
 - Kubernetes Secret values can be revealed in the details panel's Data section
@@ -184,7 +174,7 @@ Changes in: `Frontend` `Backend`
 
 ---
 
-**15.** `Enhancement` — **Clone Permission Sets**
+**14.** `Enhancement` — **Clone Permission Sets**
 
 Permission sets can be cloned as a starting point for a new one.
 
@@ -192,7 +182,7 @@ Changes in: `Frontend`
 
 ---
 
-**16.** `Enhancement` — **Admin Navigation Reorganized**
+**15.** `Enhancement` — **Admin Navigation Reorganized**
 
 The admin left nav has been reorganized again, and is wider so long agent names wrap.
 - Infra Provisioning is now Infrastructure
@@ -201,7 +191,7 @@ Changes in: `Frontend`
 
 ---
 
-**17.** `Feature` — **SSH Toggle per Resource Group**
+**16.** `Feature` — **SSH Toggle per Resource Group**
 
 SSH access to EC2 hosts can now be switched on or off for each resource group.
 
@@ -209,7 +199,7 @@ Changes in: `Backend` `Frontend`
 
 ---
 
-**18.** `Feature` — **Amazon MQ Configuration Revisions**
+**17.** `Feature` — **Amazon MQ Configuration Revisions**
 
 View and edit the configuration revisions of Amazon MQ brokers.
 
@@ -217,7 +207,7 @@ Changes in: `Backend` `Frontend`
 
 ---
 
-**19.** `Enhancement` — **Agent Settings per Project, Workspace, or System**
+**18.** `Enhancement` — **Agent Settings per Project, Workspace, or System**
 
 Guardrail and memory settings can now be set at the project, workspace, or system level.
 
@@ -225,7 +215,7 @@ Changes in: `Backend`
 
 ---
 
-**20.** `Enhancement` — [**Audit Trail Filters and Coverage**](armor/helpdesk/audit-trail.md#search-and-filter-events)
+**19.** `Enhancement` — [**Audit Trail Filters and Coverage**](armor/helpdesk/audit-trail.md#search-and-filter-events)
 
 The Audit Trail can now be filtered by HTTP method, and records each request's final status.
 - Optional auditing of read (GET) requests
@@ -235,7 +225,7 @@ Changes in: `Backend` `Frontend`
 
 ---
 
-**21.** `Enhancement` — **Sonnet 5.5 as the Default Agent Model**
+**20.** `Enhancement` — **Sonnet 5.5 as the Default Agent Model**
 
 New tickets default to Sonnet 5.5, and ticket titles are generated with the ticket's own model provider.
 
@@ -243,7 +233,7 @@ Changes in: `Agent`
 
 ---
 
-**22.** `Enhancement` — [**Network Egress Allow-All Option**](armor/access-control/network-egress.md#allow-all-hosts)
+**21.** `Enhancement` — [**Network Egress Allow-All Option**](armor/access-control/network-egress.md#allow-all-hosts)
 
 A Global-only setting allows all egress while still logging and refusing malformed hosts.
 
@@ -251,7 +241,7 @@ Changes in: `Backend` `Agent`
 
 ---
 
-**23.** `Enhancement` — **Security Hardening: 1.0.0**
+**22.** `Enhancement` — **Security Hardening: 1.0.0**
 
 The release images and the agent runtime are hardened further.
 - No patchable critical vulnerabilities remain in the release images
@@ -262,7 +252,7 @@ Changes in: `Helm` `Backend` `Agent`
 
 ---
 
-**24.** `Enhancement` — **Agent Toolchain Updates**
+**23.** `Enhancement` — **Agent Toolchain Updates**
 
 The agent image now includes git-lfs, Terraform 1.17.1, and the .NET 10 SDK.
 - The extension SDK is published to nuget.org
@@ -271,7 +261,7 @@ Changes in: `Agent` `Backend`
 
 ---
 
-**25.** `Feature` — [**OIDC Trusts for Workloads**](armor/access-control/oidc-trusts.md)
+**24.** `Feature` — [**OIDC Trusts for Workloads**](armor/access-control/oidc-trusts.md)
 
 External workloads, such as CI pipelines, can now exchange their own OIDC token for a DuploCloud token, so they don't need long-lived API tokens.
 - Admins set up trusts under Access Control, with conditions on which tokens are accepted
