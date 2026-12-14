@@ -49,7 +49,7 @@ To make a report available in other workspaces, click **⋮** on the report row 
 
 No message appears if you cancel, or if you save without changing any selection.
 
-<!-- screenshot-needed: Share Report dialog showing the Select all (N) checkbox above the workspace list, partly checked -->
+![Share Report dialog with the Select all 2 checkbox partly checked above the workspace list](../../.gitbook/assets/armor-additional-components-reports-share-report-dialog-with-the-select-all.png)
 
 ## Adding a Report
 
