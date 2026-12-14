@@ -53,6 +53,8 @@ A report belongs to the workspace it was added in. To make it available in other
 
 The report now appears in each selected workspace's Reports list with a **Shared** badge and a line showing who shared it and when. People in those workspaces can open, download and copy a link to it, but they can't share it further.
 
+![A shared report in another workspace's Reports list](../../.gitbook/assets/reports-v100-share-03-recipient.png)
+
 To stop sharing, open **Share** again, uncheck the workspace and click **Save** — that workspace loses access straight away.
 
 A workspace that received a report can also drop it on its own: click **⋮** on the shared report, select **Remove**, and confirm. This removes it only from that workspace; the original stays where it was.
