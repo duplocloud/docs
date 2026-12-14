@@ -8,7 +8,7 @@ description: New features and changes to DuploCloud, newest first.
 
 ---
 
-**1.** `Enhancement` — **Okta Sign-In with PKCE**
+**1.** `Enhancement` — [**Okta Sign-In with PKCE**](armor/access-control/identity-providers.md#set-up-a-single-sign-on-provider)
 
 Okta sign-in now works with Okta orgs that require PKCE.
 - Sign-in adds a PKCE challenge automatically; there's nothing to configure

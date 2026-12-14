@@ -68,6 +68,10 @@ Saving doesn't turn the provider on. Switch it on in the **Enabled** column once
 
 For Microsoft and Okta, the window also shows whether **User provisioning** is on. That's directory sync, set at install time. See [Azure AD & Okta User Sync](azure-ad-okta-user-sync.md).
 
+{% hint style="info" %}
+**Okta orgs that require PKCE.** From v1.0.1, Okta sign-in uses PKCE automatically, so it works with Okta apps that have **Require PKCE as additional verification** turned on. There's nothing to configure. PKCE needs a secure connection, so a portal served over plain `http://` signs in without it, and an Okta app that requires PKCE will refuse those sign-ins. Serve the portal over HTTPS if your Okta app requires PKCE.
+{% endhint %}
+
 If a provider's credentials were saved on this tab, **Use deployment settings** forgets them so the install-time settings apply again. If the deployment has none, the provider stops working until you set it up again.
 
 ***
