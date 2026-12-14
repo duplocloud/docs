@@ -52,7 +52,7 @@ You clone the repository and run its start script. The commands are in [Install 
 
 ### The "Deploy to your own cloud" banner
 
-While you use the local DevKit, a banner under the top header on every page tells you the platform can also run in your own AWS, Azure or GCP account. It links to the installation guide.
+While you use the local DevKit, a banner under the top header on every page tells you the platform can also run in your own AWS, Azure or GCP account. It opens with **You're on the local devkit.** and links to the installation guide with **Read the docs here**.
 
 - **Admins** see an **Open Cloud Setup** button that opens the Cloud Setup agent. The button appears once the Cloud Setup agent is loaded.
 - **Members** see a note that an admin sets it up with the Cloud Setup agent.
