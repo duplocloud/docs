@@ -79,7 +79,7 @@ When you add a provider or a scope, the **Set up scope** window opens. Below **W
 * **Save** is disabled while a domain is invalid, or when you choose **Workspace allow-lists** without selecting a workspace. A domain that overlaps a denied entry shows a warning: denials win, so agents still can't reach it.
 * If network egress isn't enforced, or agents can already reach the provider, the section shows a short note instead. Click **Add domains anyway** or **Add a domain** to open the editor.
 
-<!-- screenshot-needed: Set up scope window showing the Network Egress section with suggested domain chips and the Add to dropdown -->
+![Set up scope window with the Network Egress section showing a suggested domain chip and the Add to d](../../.gitbook/assets/armor-access-control-network-egress-set-up-scope-window-with-the-network-egr.png)
 
 ***
 
