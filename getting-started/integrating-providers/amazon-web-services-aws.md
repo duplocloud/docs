@@ -96,6 +96,21 @@ Every Resource Group role in the account carries a shared IAM policy, `duplo-rg-
 
 DuploCloud then attaches your policy to each new Resource Group role and never creates, edits, attaches or detaches `duplo-rg-common` in that account. You own the policy and its attachment to existing roles. DuploCloud only checks that the ARN still points to a policy that exists.
 
+### Set a permissions boundary on DuploCloud's IAM roles
+
+If your organization requires an [IAM permissions boundary](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) on every role, give DuploCloud the boundary policy and it attaches it to every IAM role it creates in the account. These include the roles for Resource Groups, network flow logs, EKS clusters and their node groups, and cluster add-ons such as the autoscaler, the load balancer controller, the EFS CSI driver and ExternalDNS.
+
+1. In AWS, create (or pick) the customer-managed IAM policy to use as the boundary. It must be in the same AWS account as the provider.
+2. In the **Add Provider** form (or when editing the provider), add a **Metadata** entry with the key `permissionsBoundaryArn` and the policy's full ARN as the value, for example `arn:aws:iam::123456789012:policy/my-boundary`.
+
+To use a different boundary for one scope, add the same `permissionsBoundaryArn` metadata entry to that scope. A scope's value takes precedence over the provider's.
+
+DuploCloud checks the ARN when you save. It rejects an ARN that isn't an IAM managed policy, or that belongs to a different AWS account. Roles that already exist get the boundary the next time DuploCloud applies the Resource Group, network or cluster they belong to. Leave the entry out and roles are created without a boundary, as before.
+
+{% hint style="info" %}
+A permissions boundary caps what a role can do. Make sure your boundary allows the permissions DuploCloud's roles need, or resources that rely on them will fail to deploy.
+{% endhint %}
+
 ***
 
 ## Method 1 — IAM Role

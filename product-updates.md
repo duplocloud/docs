@@ -19,7 +19,7 @@ Changes in: `Backend` `Frontend`
 
 ---
 
-**2.** `Feature` — **Permissions Boundary on AWS IAM Roles**
+**2.** `Feature` — [**Permissions Boundary on AWS IAM Roles**](getting-started/integrating-providers/amazon-web-services-aws.md#set-a-permissions-boundary-on-duploclouds-iam-roles)
 
 Every IAM role the platform creates in AWS can now carry a permissions boundary you supply.
 - Set the boundary policy's ARN once on your AWS provider; a scope can override it
