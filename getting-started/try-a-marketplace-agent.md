@@ -50,7 +50,7 @@ Go to **Administration → Marketplace** and open the **Agent Marketplace** tab.
 {% step %}
 ### Accept the Marketplace terms (first time only)
 
-The DuploCloud Console opens in a new tab. Sign in with your Console account, not your local portal login, and accept the terms. The Console sends you back to the portal.
+The DuploCloud Console opens in the same tab. Sign in with your Console account, not your local portal login, and accept the terms. The Console sends you back to the portal.
 
 The DevKit created your Console account when it got your license. To sign in to it the first time, enter the email you installed the DevKit with and choose **Email me a sign-in code**. If you don't have a Console account, choose **Sign up**.
 {% endstep %}

@@ -37,6 +37,8 @@ The **Agent Marketplace** tab is the catalog of agents you can activate. Search 
 
 Each card shows the agent's category, a one-line summary, and its state: **Free**, **Active** with the installed version, a trial end date, or a payment issue. Its button is **Activate**, **Buy**, or **Open** for an agent that's already active.
 
+An agent that is installed but turned off shows a **Disabled** pill beside its price and an **Enable** button. An agent that is disabled shows **Enable** even when the catalog lists it as planned or in development.
+
 {% hint style="info" %}
 If the catalog shows **No agents are published yet**, or a banner says the agent catalog is unreachable or no license is installed, the platform can't load the catalog. Check the platform's license and its connection to DuploCloud.
 {% endhint %}
@@ -46,7 +48,7 @@ If the catalog shows **No agents are published yet**, or a banner says the agent
 Click an agent to open its details. Across the top are its **Version** and release date, its **Category**, its **Access** (for example, included in your license), and where it sits in the **Left nav**. Below that:
 
 * **About**: what the agent does, and its main capabilities
-* **Version history**: pick any published version to read its release date, description and changelog. Choosing a version here only shows its notes. **Activate** always installs the version shown at the top.
+* **Version history**: pick any published version to read its release date, description and changelog. Choosing a version here only shows its notes. The note beneath follows the agent's state: for an active agent it reads "v1.0.0 is installed." (with your installed version), plus "Update installs v1.4.0." when a newer version is offered. "Activate installs vX." appears only for an agent that isn't installed.
 * **Where it lives in your nav**: the place the agent takes in the left nav, with **Change** to move it. See [Choosing where an agent appears](#choosing-where-an-agent-appears).
 * **Details**: the publisher, the installed version, the price and access, the **Manifest ID** and the **Agent ID**
 * **Resources**: links to the agent's documentation, a demo, and its source repository, when the agent has them
@@ -55,7 +57,9 @@ Click an agent to open its details. Across the top are its **Version** and relea
 
 ![Version history](../.gitbook/assets/manage-agents-step-04-version-history.png)
 
-Once an agent is active, its details offer **Open** to go to it and **Deactivate** to turn it off, plus **Update to** a newer version when one is available. See [Updating and rolling back](#updating-and-rolling-back).
+Once an agent is active, its details offer **Open** to go to it and **Disable** to turn it off, plus **Update to** a newer version when one is available. See [Updating and rolling back](#updating-and-rolling-back).
+
+A disabled agent shows a **Disabled** chip with its version and an **Enable** button. Click **Enable** to turn it back on. The placement picker, titled "Enable *agent*", opens first so you can confirm where the agent appears in your nav. Agents that other agents depend on can't be disabled: the **Can't disable** dialog lists the dependents.
 
 ### Choosing where an agent appears
 
@@ -75,7 +79,11 @@ Click **Save**. Your choice is kept through upgrades. An agent that adds admin p
 
 ### Activating an agent from the Marketplace
 
-Click **Activate** on the agent's card or in its details. The first time, the [DuploCloud Console](../getting-started/console.md) opens in a new tab, in the DevKit and on a portal in your cloud alike. Sign in with your **DuploCloud Console account** and accept the Marketplace terms. The Console then sends you back to the portal to choose where the agent appears in your nav, and the install starts. Later, the Console tab sends you straight back while you're still signed in to it.
+Click **Activate** on the agent's card or in its details. The first time, the [DuploCloud Console](../getting-started/console.md) opens in the same tab, in the DevKit and on a portal in your cloud alike. Sign in with your **DuploCloud Console account** and accept the Marketplace terms. The Console then sends you back to the page you came from, to choose where the agent appears in your nav, and the install starts. Later, the Console sends you straight back while you're still signed in to it. Enabling a disabled agent works the same way and goes straight to the placement picker when you return, without asking you to click **Enable** again.
+
+{% hint style="info" %}
+An older Help Desk may still open the Console in a new tab, with a ↗ marker on the button.
+{% endhint %}
 
 {% hint style="info" %}
 Your Console account is not your portal login. It's the DuploCloud account your license belongs to, with its own sign-in. When you got your DevKit license, DuploCloud created a Console account for that email address. To sign in to it the first time, enter the email and choose **Email me a sign-in code**. If you don't have a Console account yet, choose **Sign up**.
