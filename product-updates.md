@@ -4,6 +4,42 @@ description: New features and changes to DuploCloud, newest first.
 
 # Product Updates
 
+## v1.0.1 — December 11, 2026
+
+---
+
+**1.** `Enhancement` — **Okta Sign-In with PKCE**
+
+Okta sign-in now works with Okta orgs that require PKCE.
+- Sign-in adds a PKCE challenge automatically; there's nothing to configure
+- Fixes sign-in for Okta orgs that turn on "Require PKCE as additional verification"
+- Portals served over plain HTTP still sign in, without PKCE
+
+Changes in: `Backend` `Frontend`
+
+---
+
+**2.** `Feature` — **Permissions Boundary on AWS IAM Roles**
+
+Every IAM role the platform creates in AWS can now carry a permissions boundary you supply.
+- Set the boundary policy's ARN once on your AWS provider; a scope can override it
+- Covers the roles for resource groups, network flow logs, EKS clusters and node groups, and cluster add-ons
+- Leave it unset and roles are created exactly as before
+
+Changes in: `Backend`
+
+---
+
+**3.** `Feature` — **Backend Active/Standby Mode on 1.0**
+
+Active/standby mode, first released in v0.2.25-hotfix.1, is now part of the 1.0 line.
+- v1.0.0 does not include it: if you run it on v0.2.25-hotfix.1, upgrade straight to v1.0.1
+- Same setup as before: `backend.activeStandby.enabled`, `/readyz` health checks, shared MongoDB and file store
+
+Changes in: `Backend` `Helm`
+
+---
+
 ## v1.0.0 — December 2, 2026
 
 ---
@@ -242,6 +278,21 @@ External workloads, such as CI pipelines, can now exchange their own OIDC token 
 - Dry-run a trust before relying on it, and review the tokens it has issued
 
 Changes in: `Backend` `Frontend`
+
+---
+
+## v0.2.25-hotfix.1 — December 3, 2026
+
+---
+
+**1.** `Feature` — **Backend Active/Standby Mode**
+
+The backend can now run as an active/standby pair across two clusters, for disaster recovery.
+- Turn it on with `backend.activeStandby.enabled` in the Helm chart; the standby takes over automatically if the active backend stops
+- Point load balancer health checks at `/readyz`, which only the active backend passes
+- Both clusters need a shared MongoDB and file store; an in-cluster MongoDB can't be used with this mode
+
+Changes in: `Backend` `Helm`
 
 ---
 
