@@ -181,6 +181,8 @@ Before each request it handles, the agent rebuilds its MCP configuration from th
 
 When the agent needs an OAuth server that you haven't authorized yet, the turn pauses and a prompt appears above the message box: **Connect an integration to continue**. It lists each server that needs authorizing, with a **Connect** button.
 
+![The Connect prompt above the message box, for a server named linear](../../.gitbook/assets/mcp-oauth-step-05-connect-prompt.png)
+
 Click **Connect**. A pop-up window opens on the provider's sign-in and consent page. After you approve, the pop-up closes, the server shows **Connected**, and the agent carries on with the turn. If the pop-up is blocked, allow pop-ups for the site and click **Connect** again.
 
 You authorize each server once per Scope; later tickets that use the same Scope reuse the authorization. Access tokens are refreshed automatically, including mid-turn, so an expired token doesn't stop the agent. If the provider revokes access, the **Connect** prompt appears again the next time the agent needs the server.
