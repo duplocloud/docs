@@ -30,7 +30,7 @@ Changes in: `Backend`
 
 ---
 
-**3.** `Feature` — **Backend Active/Standby Mode on 1.0**
+**3.** `Feature` — [**Backend Active/Standby Mode on 1.0**](getting-started/installation/systems-integrator-installation-guide.md#id-2.10-active-and-standby-backends-across-two-clusters)
 
 Active/standby mode, first released in v0.2.25-hotfix.1, is now part of the 1.0 line.
 - v1.0.0 does not include it: if you run it on v0.2.25-hotfix.1, upgrade straight to v1.0.1
@@ -285,7 +285,7 @@ Changes in: `Backend` `Frontend`
 
 ---
 
-**1.** `Feature` — **Backend Active/Standby Mode**
+**1.** `Feature` — [**Backend Active/Standby Mode**](getting-started/installation/systems-integrator-installation-guide.md#id-2.10-active-and-standby-backends-across-two-clusters)
 
 The backend can now run as an active/standby pair across two clusters, for disaster recovery.
 - Turn it on with `backend.activeStandby.enabled` in the Helm chart; the standby takes over automatically if the active backend stops
