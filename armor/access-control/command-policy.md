@@ -48,8 +48,7 @@ A definition does nothing on its own until a mapping applies it. Definitions wit
 
 Click the **Command Policy Mapping** tab. A mapping binds a definition to a level and, for Workspace and Project levels, to one or more targets. The cards at the top show how many mappings there are, how many definitions they reference, and whether a System-wide mapping exists. The table shows each mapping's policy definition, level, and target.
 
-![Command Policy Mapping tab](../../.gitbook/assets/command-policy-step-04-mappings.png)
-<!-- screenshot-needed: Mappings tab of the Command Policy page under Guardrails, with the underlined tabs, the summary cards and a mapping in the table -->
+![Mappings tab of the Command Policy page under Guardrails, with summary cards and one mapping](../../.gitbook/assets/armor-access-control-command-policy-mappings-tab-of-the-command-policy-page.png)
 
 ### Add a Command Policy Mapping
 
