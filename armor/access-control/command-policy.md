@@ -8,7 +8,7 @@ Command Policies let administrators define, once, which shell commands an agent 
 
 Go to **Administration → Guardrails → Command Policy**. Command Policy used to be a tab under Access Control; old links to it redirect to the new location.
 
-![Command Policy page under Guardrails showing the Policies and Mappings tabs and a policy with a Not ](../../.gitbook/assets/armor-access-control-command-policy-command-policy-page-under-guardrails-sho.png)
+![Command Policy page under Guardrails with the Policies and Mappings tabs and a Not mapped badge](../../.gitbook/assets/armor-access-control-command-policy-command-policy-page-under-guardrails-sho.png)
 
 ***
 
@@ -49,6 +49,7 @@ A definition does nothing on its own until a mapping applies it. Definitions wit
 Click the **Command Policy Mapping** tab. A mapping binds a definition to a level and, for Workspace and Project levels, to one or more targets. The cards at the top show how many mappings there are, how many definitions they reference, and whether a System-wide mapping exists. The table shows each mapping's policy definition, level, and target.
 
 ![Command Policy Mapping tab](../../.gitbook/assets/command-policy-step-04-mappings.png)
+<!-- screenshot-needed: Mappings tab of the Command Policy page under Guardrails, with the underlined tabs, the summary cards and a mapping in the table -->
 
 ### Add a Command Policy Mapping
 
