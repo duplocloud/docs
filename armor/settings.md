@@ -65,6 +65,18 @@ These aren't in the **Setting** dropdown. Add them as a **Custom Setting** with 
 | **google-oauth-relay-enabled** | Flag | — | Sends Google sign-in through DuploCloud's OAuth relay, so your Google OAuth client only needs DuploCloud's redirect URLs. `true` always uses the relay, `false` never does. When unset, the relay is used only with DuploCloud's own Google client. |
 | **google-oauth-relay-url** | String | `https://auth.duplocloud.com/oauth/google/callback/` | Replaces the relay address. It doesn't turn the relay on by itself. |
 
+### Allowed sign-in proxies (`sso-proxy` label)
+
+Some tools sit behind a DuploCloud sign-in proxy, so people reach them with their portal session instead of a separate login. Before the portal sends anyone to such a proxy, it checks the proxy's address against an allow list. If the address isn't on it, the page stops with "*address* isn't an allowed sign-in proxy".
+
+To allow a proxy, add a **String** setting with the **`sso-proxy`** label:
+
+* **Name** — any name, for example `grafana-sso`. Only the label matters.
+* **Value** — the proxy's address, for example `https://grafana.example.com`. Only the scheme, host and port are compared, so any path is ignored.
+* **Labels** — `sso-proxy`
+
+Add one setting per address. A setting in **System Settings** allows the proxy everywhere. A setting in a workspace's **Workspace Settings** allows it only for links opened from that workspace, on top of the system-wide ones.
+
 ## Global Secrets
 
 Global Secrets are name/value pairs available platform-wide — distinct from [Provider](providers/README.md) credentials, which are tied to a specific cloud/tool integration. A Global Secret is just a value your agents can reference, merged in alongside any Workspace-, Project-, or Ticket-level secrets.

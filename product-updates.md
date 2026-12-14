@@ -457,7 +457,7 @@ Changes in: `Backend`
 
 ---
 
-Bug-fix and security release. Admins can now set the allowed SSO proxy redirect URLs from workspace or system settings. That unblocks login for deployments with a proxy in front of their SSO provider. This release also patches the MongoDB images against CVE-2026-111497 (existing data untouched) and restores terminal commands that rely on `script`.
+Bug-fix and security release. Admins can now set the allowed SSO proxy redirect URLs from workspace or system settings ([how](armor/settings.md#allowed-sign-in-proxies-sso-proxy-label)). That unblocks login for deployments with a proxy in front of their SSO provider. This release also patches the MongoDB images against CVE-2026-111497 (existing data untouched) and restores terminal commands that rely on `script`.
 
 ---
 
