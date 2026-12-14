@@ -30,7 +30,11 @@ Only if your DNS isn't managed by your cloud: create the records Cloud Setup lis
 {% step %}
 ## Sign in and add your agents
 
-Open the portal URL Cloud Setup gives you and sign in as the admin you set up in the wizard. Then activate agents from the Marketplace in your new portal, or deploy the agents you built in the DevKit. See [Marketplace Agents](../marketplace-agents/README.md) and [Deploy Your Own Agents](deploy-your-own-agents.md).
+Open the portal URL Cloud Setup gives you and sign in as the admin you set up in the wizard. A new portal opens on **Get your first agent**: **Open Marketplace** takes you to the Marketplace in AI Admin, and **Create an agent** shows how to start building one with the DevKit, or in Agent Studio if it's enabled.
+
+![Get your first agent on a new portal](../.gitbook/assets/get-started-v100-cloud.png)
+
+Then activate agents from the Marketplace in your new portal, or deploy the agents you built in the DevKit. See [Marketplace Agents](../marketplace-agents/README.md) and [Deploy Your Own Agents](deploy-your-own-agents.md).
 {% endstep %}
 {% endstepper %}
 
