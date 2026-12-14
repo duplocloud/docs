@@ -78,10 +78,10 @@ Changes in: `Frontend` `Backend` `Agent`
 
 ---
 
-**8.** `Feature` — **Get Started Page**
+**8.** `Feature` — [**Get Started Page**](getting-started/install-the-devkit.md#what-happens-on-first-run)
 
 Standalone installs now land on a Get Started page.
-- Links to Cloud Setup and to the Terraform and Helm repositories
+- On a DevKit, links to Cloud Setup and to the Terraform and Helm repositories
 - Shown whenever only the default agents are installed
 
 Changes in: `Frontend`
