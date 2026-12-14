@@ -59,7 +59,7 @@ While you use the local DevKit, a banner under the top header on every page tell
 - Click **×** to hide the banner for the current browser session. Click **Don't show again** to hide it in this browser.
 - The banner doesn't appear on the Get your first agent page or on the Cloud Setup page.
 
-<!-- screenshot-needed: the Deploy to your own cloud banner under the header, as an admin sees it -->
+![Add Ticket page in the local DevKit with the Deploy to your own cloud banner and Open Cloud Setup bu](../.gitbook/assets/getting-started-install-the-devkit-add-ticket-page-in-the-local-devkit-with.png)
 
 {% hint style="warning" %}
 DuploCloud issues **one license per email address**. The DevKit reuses or recovers the license it already has, so you shouldn't need another. If you already hold a license token, pass it with `--license <jwt>` to skip the trial request.
