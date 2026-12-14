@@ -21,6 +21,7 @@ A free license limits how many agents a portal can run. The [License](licensing.
 
 * A portal running in your cloud. See [Deploy Your Portal to Your Cloud](installation/README.md).
 * The **Administrator** role on that portal.
+* A portal that accepts unsigned agents. Portals in your cloud can require signed agents; see [Signed agents](#signed-agents).
 * An agent built in the DevKit. To build one, see [Build your first extension](https://github.com/duplocloud/devkit/blob/main/docs/getting-started/build-your-first-extension.md) in the DevKit repository. To build it on its own:
 
   ```bash
@@ -104,15 +105,36 @@ The DevKit's release workflow, `.github/workflows/release.yml`, cuts a GitHub re
 
 ***
 
-## Signing (coming soon)
+## Signed agents
 
-Portals will soon require signed agents by default, and refuse an agent without a valid signature. A signature proves that your company built the zip and that nobody has changed it since. To sign agents, your company will need:
+A portal can require every agent to be signed, and refuse one without a valid signature. A signature proves that your company built the zip and that nobody has changed it since.
 
-* **A namespace** in the [DuploCloud console](https://console.duplocloud.com): a prefix that your agents' manifest ids must start with. By default it's your domain reversed, so a company on `example.com` names its agents `com.example.billing` and so on.
-* **A signing key and its certificate**, created by your team in the console. The console shows the private key once, at creation. Store it as a CI secret.
-* **Signing in CI**, with the DevKit's `.github/actions/extension-sign` action. It writes `agent.zip.sig` next to the zip. See "Signing a build" in the DevKit's [releasing guide](https://github.com/duplocloud/devkit/blob/main/docs/releasing-extensions.md).
+Whether your portal requires signed agents is a setting on its license, **Require signed agents**:
 
-Until signing is enforced, both routes above work with unsigned agents.
+* **Licenses for an environment** (a portal in your cloud) are issued with it **on** unless DuploCloud turns it off.
+* **DevKit and trial licenses** never require signed agents.
+
+Agents from the [Agent Marketplace](marketplace.md) are signed by DuploCloud, so they install either way.
+
+### If your agent is refused
+
+If your portal requires signed agents, uploading or pushing an unsigned build fails with:
+
+```
+Extension signature refused: signature_required. This license requires every extension to be signed.
+```
+
+The portal's **Register** dialog and the DevKit's deploy script can't send a signature yet. Until they can, ask DuploCloud to turn off **Require signed agents** for that portal. Then, in your portal, open the **License** page and click **Refresh** to pick up the change. Otherwise the portal picks it up at its next license check-in, every 6 hours by default.
+
+### How signing works
+
+To sign agents, your company needs:
+
+* **A namespace**: a prefix that your agents' manifest ids must start with. Every company gets one by default, its domain reversed, so a company on `example.com` names its agents `com.example.billing` and so on. Your namespaces are listed in the [DuploCloud console](https://console.duplocloud.com) under **Agents > Signing keys**.
+* **A signing key and its certificate**, created in the console under **Agents > Signing keys > New signing key**. The console shows the private key once, at creation, and DuploCloud never stores it. Store it as a CI secret.
+* **Signing in CI**, with the DevKit's `.github/actions/extension-sign` action. It writes a `.sig` file next to the zip. See "Signing a build" in the DevKit's [releasing guide](https://github.com/duplocloud/devkit/blob/main/docs/releasing-extensions.md).
+
+When a portal receives a signature, it always checks it: the certificate must come from DuploCloud and be unexpired, the publisher must be one the portal trusts, the zip must match what was signed, and the key and build must not be revoked. A signature that fails these checks is refused, even on a portal that doesn't require signing.
 
 ***
 
