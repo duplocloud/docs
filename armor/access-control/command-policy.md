@@ -8,8 +8,7 @@ Command Policies let administrators define, once, which shell commands an agent 
 
 Go to **Administration → Guardrails → Command Policy**. Command Policy used to be a tab under Access Control; old links to it redirect to the new location.
 
-![Command Policy tab](../../.gitbook/assets/command-policy-step-01-definitions.png)
-<!-- screenshot-needed: Command Policy page under Guardrails with the underlined Policies and Mappings tabs and a Not mapped badge on a policy -->
+![Command Policy page under Guardrails showing the Policies and Mappings tabs and a policy with a Not ](../../.gitbook/assets/armor-access-control-command-policy-command-policy-page-under-guardrails-sho.png)
 
 ***
 
