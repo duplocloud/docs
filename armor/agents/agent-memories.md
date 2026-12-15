@@ -32,7 +32,7 @@ Memories are managed from **AI Admin**, not from inside a specific agent's works
 ![](../../.gitbook/assets/agent-memories-step-01-app-switcher.png)
 
 ![](../../.gitbook/assets/agent-memories-step-02-app-switcher-open.png)
-<!-- screenshot-needed: the open app switcher panel, which now opens to the right of the sidebar with the current workspace pinned first and the caret pointing right -->
+![Open app switcher panel to the right of the sidebar, listing AI Admin and AI Workspace with…](../../.gitbook/assets/armor-agents-agent-memories-open-app-switcher-panel-to-the-right-of.png)
 
 In **AI Admin**, go to **Administration → LLM Settings → Memories**.
 
