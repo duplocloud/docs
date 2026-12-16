@@ -6,7 +6,7 @@ description: Ready-made agents built by DuploCloud. Each one has the same set of
 
 These agents are built by DuploCloud and published in the [Agent Marketplace](https://marketplace.duplocloud.com). You activate them from inside your portal or DevKit. For how the Marketplace works, including paid agents, see [Agent Marketplace and Buying Agents](../getting-started/marketplace.md).
 
-The first time you activate an agent, you sign in to the DuploCloud Console and accept the Marketplace terms. Use your Console account, not your portal login. See [Activate and Manage Agents](../armor/extensions.md#agent-marketplace).
+The first time you activate an agent, you sign in to the DuploCloud Console and accept the Marketplace terms. Use your Console account, not your portal login. See [Activate and Manage Agents](../armor/manage-agents.md#agent-marketplace).
 
 | Agent | What it does |
 | --- | --- |
@@ -34,4 +34,4 @@ Every agent has the same five pages (the Infrastructure Agent's docs predate thi
 | **Permissions and Safety** | What the agent can read and change, which actions need approval, and how it behaves for read-only, regular and admin users. |
 | **Troubleshooting and FAQ** | Common problems and how to fix them. |
 
-To manage the agents you've activated, see [Activate and Manage Agents](../armor/extensions.md).
+To manage the agents you've activated, see [Activate and Manage Agents](../armor/manage-agents.md).

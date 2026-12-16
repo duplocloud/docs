@@ -71,8 +71,26 @@ The new group appears in the Groups table with its permission-set count.
 
 ***
 
-## Adding Users to a Group
+## Managing a Group's Users
 
-A group is only a bundle of permission sets — it does not carry a user list of its own. To add a user to a group, go to the **User** tab, and on that user's Add or Edit form, select this group in its **Permission Set Groups** field. See [Users](users.md).
+Click a group's name in the list to open it. The header shows how many permission sets and users it has, and the page has two tabs: **Permission Sets** and **Users**. The **Users** tab lists the group's members with their display name and email.
 
-A user who is a member of an identity-provider-synced group (see [Azure AD & Okta User Sync](azure-ad-okta-user-sync.md)) has that membership managed by the sync job instead, and it will be overwritten on the next sync cycle if changed manually.
+![A group's Users tab](../../.gitbook/assets/groups-v100-step-01-users-tab.png)
+
+### Add users
+
+On the **Users** tab, click **+ Add User**. In the **Add User to Group** dialog, pick one or more users from the **Users** list (type to search by name or email), then click **Add**.
+
+![Add User to Group dialog](../../.gitbook/assets/groups-v100-step-02-add-user.png)
+
+You can also add a user to groups from the user's own page: select the groups in the **Permission Set Groups** field of the user's Add or Edit form. See [Users](users.md).
+
+### Remove a user
+
+On the **Users** tab, open the **⋮** menu on the user's row and choose **Remove**, then confirm. The user loses the access the group's permission sets gave them; their other groups and permission sets are unchanged.
+
+![Remove a user from the group](../../.gitbook/assets/groups-v100-step-03-remove.png)
+
+{% hint style="info" %}
+A group synced from an identity provider (see [Azure AD & Okta User Sync](azure-ad-okta-user-sync.md)) is marked **Managed by IdP**. Its members come from the sync job, so **Add User** and **Remove** aren't offered for it, and it can't be edited or deleted here.
+{% endhint %}

@@ -12,6 +12,8 @@ Because everything is ticket-based, the HelpDesk also serves as a collaboration 
 
 Open the HelpDesk from the **HelpDesk** item in the left navigation sidebar. It expands to two options: **Add Ticket** and **History**.
 
+For a quick question about how DuploCloud works, use **Ask AI** in the lower-right corner of any page instead. It answers from the product documentation without opening a ticket. See [Ask AI](../../getting-started/duplocloud-support-model.md#ask-ai).
+
 ![HelpDesk menu with Add Ticket and History](../../.gitbook/assets/helpdesk-v2-step-01-nav.png)
 
 ---
@@ -32,7 +34,7 @@ The **Recent tickets** panel on the right lists the latest tickets in the worksp
 
 ## History
 
-Click **History** in the sidebar to see the tickets in the current workspace. The list opens on the **Helpdesk** tab, filtered to **Open** tickets and sorted by most recently modified.
+Click **History** in the sidebar to see the tickets in the current workspace. The list opens on the **Helpdesk** tab, filtered to your own **Open** tickets and sorted by most recently modified.
 
 ![History list](../../.gitbook/assets/helpdesk-v2-step-04-history-overview.png)
 
@@ -62,8 +64,13 @@ The **Add** button above the table opens the [Add Ticket](#add-ticket) page.
 
 Use the filters above the table to narrow the list:
 
+- **Created By** — **My tickets** shows the tickets you created, and is selected when the list opens. Pick a person to see their tickets, or **All** for everyone's.
 - **Priority** — show only tickets of one priority.
-- **Status** — **All**, **Open**, **In Progress**, or **Closed**. Each option shows how many tickets it holds.
+- **Status** — **All**, **Open**, **In Progress**, or **Closed**.
+
+Every option shows how many tickets it would return, counted with the other filters already applied. For example, with **My tickets** selected, the **Closed** count is the number of your tickets that are closed.
+
+![Created By filter with My tickets](../../.gitbook/assets/helpdesk-v100-step-01-my-tickets.png)
 
 The **Search** box matches ticket names, titles, models, scopes, creators, and cost.
 
@@ -74,9 +81,36 @@ The **Search** box matches ticket names, titles, models, scopes, creators, and c
 The **⋮** menu at the start of each row offers:
 
 - **Copy Ticket ID** and **Copy Ticket Name** — copy the identifier to the clipboard, to reference the ticket elsewhere
+- **Rename** — change the ticket's title (see [Renaming a ticket](#renaming-a-ticket))
 - **Delete** — permanently remove the ticket, after a confirmation prompt
 
 ![Row actions menu](../../.gitbook/assets/helpdesk-v2-step-06-row-menu.png)
+
+### Changing several tickets at once
+
+Tick the checkbox at the start of each row you want, or the checkbox in the header to select every ticket on the page. The selection is kept when you move between pages; a bar above the table shows how many tickets are selected, with **Clear selection**. Changing a filter, the search or the sort clears the selection.
+
+With tickets selected, open **Actions** next to **Add** and choose **Change status** or **Change priority**.
+
+![Actions menu for selected tickets](../../.gitbook/assets/helpdesk-v100-step-02-bulk-actions.png)
+
+Pick the new value and click **Apply**. When you set the status to **Closed**, also choose a **Resolution**: **Resolved** or **Unresolved**.
+
+![Change status dialog for two tickets](../../.gitbook/assets/helpdesk-v100-step-03-bulk-status.png)
+
+If some tickets couldn't be changed, the dialog lists them with the reason, and they stay selected so you can try again.
+
+### Renaming a ticket
+
+To change a ticket's title, choose **Rename** from the row's **⋮** menu, or click the pencil next to the title at the top of an open ticket.
+
+<div align="left"><figure><img src="../../.gitbook/assets/helpdesk-v100-step-05-rename-pencil.png" alt="Rename pencil next to the ticket title" width="460"><figcaption></figcaption></figure></div>
+
+Enter the new **Title** and click **Save**. The ticket's ID doesn't change.
+
+![Rename ticket dialog](../../.gitbook/assets/helpdesk-v100-step-04-rename.png)
+
+A scheduled or automated ticket can't be renamed while it's waiting to run.
 
 ### Resuming a ticket
 

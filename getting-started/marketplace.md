@@ -6,7 +6,7 @@ description: Browse the Agent Marketplace, tell included agents from paid ones, 
 
 The Agent Marketplace is the catalog of ready-made agents that DuploCloud publishes. You browse it on the web, and you install agents from inside your own portal. Some agents are included with DuploCloud. Others are paid, and your company buys them through the DuploCloud console.
 
-This page covers the public catalog, buying, and billing. To install an agent in your portal, see [Agents](../armor/extensions.md). To build an agent of your own, see [Deploy Your Own Agents](deploy-your-own-agents.md).
+This page covers the public catalog, buying, and billing. To install an agent in your portal, see [Agents](../armor/manage-agents.md). To build an agent of your own, see [Deploy Your Own Agents](deploy-your-own-agents.md).
 
 ***
 
@@ -81,7 +81,7 @@ Enter a card in the secure card field. Cards are the only payment method, and pa
 {% endstep %}
 {% endstepper %}
 
-When the purchase completes, you get a confirmation email and the agent shows as **Owned**. Then install it in your portal. See [Agents](../armor/extensions.md).
+When the purchase completes, you get a confirmation email and the agent shows as **Owned**. Then install it in your portal. See [Agents](../armor/manage-agents.md).
 
 ### What the Activate button means
 
@@ -158,6 +158,6 @@ For refunds, ending a 12-month term early, or extending a trial, contact [sales@
 
 ## Next steps
 
-* [Install an agent in your portal](../armor/extensions.md)
+* [Install an agent in your portal](../armor/manage-agents.md)
 * [Build and deploy your own agent](deploy-your-own-agents.md)
 * [Check your license limits](licensing.md)

@@ -4,6 +4,42 @@ description: New features and changes to DuploCloud, newest first.
 
 # Product Updates
 
+## v1.0.1 — December 11, 2026
+
+---
+
+**1.** `Enhancement` — [**Okta Sign-In with PKCE**](armor/access-control/identity-providers.md#set-up-a-single-sign-on-provider)
+
+Okta sign-in now works with Okta orgs that require PKCE.
+- Sign-in adds a PKCE challenge automatically; there's nothing to configure
+- Fixes sign-in for Okta orgs that turn on "Require PKCE as additional verification"
+- Portals served over plain HTTP still sign in, without PKCE
+
+Changes in: `Backend` `Frontend`
+
+---
+
+**2.** `Feature` — [**Permissions Boundary on AWS IAM Roles**](getting-started/integrating-providers/amazon-web-services-aws.md#set-a-permissions-boundary-on-duploclouds-iam-roles)
+
+Every IAM role the platform creates in AWS can now carry a permissions boundary you supply.
+- Set the boundary policy's ARN once on your AWS provider; a scope can override it
+- Covers the roles for resource groups, network flow logs, EKS clusters and node groups, and cluster add-ons
+- Leave it unset and roles are created exactly as before
+
+Changes in: `Backend`
+
+---
+
+**3.** `Feature` — [**Backend Active/Standby Mode on 1.0**](getting-started/installation/systems-integrator-installation-guide.md#id-2.10-active-and-standby-backends-across-two-clusters)
+
+Active/standby mode, first released in v0.2.25-hotfix.1, is now part of the 1.0 line.
+- v1.0.0 does not include it: if you run it on v0.2.25-hotfix.1, upgrade straight to v1.0.1
+- Same setup as before: `backend.activeStandby.enabled`, `/readyz` health checks, shared MongoDB and file store
+
+Changes in: `Backend` `Helm`
+
+---
+
 ## v1.0.0 — December 2, 2026
 
 ---
@@ -49,17 +85,7 @@ Changes in: `Frontend` `Backend`
 
 ---
 
-**5.** `Feature` — **Contact Us Agent Status**
-
-Agents that are still in a lead-capture stage now show a Contact us link in place of Activate, Purchase, or Install.
-- Applies everywhere the agent appears: card, spotlight, recommended list, agent page, and as another agent's dependency
-- There's no way to reach checkout for these agents
-
-Changes in: `Frontend` `Backend`
-
----
-
-**6.** `Feature` — **Automatic Removal of Unlicensed Agents**
+**5.** `Feature` — **Automatic Removal of Unlicensed Agents**
 
 When an agent entitlement ends, the agent is now removed from the HelpDesk portal automatically.
 - Covers expired, cancelled, payment-failed, and staff-removed entitlements
@@ -68,7 +94,7 @@ Changes in: `Helm` `Backend`
 
 ---
 
-**7.** `Enhancement` — **Extensions Are Now Agents**
+**6.** `Enhancement` — **Extensions Are Now Agents**
 
 "Extension" is now "Agent" across the portal, Agent Studio, and the platform skills.
 - Audit Trail entries show the agent action instead of a generic extension load or delete
@@ -78,17 +104,17 @@ Changes in: `Frontend` `Backend` `Agent`
 
 ---
 
-**8.** `Feature` — **Get Started Page**
+**7.** `Feature` — [**Get Started Page**](getting-started/install-the-devkit.md#what-happens-on-first-run)
 
 Standalone installs now land on a Get Started page.
-- Links to Cloud Setup and to the Terraform and Helm repositories
+- On a DevKit, links to Cloud Setup and to the Terraform and Helm repositories
 - Shown whenever only the default agents are installed
 
 Changes in: `Frontend`
 
 ---
 
-**9.** `Enhancement` — **Simpler Cloud Setup Agent**
+**8.** `Enhancement` — **Simpler Cloud Setup Agent**
 
 The Cloud Setup Agent is back under Settings, and it installs the 1.0.0 chart by default on AWS, Azure, and GCP.
 - The Helm chart version field is now under Advanced, since the default never needs changing
@@ -98,7 +124,7 @@ Changes in: `Frontend` `Agent`
 
 ---
 
-**10.** `Feature` — **Duplo Login**
+**9.** `Feature` — [**Duplo Login**](armor/access-control/identity-providers.md)
 
 The portal now has built-in username and password sign-in, alongside your identity providers.
 - Admins manage login providers, including Okta and Keycloak, from Identity Providers
@@ -108,7 +134,7 @@ Changes in: `Backend` `Frontend`
 
 ---
 
-**11.** `Feature` — **OAuth for MCP Servers**
+**10.** `Feature` — [**OAuth for MCP Servers**](armor/mcp-servers/README.md#require-each-user-to-sign-in-oauth)
 
 MCP servers that use OAuth can now be connected and kept authorized.
 - When a server needs authorization, the ticket shows a Connect prompt
@@ -119,7 +145,7 @@ Changes in: `Backend` `Frontend` `Agent`
 
 ---
 
-**12.** `Feature` — **Ask AI Docs Q&A**
+**11.** `Feature` — [**Ask AI Docs Q&A**](getting-started/duplocloud-support-model.md#ask-ai)
 
 Ask questions about DuploCloud docs from the help desk, with files attached.
 - Answers come from the current product docs only
@@ -129,7 +155,7 @@ Changes in: `Backend` `Frontend` `Agent`
 
 ---
 
-**13.** `Enhancement` — **My Tickets and Ticket Renaming**
+**12.** `Enhancement` — [**My Tickets and Ticket Renaming**](armor/helpdesk/README.md#renaming-a-ticket)
 
 The ticket list has a My tickets view, and tickets can be renamed.
 - My tickets shows the tickets you created
@@ -139,16 +165,16 @@ Changes in: `Backend` `Frontend`
 
 ---
 
-**14.** `Feature` — **Kubernetes Explorer**
+**13.** `Feature` — [**Kubernetes Explorer**](armor/additional-components/resources.md#kubernetes-resources)
 
 A new Kubernetes explorer lets you browse cluster resources in one place.
-- Kubernetes Secret values can be viewed in the Data tab
+- Kubernetes Secret values can be revealed in the details panel's Data section
 
 Changes in: `Frontend` `Backend`
 
 ---
 
-**15.** `Enhancement` — **Clone Permission Sets**
+**14.** `Enhancement` — **Clone Permission Sets**
 
 Permission sets can be cloned as a starting point for a new one.
 
@@ -156,7 +182,7 @@ Changes in: `Frontend`
 
 ---
 
-**16.** `Enhancement` — **Admin Navigation Reorganized**
+**15.** `Enhancement` — **Admin Navigation Reorganized**
 
 The admin left nav has been reorganized again, and is wider so long agent names wrap.
 - Infra Provisioning is now Infrastructure
@@ -165,7 +191,7 @@ Changes in: `Frontend`
 
 ---
 
-**17.** `Feature` — **SSH Toggle per Resource Group**
+**16.** `Feature` — **SSH Toggle per Resource Group**
 
 SSH access to EC2 hosts can now be switched on or off for each resource group.
 
@@ -173,7 +199,7 @@ Changes in: `Backend` `Frontend`
 
 ---
 
-**18.** `Feature` — **Amazon MQ Configuration Revisions**
+**17.** `Feature` — **Amazon MQ Configuration Revisions**
 
 View and edit the configuration revisions of Amazon MQ brokers.
 
@@ -181,7 +207,7 @@ Changes in: `Backend` `Frontend`
 
 ---
 
-**19.** `Enhancement` — **Agent Settings per Project, Workspace, or System**
+**18.** `Enhancement` — **Agent Settings per Project, Workspace, or System**
 
 Guardrail and memory settings can now be set at the project, workspace, or system level.
 
@@ -189,17 +215,17 @@ Changes in: `Backend`
 
 ---
 
-**20.** `Enhancement` — **Audit Trail Filters and Coverage**
+**19.** `Enhancement` — [**Audit Trail Filters and Coverage**](armor/helpdesk/audit-trail.md#search-and-filter-events)
 
 The Audit Trail can now be filtered by HTTP method, and records each request's final status.
 - Optional auditing of read (GET) requests
-- Slack notification threads include the audit request ID, so you can paste it into the Request ID filter
+- Each event's details show its request ID, with a copy button
 
 Changes in: `Backend` `Frontend`
 
 ---
 
-**21.** `Enhancement` — **Sonnet 5.5 as the Default Agent Model**
+**20.** `Enhancement` — **Sonnet 5.5 as the Default Agent Model**
 
 New tickets default to Sonnet 5.5, and ticket titles are generated with the ticket's own model provider.
 
@@ -207,7 +233,7 @@ Changes in: `Agent`
 
 ---
 
-**22.** `Enhancement` — **Network Egress Allow-All Option**
+**21.** `Enhancement` — [**Network Egress Allow-All Option**](armor/access-control/network-egress.md#allow-all-hosts)
 
 A Global-only setting allows all egress while still logging and refusing malformed hosts.
 
@@ -215,7 +241,7 @@ Changes in: `Backend` `Agent`
 
 ---
 
-**23.** `Enhancement` — **Security Hardening: 1.0.0**
+**22.** `Enhancement` — **Security Hardening: 1.0.0**
 
 The release images and the agent runtime are hardened further.
 - No patchable critical vulnerabilities remain in the release images
@@ -226,7 +252,7 @@ Changes in: `Helm` `Backend` `Agent`
 
 ---
 
-**24.** `Enhancement` — **Agent Toolchain Updates**
+**23.** `Enhancement` — **Agent Toolchain Updates**
 
 The agent image now includes git-lfs, Terraform 1.17.1, and the .NET 10 SDK.
 - The extension SDK is published to nuget.org
@@ -235,13 +261,28 @@ Changes in: `Agent` `Backend`
 
 ---
 
-**25.** `Feature` — **OIDC Trusts for Workloads**
+**24.** `Feature` — [**OIDC Trusts for Workloads**](armor/access-control/oidc-trusts.md)
 
 External workloads, such as CI pipelines, can now exchange their own OIDC token for a DuploCloud token, so they don't need long-lived API tokens.
 - Admins set up trusts under Access Control, with conditions on which tokens are accepted
 - Dry-run a trust before relying on it, and review the tokens it has issued
 
 Changes in: `Backend` `Frontend`
+
+---
+
+## v0.2.25-hotfix.1 — December 3, 2026
+
+---
+
+**1.** `Feature` — [**Backend Active/Standby Mode**](getting-started/installation/systems-integrator-installation-guide.md#id-2.10-active-and-standby-backends-across-two-clusters)
+
+The backend can now run as an active/standby pair across two clusters, for disaster recovery.
+- Turn it on with `backend.activeStandby.enabled` in the Helm chart; the standby takes over automatically if the active backend stops
+- Point load balancer health checks at `/readyz`, which only the active backend passes
+- Both clusters need a shared MongoDB and file store; an in-cluster MongoDB can't be used with this mode
+
+Changes in: `Backend` `Helm`
 
 ---
 
@@ -267,9 +308,9 @@ Changes in: `Frontend`
 
 ---
 
-**3.** `Feature` — **Network Egress Controls**
+**3.** `Feature` — [**Network Egress Controls**](armor/access-control/network-egress.md)
 
-Admins can now view and change the agent's network egress settings from System Settings.
+Admins can now view and change the agent's network egress settings from Agent Policies.
 - The egress allowlist can be configured and inspected; it's no longer a fixed list
 - Enforcement is now opt-in, so upgrades don't silently block calls to external APIs or self-hosted tools like Grafana. Deployments that already turned it on keep it on.
 - The Agent Policies → Network Egress page shows whether enforcement is currently active
@@ -289,19 +330,19 @@ Changes in: `Frontend`
 
 ---
 
-**5.** `Feature` — **Share Reports Across Workspaces**
+**5.** `Enhancement` — [**Shared Reports Show Who Shared Them**](armor/additional-components/reports.md#sharing-a-report-with-other-workspaces)
 
-Reports can now be shared to other workspaces, not only within the workspace that created them.
-- Shared reports show who shared them and when
+A report shared from another workspace now shows who shared it and when.
+- The recipient's Reports list shows the sharer and the share date under the report name
 
 Changes in: `Backend` `Frontend`
 
 ---
 
-**6.** `Feature` — **Ticket Multi-Select and Bulk Actions**
+**6.** `Feature` — [**Ticket Multi-Select and Bulk Actions**](armor/helpdesk/README.md#changing-several-tickets-at-once)
 
 Tickets can be selected in bulk from the list page.
-- Bulk delete sits alongside the other bulk actions
+- Change the status or priority of every selected ticket at once
 
 Changes in: `Frontend`
 
@@ -336,7 +377,7 @@ Changes in: `Frontend`
 
 ---
 
-**10.** `Feature` — **Manage PermissionSetGroup Membership**
+**10.** `Feature` — [**Manage PermissionSetGroup Membership**](armor/access-control/user-groups.md#managing-a-groups-users)
 
 Admins can now add users to and remove them from a PermissionSetGroup directly.
 
@@ -385,7 +426,7 @@ Changes in: `Helm`
 
 ---
 
-**15.** `Enhancement` — **Faceted Filter Counts on the Ticket List**
+**15.** `Enhancement` — [**Faceted Filter Counts on the Ticket List**](armor/helpdesk/README.md#filtering-and-searching)
 
 The counts next to each ticket filter now reflect the other filters you've applied, so you can see how many tickets each choice would return.
 
@@ -406,7 +447,7 @@ Changes in: `Backend`
 
 ---
 
-Bug-fix and security release. Admins can now set the allowed SSO proxy redirect URLs from workspace or system settings. That unblocks login for deployments with a proxy in front of their SSO provider. This release also patches the MongoDB images against CVE-2026-111497 (existing data untouched) and restores terminal commands that rely on `script`.
+Bug-fix and security release. Admins can now set the allowed SSO proxy redirect URLs from workspace or system settings ([how](armor/settings.md#allowed-sign-in-proxies-sso-proxy-label)). That unblocks login for deployments with a proxy in front of their SSO provider. This release also patches the MongoDB images against CVE-2026-111497 (existing data untouched) and restores terminal commands that rely on `script`.
 
 ---
 
@@ -513,7 +554,7 @@ Changes in: `Frontend`
 
 ---
 
-**5.** `Enhancement` — **Permission Set Group Membership Management**
+**5.** `Enhancement` — [**Permission Set Group Membership Management**](armor/access-control/user-groups.md#managing-a-groups-users)
 
 Users can be added to and removed from a permission set group directly on the group's Users tab, and in integrated mode users can be mapped to a permission set from the user form.
 
@@ -1387,7 +1428,7 @@ Changes in: `Agent`
 
 ---
 
-**1.** `Feature` — **Cross-Workspace Report Sharing**
+**1.** `Feature` — [**Cross-Workspace Report Sharing**](armor/additional-components/reports.md#sharing-a-report-with-other-workspaces)
 
 Share AI reports with other workspaces directly from the report menu.
 - Reports can be shared with one or more workspaces via a multi-select dialog; shared reports appear in recipient workspaces with a clear indicator

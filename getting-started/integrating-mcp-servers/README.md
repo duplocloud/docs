@@ -10,6 +10,6 @@ Once an MCP server is registered, it is attached to a provider scope alongside c
 
 This integration is designed to extend the agent's capabilities beyond infrastructure management. With connected MCP servers, the agent can query error logs, inspect monitors, triage incidents, browse repositories, and take action across platforms — all through natural language, from within a single interface.
 
-DuploCloud supports **API key and token-based authentication** for MCP servers via HTTP headers configured in the provider scope's Resource Map, and **OAuth** for MCP servers that require it. When an OAuth server needs authorization, the ticket shows a **Connect** prompt; expired tokens are refreshed without ending the agent's turn, and OAuth settings can be overridden per server.
+DuploCloud supports **API key and token-based authentication** for MCP servers via HTTP headers configured in the provider scope's Resource Map, and **OAuth** for MCP servers that require it ([how to set it up](../../armor/mcp-servers/README.md#require-each-user-to-sign-in-oauth)). When an OAuth server needs authorization, the ticket shows a **Connect** prompt; expired tokens are refreshed without ending the agent's turn, and OAuth settings can be overridden per server.
 
 Providers already modelled in the platform include observability tools like Datadog, New Relic, and Sentry, incident management platforms like PagerDuty and Incident.io, and source control providers like GitHub and GitLab — making DuploCloud's AI agent a central hub for cross-platform infrastructure intelligence.

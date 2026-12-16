@@ -54,63 +54,58 @@ Click the **S3 Bucket** tab to view object storage buckets. The table shows each
 
 ## Kubernetes Resources
 
-Selecting **Kubernetes** under Resources opens the Kubernetes resource browser. The tab bar at the top lets you switch between resource types: Pods, Deployments, DaemonSets, StatefulSets, Jobs, CronJobs, Services, and more.
+Selecting **Kubernetes** under Resources opens the Kubernetes explorer for a cluster in the current workspace. If the workspace has no Kubernetes scope yet, the page says so and, if you can manage providers, links to **Manage Kubernetes providers**.
 
-### Pods
+### Overview
 
-The default Kubernetes view shows **Pods** — the basic unit of deployment in Kubernetes. The table displays each pod's name, containers, restart count, controlling resource, node, QoS class, status, and age.
+The explorer opens on the cluster **Overview**:
 
-![Kubernetes Pods overview](../../.gitbook/assets/resources-step-07-k8s-pods.png)
+* **Kubernetes** version, **Nodes** ready, **Pods** ready, **Restarts** and **Warnings** in the last hour.
+* **Capacity** — CPU and memory requested and pod slots used, and the nodes grouped by instance type. These are the requests the scheduler has promised to pods, not live usage.
+* **Needs attention** — pods that aren't ready, with their reason and restart count.
+* **Recent warnings** — the latest warning events.
 
----
+![Kubernetes explorer Overview](../../.gitbook/assets/resources-v100-step-01-k8s-overview.png)
 
-### Switching Scope and Namespace
+### Choosing a cluster
 
-The Kubernetes resource view provides two selectors in the page header:
+Pick the cluster from the **Scope** list at the top of the explorer. It lists the workspace's Kubernetes scopes.
 
-- **Scope** — selects the Kubernetes cluster or environment to inspect
-- **Namespace** — filters resources to a specific Kubernetes namespace within that scope
+### Browsing resources
 
-#### Changing the Scope
+The sidebar groups resource types:
 
-Click the **Scope** badge in the header to open the scope dropdown, which lists all Kubernetes clusters you have access to.
+* **Cluster** — Overview, Nodes, Namespaces
+* **Workloads** — Pods, Deployments, StatefulSets, DaemonSets, ReplicaSets, Jobs, CronJobs
+* **Config** — ConfigMaps, Secrets, Resource quotas, Limit ranges, HPA, Disruption budgets, Service accounts
+* **Network** — Services, Endpoints, Ingresses, Network policies
+* **Storage**, **Access control** and **Observe** (events)
 
-![K8s scope selector](../../.gitbook/assets/resources-step-08-k8s-scope-selector.png)
+Click **«** at the top of the sidebar to collapse it.
 
-![K8s scope dropdown](../../.gitbook/assets/resources-step-09-k8s-scope-open.png)
+Each list has a **Namespace** filter, a **Search** box, and quick filters for that type, each with its count; for Pods these are **Ready**, **Not ready** and **Completed**. Click the arrow on a pod row to see its containers and images.
 
-Select the desired scope. The resource list updates immediately to show resources in the selected cluster.
+![Pods list with a row expanded](../../.gitbook/assets/resources-v100-step-02-k8s-pods.png)
 
-![Scope selected](../../.gitbook/assets/resources-step-09b-k8s-scope-selected.png)
+The list refreshes every 30 seconds while **Auto-refresh** is ticked. **Refresh** reloads it now.
 
-#### Changing the Namespace
+### Details panel
 
-Click the **Namespace** badge next to the scope to open the namespace dropdown, which lists all namespaces available within the current scope.
+Click a resource's name to open its details panel, with **Overview**, **Events** and **YAML** tabs. The YAML is read-only.
 
-![K8s namespace selector](../../.gitbook/assets/resources-step-10-k8s-namespace-selector.png)
+#### Secret values
 
-![K8s namespace dropdown](../../.gitbook/assets/resources-step-11-k8s-namespace-open.png)
+For a Secret, the **Overview** tab has a **Data** section listing each key. Values are hidden and show only their size. Click **Reveal** to see a value, which is decoded in your browser only, then **Copy** to copy it or **Hide** to mask it again. The **YAML** tab hides the values too, unless you've revealed them.
 
-Select a namespace to filter the displayed resources.
+![Secret details with hidden values](../../.gitbook/assets/resources-v100-step-03-k8s-secret.png)
 
----
+### Actions and kubectl
 
-### Kubectl Access
+The **⋮** menu on a row, or in the details panel, offers the actions for that type, for example logs, a shell, describe, scale, restart, cordon or delete. Actions that use kubectl open a tab at the bottom of the page with the command typed in; it runs only when you press **Enter**.
 
-The **Kubectl** button in the page header opens a dropdown with two options: a browser-based terminal with `kubectl` access to the selected cluster, scoped to the current namespace, or a short-lived kubeconfig file to download for use with your own local `kubectl`.
+In the header:
 
----
+* **kubectl** opens a terminal tab with `kubectl` access to the cluster.
+* The download button saves a short-lived kubeconfig file for your own `kubectl`.
 
-### Deployments
-
-Click the **Deployments** tab to view Kubernetes Deployments. The table shows each deployment's name, pod count, replica count, status, and age.
-
-![Kubernetes Deployments](../../.gitbook/assets/resources-step-12-k8s-deployments.png)
-
----
-
-### Services
-
-Click the **Services** tab to view Kubernetes Services. The table shows each service's name, type, cluster IP, ports, external IP, status, and age.
-
-![Kubernetes Services](../../.gitbook/assets/resources-step-13-k8s-services.png)
+Read-only users can browse but don't get actions that change the cluster.

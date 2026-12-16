@@ -187,7 +187,7 @@ Yes. DuploCloud always runs in your environment, never as a shared service:
 
 The portal ships as a Helm chart. You upgrade with `helm upgrade`, and you choose when — nothing is applied to your environment without you. Portals deployed with Cloud Setup can be checked for drift with **Check for changes**. Release notes for every version are in [Product Updates](product-updates.md).
 
-Agents update on their own schedule: an administrator updates a Marketplace agent from **Administration → Marketplace**, and a new version loads in the background without restarting the portal. See [Activate and Manage Agents](armor/extensions.md).
+Agents update on their own schedule: an administrator updates a Marketplace agent from **Administration → Marketplace**, and a new version loads in the background without restarting the portal. See [Activate and Manage Agents](armor/manage-agents.md).
 
 </details>
 
@@ -315,7 +315,7 @@ See [Marketplace Agents](marketplace-agents/README.md) for the full list and [Ag
 
 Yes. Describe what the agent should do in plain English, then build it with Agent Studio in your portal, or in the DevKit with Claude Code. [Build Your Own Agent](getting-started/build-your-own-agent/README.md) has worked examples for AWS, Azure, GCP, Kubernetes, Git and other tools.
 
-A build produces one file, `extension.zip`. You can upload it in the portal, push it from the DevKit or CI, or install it from GitHub releases. See [Deploy Your Own Agents](getting-started/deploy-your-own-agents.md). Your agents stay private to your company.
+A build produces one file, `agent.zip`. You can upload it in the portal, or push it from the DevKit or CI. See [Deploy Your Own Agents](getting-started/deploy-your-own-agents.md). Your agents stay private to your company.
 
 </details>
 

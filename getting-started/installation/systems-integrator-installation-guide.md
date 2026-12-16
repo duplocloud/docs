@@ -152,6 +152,8 @@ Pods need outbound access to:
 * The chosen LLM provider's API endpoints
 * The identity provider
 
+Which hosts the agents themselves can reach while working on a ticket is a separate setting, managed in the UI. See [Network Egress](../../armor/access-control/network-egress.md).
+
 Air-gapped deployment is not validated by this guide. Contact DuploCloud if you need to mirror images into a private registry.
 
 ### 1.11 Agent container privileges
@@ -497,6 +499,30 @@ clickhouse:
 ```
 
 ***
+
+### 2.10 Active and standby backends across two clusters
+
+From chart v0.2.25-hotfix.1, and on the 1.0 line from v1.0.1 (v1.0.0 does not include it), the backend can run as an active/standby pair for disaster recovery. You install the chart in two clusters that share one database and one file store. Exactly one backend serves at a time. The other only answers health checks, and takes over automatically when the active one stops, or about 30 seconds after it disappears. This is for recovery, not for scaling.
+
+Set `backend.activeStandby.enabled: true` in **both** installs, along with:
+
+* **A MongoDB both clusters can reach.** Set `mongodb.enabled: false` and `mongodb.selfHosted.enabled: false`, and give the shared database in `secrets.mongoDbConnectionString`. An in-cluster MongoDB belongs to one cluster, so the chart refuses to render if one is enabled.
+* **The same file store, chart version, secrets and public address** in both installs. The file store must be one that both clusters can mount.
+
+Put your own load balancer in front of both clusters (the chart doesn't create it), and point its health check at `https://<cluster address>/v1/aistudio/readyz`. Only the active backend answers 200 there; a standby answers 503. Don't use plain `/readyz`, which reaches the frontend and reports both clusters healthy.
+
+{% hint style="warning" %}
+**Operating the pair**
+
+* **Upgrade the standby cluster first, then the active one.** While the active backend restarts, either standby can take over, and if it's still on the old version, the old version becomes active.
+* **Check `/v1/aistudio/readyz` after every upgrade.** `helm upgrade --wait` can return before the new backend is serving.
+* **Don't enable `backend.podDisruptionBudget` with more than one backend pod.** Only the active pod is ready, so a node drain waits on it forever.
+* An upgrade makes the portal unavailable for one backend start.
+{% endhint %}
+
+Running more than one backend pod in a single install (`backend.replicaCount` above 1, or `backend.hpa.enabled`) turns on the same lease automatically, even without the flag: the extra pods are standbys, not extra capacity.
+
+To move the active role to the standby on purpose, or for the full list of what changes in each mode, see the chart's README (`helm show readme`), section *Backend active/standby across two clusters*.
 
 ## 3. Install and configure
 
