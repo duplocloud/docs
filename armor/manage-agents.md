@@ -47,7 +47,7 @@ Click an agent to open its details. Across the top are its **Version** and relea
 
 * **About**: what the agent does, and its main capabilities
 * **Version history**: pick any published version to read its release date, description and changelog. Choosing a version here only shows its notes. **Activate** always installs the version shown at the top.
-* **Where it lives in your nav**: the place the agent takes in the left nav, with **Change** to move it. See [Choosing where an agent appears](#choosing-where-an-agent-appears).
+* **Where it lives in your nav**: the place the agent takes in the left nav, with **Change** to move it. The **Left nav** value shows the place (a section, or **Top level**), and the line under it names the app, for example **in AI Workspace** or **in AI Admin**, followed by the position. See [Choosing where an agent appears](#choosing-where-an-agent-appears).
 * **Details**: the publisher, the installed version, the price and access, the **Manifest ID** and the **Agent ID**
 * **Resources**: links to the agent's documentation, a demo, and its source repository, when the agent has them
 
@@ -71,7 +71,7 @@ The picker shows your current left nav with the agent highlighted in its recomme
 
 ![Choose where the agent lives](../.gitbook/assets/manage-agents-step-05-nav-placement.png)
 
-Click **Save**. Your choice is kept through upgrades. An agent that adds admin pages has a separate place in the **AI Admin** nav, which you choose the same way.
+Click **Save**. Your choice is kept through upgrades. An agent that adds admin pages has a separate place in the **AI Admin** nav (the Marketplace shows it as, for example, "in AI Admin"), which you choose the same way.
 
 ### Activating an agent from the Marketplace
 

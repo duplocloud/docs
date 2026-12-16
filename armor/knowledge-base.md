@@ -19,7 +19,7 @@ Agents can then answer from your runbooks, policies, and internal procedures ins
 
 The Agent never receives the Provider's API key. When a knowledge base is provisioned, the platform mints a **read-only token for that one collection** and stores it on the knowledge base's Scope. Only that token reaches the Agent, and only for knowledge bases attached to the Ticket.
 
-Administrators manage Providers, embedding models, and knowledge bases under **Administration** → **Knowledge Base**. Workspace users see the knowledge bases their Workspace can search under **AI DevOps** > **KB**.
+Administrators manage Providers, embedding models, and knowledge bases under **Administration** → **Knowledge Base**. Workspace users see the knowledge bases their Workspace can search under **AI Workspace** > **KB**.
 
 ## Before you start
 
@@ -128,11 +128,11 @@ Each document is split into chunks, embedded with the knowledge base's model, an
 
 <figure><img src="../.gitbook/assets/kb-document-ready.png" alt="The Documents tab showing an ingested document with Ready status"><figcaption><p>An ingested document showing Ready status</p></figcaption></figure>
 
-Users in the owner Workspace can also upload and delete documents from **AI DevOps** > **KB** without opening AI Admin.
+Users in the owner Workspace can also upload and delete documents from **AI Workspace** > **KB** without opening AI Admin.
 
 ## Finding a Workspace's knowledge bases
 
-In **AI DevOps**, select **KB** to see every knowledge base the current Workspace can search. Use **Owned by this workspace** and **Shared with this workspace** to filter the list.
+In **AI Workspace**, select **KB** to see every knowledge base the current Workspace can search. Use **Owned by this workspace** and **Shared with this workspace** to filter the list.
 
 <figure><img src="../.gitbook/assets/kb-workspace-list.png" alt="The KB page in AI DevOps listing a Ready knowledge base"><figcaption><p>The knowledge bases a Workspace can search</p></figcaption></figure>
 
@@ -142,7 +142,7 @@ Once a knowledge base is Ready, its read-only Scope `kb-<name>-readonly` is avai
 
 To give an Agent access to a knowledge base, complete the following steps:
 
-1. In **AI DevOps**, open **HelpDesk** and add a Ticket.
+1. In **AI Workspace**, open **HelpDesk** and add a Ticket.
 2. Click **Select Scopes**.
 3. Select the `kb-<name>-readonly` Scope for the knowledge base you want the Agent to search.
 

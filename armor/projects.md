@@ -44,7 +44,7 @@ Projects in AI DevOps help you organize multi-stage engineering work. Each proje
 
 ### Step 1 — Navigate to Projects
 
-In the left sidebar, click **Projects** under the **AI DevOps** section.
+In the left sidebar, click **Projects** under the **AI Workspace** section.
 
 ![Projects list](../.gitbook/assets/projects-step-01-projects-list.png)
 
@@ -130,7 +130,7 @@ Use **Generate Summary** to get a plain-language status update from the AI acros
 
 The right sidebar contains:
 
-* **Add relevant context for your project** — upload documents, code, and other files for AI DevOps to reference in project chats.
+* **Add relevant context for your project** — upload documents, code, and other files for AI Workspace to reference in project chats.
 * **Details** — creator, scopes, total cost, priority, last modified date, start date, and target date.
 * **Reports** and **Secrets** — click **View** to see the reports and secrets attached to the project.
 * **Source Control** — click **+ Add** to connect a repository by selecting a **Scope**, **Organization**, **Repository**, **Branch**, and **Folder Path**.
