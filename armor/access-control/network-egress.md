@@ -6,7 +6,7 @@ description: Choose which external hosts agents can reach when they run commands
 
 Network Egress controls which external hosts an agent can connect to when it runs a command or fetches a URL. When enforcement is on, an agent can reach only the domains on the allowed list, plus a few hosts it always needs. Anything on the denied list is blocked.
 
-Go to **Administration → LLM Settings → Agent Policies**, then open the **Network Egress** tab.
+Go to **Administration → Guardrails → Network Egress**.
 
 ![Network Egress tab at Global scope](../../.gitbook/assets/network-egress-step-01-global.png)
 
