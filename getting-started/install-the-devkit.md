@@ -55,6 +55,17 @@ You clone the repository and run its start script. The commands are in [Install 
 
    **Skip for now** hides the page for the rest of this browser tab's session. **Don't show this again** hides it in this browser for good.
 
+### The "Deploy to your own cloud" banner
+
+While you use the local DevKit, a banner under the top header on every page tells you the platform can also run in your own AWS, Azure or GCP account. It opens with **You're on the local devkit.** and links to the installation guide with **Read the docs here**.
+
+- **Admins** see an **Open Cloud Setup** button that opens the Cloud Setup agent. The button appears once the Cloud Setup agent is loaded.
+- **Members** see a note that an admin sets it up with the Cloud Setup agent.
+- Click **×** to hide the banner for the current browser session. Click **Don't show again** to hide it in this browser.
+- The banner doesn't appear on the Get your first agent page or on the Cloud Setup page.
+
+![Add Ticket page in the local DevKit with the Deploy to your own cloud banner and Open Cloud Setup bu](../.gitbook/assets/getting-started-install-the-devkit-add-ticket-page-in-the-local-devkit-with.png)
+
 {% hint style="warning" %}
 DuploCloud issues **one license per email address**. The DevKit reuses or recovers the license it already has, so you shouldn't need another. If you already hold a license token, pass it with `--license <jwt>` to skip the trial request.
 {% endhint %}
