@@ -97,6 +97,32 @@ Some agents have a setup page, for example to add the connections they need. Whe
 
 You can come back to it at any time. Setup pages are listed under **Agent Setup** in the **AI Admin** nav, and the agent's details in the Marketplace show the same setup button once it's active.
 
+### Choosing which workspaces an agent is available in
+
+Each agent is available in **all workspaces** (including ones created later), in a **fixed list** of workspaces, or in **none**. Only administrators can change this. An agent that isn't available in a workspace doesn't show in that workspace's menu, and its pages, tickets and skills can't be used there. A request to it from that workspace is refused with the error `agent_not_enabled_in_workspace`.
+
+When you activate an agent, the **Activate** window has an **Available in** choice:
+
+* **All workspaces, including new ones**: the agent's pages show in every workspace, including ones created later. This is the default.
+* **Only these workspaces**: tick the workspaces that get it, or use **Select all**. Workspaces created later don't get the agent; you add them by hand. If you tick none, the agent shows in no workspace until you add it to one.
+
+<!-- screenshot-needed: the Activate window showing the "Available in" choice with "Only these workspaces" selected and the workspace checkboxes -->
+
+To change it later, open an activated agent's details. The **Available in workspaces** card has **Change** (it reads **Choose workspaces** if none is chosen yet), and **Show workspaces** lists where the agent is available. **Change** opens an **Available in workspaces** window with the same choices. Moving an agent from all workspaces to a fixed list asks you to confirm, because workspaces created later won't get it. Removing an agent from a workspace also asks you to confirm.
+
+<!-- screenshot-needed: an activated agent's details page showing the "Available in workspaces" card -->
+
+Agents that other agents depend on are handled for you:
+
+* Adding an agent to a workspace also adds the agents it requires. The confirmation message names any that were added.
+* You can't remove an agent from a workspace while another agent there needs it. If the agent is only an optional dependency, you're asked to confirm first.
+
+Agents that only add pages to the **AI Admin** nav show **AI Admin agent: not assigned per workspace.** They aren't assigned to workspaces.
+
+{% hint style="info" %}
+Existing agents stay available in all workspaces, so nothing changes until you narrow one. Agents built in Agent Studio for the first time are available only in the workspace they were built in. Updating, rolling back, disabling or enabling an agent keeps its workspace choice. Deleting an agent removes it.
+{% endhint %}
+
 ### Updating and rolling back
 
 When a newer version of an active agent is published, its details show **Update to** that version.
