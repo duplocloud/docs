@@ -173,7 +173,7 @@ The agent is hot-loaded without a restart. Agents registered this way show **Not
 
 The dialog also asks where a new agent goes: **All workspaces, including new ones** (the default) or **Only these workspaces**. If saving the workspace choice fails, a warning tells you the agent is in all workspaces; use **Change** on the agent to fix it. A newer version of an agent that is already installed keeps its workspaces. **Register** stays disabled until the agent list has loaded.
 
-<!-- screenshot-needed: the Register agent dialog showing the workspace choice -->
+![Register agent dialog with the Available in choice All workspaces, including new ones, or Only…](../.gitbook/assets/armor-manage-agents-register-agent-dialog-with-the-available.png)
 
 See [Choosing which workspaces an agent is available in](#choosing-which-workspaces-an-agent-is-available-in).
 
