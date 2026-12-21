@@ -108,9 +108,23 @@ When you activate an agent, the **Activate** window has an **Available in** choi
 
 <!-- screenshot-needed: the Activate window showing the "Available in" choice with "Only these workspaces" selected and the workspace checkboxes -->
 
-To change it later, open an activated agent's details. The **Available in workspaces** card has **Change** (it reads **Choose workspaces** if none is chosen yet), and **Show workspaces** lists where the agent is available. **Change** opens an **Available in workspaces** window with the same choices. Moving an agent from all workspaces to a fixed list asks you to confirm, because workspaces created later won't get it. Removing an agent from a workspace also asks you to confirm.
+In the Activate window, the current workspace is ticked by default, and a warning shows if you tick none.
+
+To change it later, open an activated agent's details. The **Available in workspaces** card summarizes the choice: all workspaces, a count of workspaces, or a **Not added to any workspace** warning. **Show workspaces** lists the workspace names, and **Change** (it reads **Choose workspaces** if none is chosen yet) opens an **Available in workspaces** window with the same choices. Each workspace's description shows under its name. Moving an agent from all workspaces to a fixed list asks you to confirm, because workspaces created later won't get it. Removing an agent from a workspace also asks you to confirm.
 
 <!-- screenshot-needed: an activated agent's details page showing the "Available in workspaces" card -->
+
+You can also change it from these places:
+
+* **Activated Agents** table: a **Workspaces** column shows where each agent is available. The row menu has a **Workspaces** item that opens the same **Change** window. This works for agents that aren't from the Marketplace too, such as registered or Agent Studio agents.
+* An agent's own page: for agents that aren't from the Marketplace, the page has an **Available in workspaces** section with a summary, the workspace names and **Change**. The header menu has **Change workspaces**. An agent that only adds **AI Admin** pages shows a short note instead.
+* A workspace's page: open the workspace and use its **Agents** tab to add or remove agents. **Add** is disabled, with the reason shown, when there is nothing to add. The form for adding a workspace also has a checklist of agents, each with a one-line description. System workspaces don't show the **Agents** tab or the checklist.
+
+<!-- screenshot-needed: a workspace's Agents tab listing agents with the Add button -->
+
+In Agent Studio, if **Open** is blocked because the agent isn't in the current workspace, a note says so. AI Admin users also get a **Manage workspaces** link to the agent's page.
+
+After you disable, enable or delete an agent, or change its workspaces, the left menu updates right away. If you open a link to an agent that isn't available in the current workspace, you land on the workspace home with a warning.
 
 Agents that other agents depend on are handled for you:
 
@@ -156,6 +170,12 @@ If you have a built agent that isn't in the catalog, click **Register**. The **R
 ![Register agent](../.gitbook/assets/manage-agents-step-07-register-modal.png)
 
 The agent is hot-loaded without a restart. Agents registered this way show **Not tracked** under Source Control, since there's no repository behind them.
+
+The dialog also asks where a new agent goes: **All workspaces, including new ones** (the default) or **Only these workspaces**. If saving the workspace choice fails, a warning tells you the agent is in all workspaces; use **Change** on the agent to fix it. A newer version of an agent that is already installed keeps its workspaces. **Register** stays disabled until the agent list has loaded.
+
+<!-- screenshot-needed: the Register agent dialog showing the workspace choice -->
+
+See [Choosing which workspaces an agent is available in](#choosing-which-workspaces-an-agent-is-available-in).
 
 ***
 
