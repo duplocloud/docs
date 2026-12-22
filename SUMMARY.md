@@ -104,6 +104,11 @@
       * [Step 6: Add Databases](aws-extension/aws-extension/quick-start/provision-new/step-6-databases.md)
     * [AWS Use Cases](aws-extension/aws-extension/use-cases.md)
     * [AWS Services](aws-extension/aws-extension/services.md)
+* [Terraform Agent](marketplace-agents/terraform-agent/README.md)
+  * [Set Up](marketplace-agents/terraform-agent/set-up.md)
+  * [Use](marketplace-agents/terraform-agent/use.md)
+  * [Permissions and Safety](marketplace-agents/terraform-agent/permissions-and-safety.md)
+  * [Troubleshooting and FAQ](marketplace-agents/terraform-agent/troubleshooting.md)
 
 ## Deploy to Your Cloud
 
