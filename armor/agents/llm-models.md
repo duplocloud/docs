@@ -14,7 +14,9 @@ An **Agent SDK** is a connection to a deployed agent runtime: a Name, Descriptio
 
 ![Agent SDKs tab](../../.gitbook/assets/llm-models-step-02-agent-sdks-tab.png)
 
-Click **Add Agent SDK** to register another one. Besides the Name, Description, Endpoint, and Path, the form has an optional **Metadata** section of key/value pairs. It starts with `STREAMING_ENABLED` set to `true`, which makes the agent stream its responses; set it to `false` for an agent that answers in a single request/response.
+Click **Add Agent SDK** to register another one. Besides the Name, Description, Endpoint, and Path, the form has an optional **Metadata** section of key/value pairs. It starts with `STREAMING_ENABLED` set to `true`, which makes the agent stream its responses.
+
+Streaming is the default: an Agent SDK is treated as non-streaming only when `STREAMING_ENABLED` is `false`. If your agent answers in a single request/response with plain JSON, set the key to `false`. Removing the key or leaving it empty keeps streaming on.
 
 ![Add Agent SDK form](../../.gitbook/assets/llm-models-step-03-add-sdk-empty.png)
 
