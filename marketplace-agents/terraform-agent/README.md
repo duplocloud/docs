@@ -1,11 +1,11 @@
 ---
-description: Run your existing Terraform from DuploCloud. Plan, apply and change it with AI, and open pull requests.
+description: Run your existing Terraform with AI. Plan, apply and open pull requests.
 icon: robot
 ---
 
 # Terraform Agent
 
-Connect a Terraform repository and the AWS account it deploys to. The Terraform Agent reads your code and state, finds each environment you've deployed, and lists them with their resources. For any state, it runs a plan and shows the diff, applies or destroys when you click, and makes code changes you describe in plain language. You then push the change or open a pull request for review.
+Connect a Terraform repository and your AWS account. The Terraform Agent reads your code and its S3 state, finds each environment you've deployed, and lists them with their resources. For any state, it runs a plan and shows the diff, and applies or destroys only when you ask. Describe a change in plain language and it edits the code and plans it. When you're happy, push it to a branch or have it open a pull request for you to merge.
 
 {% hint style="warning" %}
 The Terraform Agent runs `terraform apply` and `terraform destroy` against your real infrastructure, and pushes commits to your repository. Nothing is applied, destroyed or pushed until someone clicks the button for it or confirms in chat. See [Permissions and Safety](permissions-and-safety.md).
