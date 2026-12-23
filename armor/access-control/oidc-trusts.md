@@ -116,6 +116,7 @@ A trust with no conditions can't issue tokens. Edit it to add one.
 
 Copy the step from the trust's **Pipeline setup** tab. For GitHub Actions it looks like this:
 
+{% code overflow="wrap" %}
 ```yaml
 permissions:
   id-token: write
@@ -129,6 +130,7 @@ steps:
       echo "::add-mask::$HD"
       echo "HELPDESK_TOKEN=$HD" >> "$GITHUB_ENV"
 ```
+{% endcode %}
 
 The step:
 

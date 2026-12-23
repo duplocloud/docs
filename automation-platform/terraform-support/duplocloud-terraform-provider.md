@@ -16,7 +16,7 @@ If you have custom scripts or methods, the next sections cover requirements to s
 
 DuploCloud engineers can help you configure your pipelines to execute your Terraform scripts. Often  times, it is simply a matter of running our wrapper scripts within a pipeline and inputting the workspace, module, and executable commands. The sections below describe specific steps to implement Terraform using CI/CD pipelines using these supported platforms:
 
-<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td>GitHub Actions</td><td></td><td></td><td><a href="../introduction-to-ci-cd/github-actions/execute-terraform.md">execute-terraform.md</a></td></tr><tr><td>GitLab CI <br>(coming soon)</td><td></td><td></td><td></td></tr><tr><td> Bitbucket Pipes <br>(coming soon)</td><td></td><td></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th></th></tr></thead><tbody><tr><td><a href="../introduction-to-ci-cd/github-actions/execute-terraform.md">GitHub Actions</a></td><td></td><td></td></tr><tr><td>GitLab CI <br>(coming soon)</td><td></td><td></td></tr><tr><td> Bitbucket Pipes <br>(coming soon)</td><td></td><td></td></tr></tbody></table>
 
 ## Terraform Provider
 
@@ -43,6 +43,7 @@ provider "duplocloud" {}
 
 The DuploCloud provider has a [data resource for JIT admin access to AWS](https://registry.terraform.io/providers/duplocloud/duplocloud/latest/docs/data-sources/admin_aws_credentials). This is used to inject credentials into the [Terraform AWS Provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs).  This ensures the AWS credentials you are using are never stored locally and is always in scope of the correct AWS account with a dedicated admin role.&#x20;
 
+{% code overflow="wrap" %}
 ```hcl
 data "duplocloud_admin_aws_credentials" "current" {}
 
@@ -63,6 +64,7 @@ provider "aws" {
   }
 }
 ```
+{% endcode %}
 
 The `duplo-project`  tag can be [enabled as a cost allocation tag](../overview/use-cases/cost-management/cost-allocation-tags.md) and used to filter costs by tenant. Resources created by the DuploCloud Terraform provider will automatically have this tag. Resources created outside of DuploCloud using the AWS Terraform provider need it to be added explicitly. The AWS provider's [`default_tags` parameter will add this tag to all resources it manages](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#default_tags-1) (so you don't have to remember to set it on each one).
 
@@ -78,9 +80,11 @@ provider "aws" {
 {% hint style="info" %}
 Generate the local AWS config with [duploctl](https://cli.duplocloud.com/Jit/#duplo_resource.jit.DuploJit.update_kubeconfig)
 
+{% code overflow="wrap" %}
 ```sh
 duploctl jit update_aws_config myportal --interactive --admin
 ```
+{% endcode %}
 
 Then use this profile by setting
 
@@ -93,6 +97,7 @@ AWS_PROFILE=myportal
 
 The DuploCloud provider has a [data resource for JIT admin access to Kubernetes](https://registry.terraform.io/providers/duplocloud/duplocloud/latest/docs/data-sources/eks_credentials). This is used to inject credentials into the [Terraform Kubernetes Provider](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs), the [Terraform Helm Provider](https://registry.terraform.io/providers/hashicorp/helm/latest/docs), or any other Kubernetes based provider. This ensures the Kubernetes credentials you are using are never stored locally and always in scope of the correct Kubernetes cluster with a dedicated admin role.
 
+{% code overflow="wrap" %}
 ```hcl
 data "duplocloud_eks_credentials" "current" {
   plan_id = local.infra_name
@@ -104,6 +109,7 @@ provider "kubernetes" {
   token                  = data.duplocloud_eks_credentials.current.token
 }
 ```
+{% endcode %}
 
 {% hint style="info" %}
 Use [duplocloud\_gke\_credentials](https://registry.terraform.io/providers/duplocloud/duplocloud/latest/docs/data-sources/gke_credentials) when you are on GKE. For Azure AKS, simply use [duplocloud\_eks\_credentials](https://registry.terraform.io/providers/duplocloud/duplocloud/latest/docs/data-sources/eks_credentials).
@@ -119,9 +125,11 @@ provider "kubernetes" {}
 {% hint style="info" %}
 Generate the local KUBECONFIG with [duploctl](https://cli.duplocloud.com/Jit/#duplo_resource.jit.DuploJit.update_kubeconfig) and use this context
 
+{% code overflow="wrap" %}
 ```sh
 duploctl jit update_kubeconfig --plan myinfra --interactive --admin
 ```
+{% endcode %}
 {% endhint %}
 
 ## Terraform Backends
@@ -148,6 +156,7 @@ Within your Terraform configuration, you can use an S3 Bucket `backend`, as show
 
 Using the following code, discover and inject the S3 Bucket into the managed state `backend` by running a [Terraform Init](https://developer.hashicorp.com/terraform/cli/commands/init).&#x20;
 
+{% code overflow="wrap" %}
 ```sh
 export AWS_ACCOUNT_ID="$(aws sts get-caller-identity --query "Account" --output text)"
 export DUPLO_TF_BUCKET="duplo-tfstate-$AWS_ACCOUNT_ID"
@@ -156,6 +165,7 @@ terraform init \
   -backend-config=region=$AWS_DEFAULT_REGION \
   -backend-config=bucket=$DUPLO_TF_BUCKET
 ```
+{% endcode %}
 
 ### GCP GCS Bucket Backend
 
@@ -189,6 +199,7 @@ backend "azurerm" {
 
 Using the following code, discover and inject the Azure Storage Account into the managed `backend` state by running a [Terraform Init](https://developer.hashicorp.com/terraform/cli/commands/init).&#x20;
 
+{% code overflow="wrap" %}
 ```sh
 export AZURE_ACCOUNT_ID="my-project"
 export RESOURCE_GROUP_NAME="duplo-terraform-secure-infra"
@@ -196,6 +207,7 @@ export DUPLO_TF_BUCKET="duplotfstate$AZURE_ACCOUNT_ID"
 export ARM_ACCESS_KEY=$(az storage account keys list --resource-group $RESOURCE_GROUP --account-name $STORAGE_ACCOUNT_NAME --query '[0].value' -o tsv)
 terraform init -backend-config=storage_account_name=$DUPLO_TF_BUCKET
 ```
+{% endcode %}
 
 ## Terraform Workspaces
 
@@ -322,6 +334,7 @@ Here is an example directory structure for modules and workspace configurations.
 
 Here is a simple `BASH` script that discovers the `config` file and applies the Application Module.&#x20;
 
+{% code overflow="wrap" %}
 ```sh
 export WORKSPACE=dev01 
 export MODULE=app
@@ -330,5 +343,6 @@ export MODULE_CONFIG="$(pwd)/config/${WORKSPACE}/${MODULE}.tfvars.json"
 terraform -chdir=$MODULE_PATH workspace select -or-create $WORKSPACE
 terraform -chdir=$MODULE_PATH apply -var-file=$MODULE_CONFIG
 ```
+{% endcode %}
 
 Use a secret manager such as AWS Secret Manager and a data block to retrieve it, instead of passing secrets through variables.  If you must use Terraform variables, inject the variable as a `TF_VAR_myvar` style environment variable from the CI/CD tool, which manages the execution.&#x20;

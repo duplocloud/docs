@@ -64,6 +64,7 @@ This policy allows the other AWS account to pull (download) and push (upload) im
 
 To use the repository for Lambda function images, you also need to [grant permissions directly to the Lambda service](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#gettingstarted-images-permissions). For example, here is the "read" policy from above with an `AllowLambdaPull` statement added that grants them. Replace `ACCOUNT_ID`  and `REGION_NAME` with the ID and region of the AWS account that needs access to the repository (not the account that contains the repo you are sharing).
 
+{% code overflow="wrap" %}
 ```
 {
   "Version": "2008-10-17",
@@ -99,3 +100,4 @@ To use the repository for Lambda function images, you also need to [grant permis
   ]
 }
 ```
+{% endcode %}

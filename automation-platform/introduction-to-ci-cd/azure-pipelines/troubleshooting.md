@@ -10,9 +10,11 @@ If the ECR login step of your pipeline has a failure that looks like:
 
 You can add a step to install the ECR Credenteials hellper, for example:
 
+{% code overflow="wrap" %}
 ```sh
 go install github.com/awslabs/amazon-ecr-credential-helper/ecr-login/cli/docker-credential-ecr-login@latest
 ```
+{% endcode %}
 
 More details on the ECR Credentials helper located [here](https://github.com/awslabs/amazon-ecr-credential-helper)
 

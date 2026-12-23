@@ -120,9 +120,11 @@ The top of the page shows the stack's status and which parts are ready (logging,
 
 You normally sign in to Grafana through your portal. If you need the local `admin` account, its password is kept only in the cluster, in the `grafana-admin` Secret in the stack's namespace. DuploCloud doesn't show it. Anyone with access to that Secret can read it:
 
+{% code overflow="wrap" %}
 ```bash
 kubectl -n <namespace> get secret grafana-admin -o jsonpath='{.data.admin-password}' | base64 -d
 ```
+{% endcode %}
 
 ## Open your dashboards
 

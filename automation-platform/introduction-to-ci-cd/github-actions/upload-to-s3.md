@@ -32,6 +32,7 @@ It does _not_ show more advanced things like the following items:
 * Making the uploaded content public
 * Making AWS delete older content
 
+{% code overflow="wrap" %}
 ```yaml
 name: Build and Deploy
 on:
@@ -67,6 +68,7 @@ jobs:
       - name: Copy individual file to S3
         run: aws s3 cp my-archive.zip "s3://$BUCKET_NAME/"
 ```
+{% endcode %}
 
 ### Uploading directories with cache settings
 
@@ -77,6 +79,7 @@ It assumes that the following is true:
 * There is a subfolder named `static`, whose contents can be cached for one year.
 * The rest of the contents can change at any time, so the cache uses `must-revalidate`.
 
+{% code overflow="wrap" %}
 ```yaml
 name: Build and Deploy
 on:
@@ -113,3 +116,4 @@ jobs:
           # Then, upload the rest.  It can change at any time - so it uses "must-revalidate"
           aws s3 sync build/ "s3://$BUCKET_NAME/" --exclude static --cache-control max-age=120,must-revalidate
 ```
+{% endcode %}

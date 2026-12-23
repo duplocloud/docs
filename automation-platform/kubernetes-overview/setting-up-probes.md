@@ -16,7 +16,7 @@ The example below will define **Liveness, Readiness,** and **Startup probes** to
 
 While creating a deployment, provide the below configuration to set up probes for your service.
 
-<pre class="language-yaml" data-title="Other Container Config"><code class="lang-yaml"># setup http livenessProbe
+<pre class="language-yaml" data-overflow="wrap" data-title="Other Container Config"><code class="lang-yaml"># setup http livenessProbe
 # To perform a probe, the kubelet sends an HTTPGET request
 # Service is considered healthy when /healthz retuns success code
 livenessProbe:

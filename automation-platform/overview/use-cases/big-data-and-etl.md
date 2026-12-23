@@ -62,9 +62,11 @@ Navigate to **Docker** -> **Services** and click **Add.** In the **Service** **N
 
 First we need the IP address of Spark master. Click on Spark master service and on the right expand the container details and copy the host IP. Create another service, under name choose ‘`jupyter`‘, image ‘`duplocloud/anyservice:spark_notebook_pyspark_scala_v4`‘, add the allocation jupyter and select Host network for Docker Host Config, Add volume mapping “`/home/ubuntu/jupyter:/home/jovyan/work`“, Also provide the environment variables
 
+{% code overflow="wrap" %}
 ```
 {"SPARK_OPTS":" --master spark://<>:7077 --driver-memory 20g --executor-memory 15g --executor-cores 4 "}
 ```
+{% endcode %}
 
 Replace the brackets `<>` with the IP you just got. See figure 5.
 

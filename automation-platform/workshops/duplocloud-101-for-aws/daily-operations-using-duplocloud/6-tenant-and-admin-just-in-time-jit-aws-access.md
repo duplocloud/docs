@@ -22,7 +22,7 @@ Documentation for installation and setup can be found [here](../../../overview/u
 
 ## Accessing the AWS CLI for Admin and Tenant Scopes
 
-{% code fullWidth="false" %}
+{% code fullWidth="false" overflow="wrap" %}
 ```bash
 [profile duplo-prod]
 region=us-west-2
@@ -30,11 +30,13 @@ credential_process=duplo-jit aws --admin --host https://prod.duplocloud.net --in
 ```
 {% endcode %}
 
+{% code overflow="wrap" %}
 ```
 [profile test-04]
 region=us-west-2
 credential_process=duplo-jit aws -tenant devab01 --host https://test04.duplocloud.net --interactive
 ```
+{% endcode %}
 
 ## Accessing Kubectl
 

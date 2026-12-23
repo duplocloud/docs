@@ -14,7 +14,7 @@ This example makes some assumptions:
 
 * Your workflow already has a `build` job - we created one in the previous section
 
-<pre class="language-yaml"><code class="lang-yaml"><strong>deploy:
+<pre class="language-yaml" data-overflow="wrap"><code class="lang-yaml"><strong>deploy:
 </strong>  stage: deploy
   image:
     name: duplocloud/duploctl:v0.2.27

@@ -156,7 +156,7 @@ The `/` picker only lists skills **already attached** to the ticket — it's a q
 
 #### Example: Sample `SKILL.md` file:
 
-{% code expandable="true" %}
+{% code expandable="true" overflow="wrap" %}
 ````
 ---
 name: k8s-aws-log-correlation

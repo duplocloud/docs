@@ -43,12 +43,14 @@ The AWS CLI is most commonly used by Administrator users, so the examples below 
 
 Add a profile like this one to the `~/.aws/config` file. Replace `duplo.cloud.mydomain.com` with the domain name of your DuploCloud portal and `us-west-2` with the region you want to use as the default.
 
+{% code overflow="wrap" %}
 ```
 [profile duplo.cloud.mydomain.com]
 region=us-west-2
 output=json
 credential_process=duploctl jit aws --host https://duplo.cloud.mydomain.com --admin --interactive
 ```
+{% endcode %}
 
 Select the `duplo.cloud.mydomain.com` [AWS profile](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html#cli-configure-files-using-profiles):
 
@@ -68,12 +70,14 @@ In automation, it's also often helpful to use the `duploctl jit update_aws_confi
 
 Add a profile like this one to the `~/.aws/config` file. Replace `duplo.cloud.mydomain.com` with the domain name of your DuploCloud portal and `us-west-2` with the region you want to use as the default.
 
+{% code overflow="wrap" %}
 ```
 [profile duplo.cloud.mydomain.com]
 region=us-west-2
 output=json
 credential_process=duploctl jit aws --host https://duplo.cloud.mydomain.com --admin --token MYTOKEN
 ```
+{% endcode %}
 
 Select the `duplo.cloud.mydomain.com` [AWS profile](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html#cli-configure-files-using-profiles):
 

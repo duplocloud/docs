@@ -69,6 +69,7 @@ You must ensure the following are configured in your environment and your specif
 * `S3BUCKET`
 * `LAMBDA_NAME`
 
+{% code overflow="wrap" %}
 ```yaml
 name: Update Lambda
 
@@ -114,6 +115,7 @@ jobs:
         S3KEY: ${{ inputs.s3key }}
       run: duploctl lambda update_s3 $LAMBDA_NAME $S3BUCKET $S3KEY
 ```
+{% endcode %}
 
 ### References
 

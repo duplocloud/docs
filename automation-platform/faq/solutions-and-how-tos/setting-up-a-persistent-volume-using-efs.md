@@ -53,6 +53,7 @@ Update your Service configuration to include the new PVC.
 
     <figure><img src="../../../.gitbook/assets/Screenshot (962).png" alt=""><figcaption><p><strong>Edit Service</strong> pane with PVC configurations in the <strong>Volumes</strong> field</p></figcaption></figure>
 
+{% code overflow="wrap" %}
 ```yaml
 volumes:
   - name: <volume-name>                  # Replace with a name for this volume
@@ -61,6 +62,7 @@ volumes:
       persistentVolumeClaim:
         claimName: <pvc-name>           # Replace with the name of your PersistentVolumeClaim
 ```
+{% endcode %}
 
 5. Click **Update** to apply the changes to the Service.
 6. Restart the Service and ensure the Pod restarts and mounts the volume successfully.

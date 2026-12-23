@@ -127,17 +127,23 @@ DuploCloud provides you with a Just-In-Time (JIT) security token, for fifteen mi
     <figure><img src="../../../../../.gitbook/assets/k8s3.png" alt=""><figcaption><p><strong>EKS</strong> tab with <strong>Download KubeConfig</strong> button</p></figcaption></figure>
 5. Run the following commands, in a local Bash shell instance:
 
+{% code overflow="wrap" %}
 ```shell
 > kubectl config --kubeconfig=config-demo set-cluster EKS_CLUSTER --server=[EKS_API_URL] --insecure-skip-tls-verify
 ```
+{% endcode %}
 
+{% code overflow="wrap" %}
 ```shell
 > kubectl config --kubeconfig=config-demo set-credentials tempadmin --token=[TOKEN]
 ```
+{% endcode %}
 
+{% code overflow="wrap" %}
 ```shell
 > kubectl config --kubeconfig=config-demo set-context EKS --cluster=EKS_CLUSTER --user=tempadmin --namespace=duploservices-[TENANTNAME]
 ```
+{% endcode %}
 
 ```shell
 > export KUBECONFIG=config-demo
