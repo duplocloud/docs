@@ -40,12 +40,12 @@ For a full description of the approval flow, see [Human Approval Requirements](.
 
 ### MCP Tool Call Approval
 
-External [MCP server](../mcp-servers/README.md) tool calls go through the same kind of gate — every call an agent wants to make to an MCP tool is surfaced in chat for approval first. Previously, MCP tools executed automatically the moment a scope granted access to them; there was no approval step at all.
+External [MCP server](../mcp-servers/README.md) tool calls go through the same kind of gate — every call an agent wants to make to an MCP tool is surfaced in chat for approval first. The exception is [platform extension tools](../mcp-servers/README.md#platform-extension-tools), where read-only and pre-approved tools run without asking. Previously, MCP tools executed automatically the moment a scope granted access to them; there was no approval step at all.
 
 The card in chat shows **"I can run the following tools for you:"**, listing each tool with its name and an **MCP: `<server-name>`** badge. Expand **Details** to see the MCP server, description, and the exact inputs the agent wants to pass. Three actions are available: **Approve**, **Reject** (opens a reason field), or **Ignore**.
 
 {% hint style="info" %}
-By default every MCP tool call is gated individually, regardless of how many times that tool has been approved before. A ticket's **MCP Tool Permissions** can change that — approving or rejecting all tools, or every tool on chosen servers, or tools matching a pattern — and rejection wins over approval. See [Controlling which tools the agent may call](../mcp-servers/README.md#controlling-which-tools-the-agent-may-call). These settings are separate from the [Command Execution Permissions](../tickets.md) for shell commands.
+By default every call to an external MCP server's tool is gated individually, regardless of how many times that tool has been approved before. A ticket's **MCP Tool Permissions** can change that — approving or rejecting all tools, or every tool on chosen servers, or tools matching a pattern — and rejection wins over approval. See [Controlling which tools the agent may call](../mcp-servers/README.md#controlling-which-tools-the-agent-may-call). These settings are separate from the [Command Execution Permissions](../tickets.md) for shell commands.
 {% endhint %}
 
 If you don't act on a pending approval right away, it doesn't time out or error — it stays exactly as-is, actionable indefinitely, even across page reloads or if you come back days later. Approving it later picks the tool call back up without needing to repeat any context.
