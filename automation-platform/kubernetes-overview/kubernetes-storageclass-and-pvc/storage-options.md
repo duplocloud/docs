@@ -10,7 +10,7 @@ AKS provides a few out-of-the-box StorageClass objects. To mount the built-in st
 
 <div align="left"><img src="../../../.gitbook/assets/image (171).png" alt="Service Deployment Page"></div>
 
-<pre data-title="Volumes field"><code><strong>- AccessMode: ReadWriteMany
+<pre data-overflow="wrap" data-title="Volumes field"><code><strong>- AccessMode: ReadWriteMany
 </strong>  Name: data
   Path: /attachedvolume
   StorageClassName: azurefile #if empty default storage class will be used which is disk

@@ -53,6 +53,7 @@ There are two types of Data Pipeline templates:
 
 ### AWS console exported template
 
+{% code overflow="wrap" %}
 ```json
 {
     "ParameterValues": [
@@ -504,9 +505,11 @@ There are two types of Data Pipeline templates:
     ]
 }
 ```
+{% endcode %}
 
 ### DuploCloud exported template
 
+{% code overflow="wrap" %}
 ```json
 {
   "objects": [
@@ -677,3 +680,4 @@ There are two types of Data Pipeline templates:
   }
 }
 ```
+{% endcode %}

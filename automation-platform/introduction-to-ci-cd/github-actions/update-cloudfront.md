@@ -39,6 +39,7 @@ To use it you will need to change the following:
 
 You also likely will need to change the paths and AWS CLI arguments used to upload your website content.
 
+{% code overflow="wrap" %}
 ```yaml
 name: Build and Deploy
 on:
@@ -82,3 +83,4 @@ jobs:
           DISTRIBUTION: "${{ env.CLOUDFRONT_ID }}"
           PATHS: "/*"
 ```
+{% endcode %}

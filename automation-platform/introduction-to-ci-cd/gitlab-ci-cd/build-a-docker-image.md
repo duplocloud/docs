@@ -26,6 +26,7 @@ To use it you will need to change:
 * `DUPLO_SERVICE_NAME`variable
 * `TENANT_NAME`variable
 
+{% code overflow="wrap" %}
 ```yaml
 variables:
   DOCKERHUB_USERNAME: duplocloud               # CHANGE ME!
@@ -54,6 +55,7 @@ docker-build:
       exists:
         - Dockerfile
 ```
+{% endcode %}
 
 ## Case: Build and Push to Amazon ECR (Elastic Container Registry)
 
@@ -87,6 +89,7 @@ To use it you will need to change:
 * `AWS_DEFAULT_REGION`variable
 * `APP_NAME`variable
 
+{% code overflow="wrap" %}
 ```yaml
 variables:
   DOCKER_REGISTRY: <xxxxxxxxxxx>.dkr.ecr.<ecr repo region>.amazonaws.com
@@ -132,3 +135,4 @@ build-and-push-job:
     - docker push "$DOCKER_REGISTRY/$APP_NAME:${tag}"
     - docker logout #For security
 ```
+{% endcode %}

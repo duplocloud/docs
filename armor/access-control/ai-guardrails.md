@@ -125,10 +125,12 @@ Three policy types are active:
 
 **Globally** — set the following environment variables in the Helm chart. This applies the guardrail as HTTP headers on every Bedrock Converse API call automatically:
 
+{% code overflow="wrap" %}
 ```
 BEDROCK_GUARDRAIL_IDENTIFIER = <GuardrailId from CloudFormation output>
 BEDROCK_GUARDRAIL_VERSION = 1
 ```
+{% endcode %}
 
 **Per project, workspace, or system** — a guardrail can also be set for a single project or workspace, or as the platform-wide default. Each agent request uses the most specific value:
 

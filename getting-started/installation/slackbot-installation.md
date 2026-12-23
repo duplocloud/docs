@@ -30,6 +30,7 @@ Before using the bot, a Slack app must be created and installed to your workspac
 
 Replace all instances of `{customer-name}` before creating the app.
 
+{% code overflow="wrap" %}
 ```json
 {
     "display_information": {
@@ -84,6 +85,7 @@ Replace all instances of `{customer-name}` before creating the app.
     }
 }
 ```
+{% endcode %}
 
 ### App already installed
 

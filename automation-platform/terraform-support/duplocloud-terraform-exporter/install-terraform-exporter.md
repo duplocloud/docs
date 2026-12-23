@@ -30,6 +30,7 @@ Please [contact the DuploCloud team](https://duplocloud.com/company/contact-us/)
 
 ### &#x20;Prepare Environment Variable in Bash
 
+> {% code overflow="wrap" %}
 > ```
 > export customer_name="duplo-customer" 
 > export tenant_name="specifytenantname"
@@ -39,6 +40,7 @@ Please [contact the DuploCloud team](https://duplocloud.com/company/contact-us/)
 > export AWS_RUNNER="duplo-admin"
 > export aws_account_id="1234567890"
 > ```
+> {% endcode %}
 
 <details>
 

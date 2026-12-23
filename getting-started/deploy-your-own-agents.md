@@ -120,9 +120,11 @@ Agents from the [Agent Marketplace](marketplace.md) are signed by DuploCloud, so
 
 If your portal requires signed agents, uploading or pushing an unsigned build fails with:
 
+{% code overflow="wrap" %}
 ```
 Extension signature refused: signature_required. This license requires every extension to be signed.
 ```
+{% endcode %}
 
 The portal's **Register** dialog and the DevKit's deploy script can't send a signature yet. Until they can, ask DuploCloud to turn off **Require signed agents** for that portal. Then, in your portal, open the **License** page and click **Refresh** to pick up the change. Otherwise the portal picks it up at its next license check-in, every 6 hours by default.
 

@@ -35,7 +35,7 @@ Duplocloud will use the AWS STS to provide credentials during a CI/CD workflow. 
 
 The JSON Credentials file you download has the following content:&#x20;
 
-{% code title="GCP JSON Credentials file" %}
+{% code title="GCP JSON Credentials file" overflow="wrap" %}
 ```json
 {
   "type": "service_account",

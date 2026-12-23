@@ -210,6 +210,8 @@ Complete documentation in PDF format.
 
 ## Code blocks with titles
 
+If any line is longer than about 60 characters, add `overflow="wrap"`, as in `{% code overflow="wrap" %}`. Blocks that scroll sideways can't be scrolled by keyboard in every browser (WCAG 2.1.1).
+
 ````markdown
 {% code title="index.js" %}
 ```javascript

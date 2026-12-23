@@ -37,9 +37,11 @@ Alternatively, you can use the Certificate Manager to create a Certificate Map f
    * `private.key` Paste the content of the **private key** into this file.
 3. Run the following command to create a regional SSL certificate:
 
+{% code overflow="wrap" %}
 ```
 gcloud compute ssl-certificates create uscentral1-internal-acme-com --certificate=chain.crt --private-key=key.pem --region=us-central 
 ```
+{% endcode %}
 
 * As a best practice, name the certificate using the format `<region>-<DNS Domain name>`, where the dots (`.`) in the domain name are replaced with hyphens (`-`). For example, for the `us-central` region and domain `acme.com`, the certificate should be named `uscentral1-internal-acme-com`.
 
