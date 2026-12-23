@@ -149,6 +149,16 @@ To attach files, drag them onto the chat input, or use the attach button. Files 
 
 ---
 
+## Request rate limit
+
+Creating tickets and sending messages count toward one shared limit for each user. By default, you can make up to 250 of these requests in one minute, combined. For example, creating 100 tickets and sending a first message in each uses 200 of them.
+
+Requests over the limit are rejected with an HTTP `429` (Too Many Requests) error. Wait up to a minute, then try again.
+
+This limit counts requests, not spend. To limit LLM cost, see [Quotas](access-control/quotas.md).
+
+---
+
 ## Approving commands as the agent works
 
 When the agent wants to run a command that isn't covered by an auto-approval rule, it pauses and asks. The proposed command is shown in full, with **Approve**, **Reject**, and **Ignore**, plus a **Remember for this ticket** option that turns your choice into a rule for the rest of the conversation.
