@@ -30,17 +30,17 @@ Please [contact the DuploCloud team](https://duplocloud.com/company/contact-us/)
 
 ### &#x20;Prepare Environment Variable in Bash
 
-> {% code overflow="wrap" %}
-> ```
-> export customer_name="duplo-customer" 
-> export tenant_name="specifytenantname"
-> export cert_arn="arn:aws:acm:us-west-2:128329325849:certificate/1234567890-aaaa-bbbb-ccc-66e7dcd609e1"
-> export duplo_host="https://customer.duplocloud.net"
-> export duplo_token="xxx-xxxxx-xxxxxxxx"
-> export AWS_RUNNER="duplo-admin"
-> export aws_account_id="1234567890"
-> ```
-> {% endcode %}
+{% code overflow="wrap" %}
+```
+export customer_name="duplo-customer" 
+export tenant_name="specifytenantname"
+export cert_arn="arn:aws:acm:us-west-2:128329325849:certificate/1234567890-aaaa-bbbb-ccc-66e7dcd609e1"
+export duplo_host="https://customer.duplocloud.net"
+export duplo_token="xxx-xxxxx-xxxxxxxx"
+export AWS_RUNNER="duplo-admin"
+export aws_account_id="1234567890"
+```
+{% endcode %}
 
 <details>
 
