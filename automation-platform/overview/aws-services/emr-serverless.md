@@ -6,7 +6,7 @@ description: >-
 
 # EMR Serverless
 
-Amazon EMR Serverless is a serverless option in [Amazon EMR](https://aws.amazon.com/emr/)[ ](https://aws.amazon.com/emr/serverless/)that makes it easy for data analysts and engineers to run open-source big data analytics frameworks without configuring, managing, and scaling clusters or servers. You get all the features and benefits of Amazon EMR without needing experts to plan and manage clusters.
+Amazon EMR Serverless is a serverless option in [Amazon EMR](https://aws.amazon.com/emr/) that makes it easy for data analysts and engineers to run open-source big data analytics frameworks without configuring, managing, and scaling clusters or servers. You get all the features and benefits of Amazon EMR without needing experts to plan and manage clusters.
 
 In this procedure, we [create an EMR studio](emr-serverless.md#creating-an-emr-studio), [create and clone a Spark application](emr-serverless.md#creating-and-cloning-a-spark-application), then [create and clone a Spark job](emr-serverless.md#creating-and-cloning-a-spark-job) to run the application with EMR Serverless.
 
