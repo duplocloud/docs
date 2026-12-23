@@ -55,3 +55,81 @@ redirects:
   agent-framework/plugin-architecture/schema-versioning: getting-started/deploy-your-own-agents.md
   agent-framework/plugin-architecture/storage-api: getting-started/deploy-your-own-agents.md
   agent-framework/plugin-architecture/manifest-and-registration: getting-started/deploy-your-own-agents.md
+
+  # Infrastructure Agent 2.0.0 (Dec 2026): aws-extension/aws-extension/ moved to
+  # marketplace-agents/infrastructure-agent/. Live URLs were marketplace-agents/aws-extension/...;
+  # the file-path URLs aws-extension/aws-extension/... are listed too.
+  marketplace-agents/aws-extension: marketplace-agents/infrastructure-agent/README.md
+  aws-extension/aws-extension: marketplace-agents/infrastructure-agent/README.md
+  marketplace-agents/aws-extension/customizing: marketplace-agents/infrastructure-agent/use.md
+  aws-extension/aws-extension/customizing: marketplace-agents/infrastructure-agent/use.md
+  marketplace-agents/aws-extension/customizing/skill-mapping: marketplace-agents/infrastructure-agent/use.md
+  aws-extension/aws-extension/customizing/skill-mapping: marketplace-agents/infrastructure-agent/use.md
+  marketplace-agents/aws-extension/installation: marketplace-agents/infrastructure-agent/set-up.md
+  aws-extension/aws-extension/installation: marketplace-agents/infrastructure-agent/set-up.md
+  marketplace-agents/aws-extension/policy-model: marketplace-agents/infrastructure-agent/policy-model/README.md
+  aws-extension/aws-extension/policy-model: marketplace-agents/infrastructure-agent/policy-model/README.md
+  marketplace-agents/aws-extension/policy-model/cluster-baseline: marketplace-agents/infrastructure-agent/policy-model/cluster-baseline.md
+  aws-extension/aws-extension/policy-model/cluster-baseline: marketplace-agents/infrastructure-agent/policy-model/cluster-baseline.md
+  marketplace-agents/aws-extension/policy-model/databases: marketplace-agents/infrastructure-agent/policy-model/databases/README.md
+  aws-extension/aws-extension/policy-model/databases: marketplace-agents/infrastructure-agent/policy-model/databases/README.md
+  marketplace-agents/aws-extension/policy-model/databases/elasticache: marketplace-agents/infrastructure-agent/policy-model/databases/elasticache.md
+  aws-extension/aws-extension/policy-model/databases/elasticache: marketplace-agents/infrastructure-agent/policy-model/databases/elasticache.md
+  marketplace-agents/aws-extension/policy-model/databases/rds: marketplace-agents/infrastructure-agent/policy-model/databases/rds.md
+  aws-extension/aws-extension/policy-model/databases/rds: marketplace-agents/infrastructure-agent/policy-model/databases/rds.md
+  marketplace-agents/aws-extension/policy-model/environment: marketplace-agents/infrastructure-agent/policy-model/environment.md
+  aws-extension/aws-extension/policy-model/environment: marketplace-agents/infrastructure-agent/policy-model/environment.md
+  marketplace-agents/aws-extension/policy-model/faults: marketplace-agents/infrastructure-agent/policy-model/faults.md
+  aws-extension/aws-extension/policy-model/faults: marketplace-agents/infrastructure-agent/policy-model/faults.md
+  marketplace-agents/aws-extension/policy-model/kubernetes: marketplace-agents/infrastructure-agent/policy-model/kubernetes/README.md
+  aws-extension/aws-extension/policy-model/kubernetes: marketplace-agents/infrastructure-agent/policy-model/kubernetes/README.md
+  marketplace-agents/aws-extension/policy-model/kubernetes/configs-and-secrets: marketplace-agents/infrastructure-agent/policy-model/kubernetes/configs-and-secrets.md
+  aws-extension/aws-extension/policy-model/kubernetes/configs-and-secrets: marketplace-agents/infrastructure-agent/policy-model/kubernetes/configs-and-secrets.md
+  marketplace-agents/aws-extension/policy-model/kubernetes/namespaces: marketplace-agents/infrastructure-agent/policy-model/kubernetes/namespaces.md
+  aws-extension/aws-extension/policy-model/kubernetes/namespaces: marketplace-agents/infrastructure-agent/policy-model/kubernetes/namespaces.md
+  marketplace-agents/aws-extension/policy-model/kubernetes/node-groups: marketplace-agents/infrastructure-agent/policy-model/kubernetes/node-groups.md
+  aws-extension/aws-extension/policy-model/kubernetes/node-groups: marketplace-agents/infrastructure-agent/policy-model/kubernetes/node-groups.md
+  marketplace-agents/aws-extension/policy-model/kubernetes/storage: marketplace-agents/infrastructure-agent/policy-model/kubernetes/storage.md
+  aws-extension/aws-extension/policy-model/kubernetes/storage: marketplace-agents/infrastructure-agent/policy-model/kubernetes/storage.md
+  marketplace-agents/aws-extension/policy-model/kubernetes/workloads: marketplace-agents/infrastructure-agent/policy-model/kubernetes/workloads.md
+  aws-extension/aws-extension/policy-model/kubernetes/workloads: marketplace-agents/infrastructure-agent/policy-model/kubernetes/workloads.md
+  marketplace-agents/aws-extension/policy-model/network-baseline: marketplace-agents/infrastructure-agent/policy-model/network-baseline.md
+  aws-extension/aws-extension/policy-model/network-baseline: marketplace-agents/infrastructure-agent/policy-model/network-baseline.md
+  marketplace-agents/aws-extension/policy-model/plan: marketplace-agents/infrastructure-agent/policy-model/plan.md
+  aws-extension/aws-extension/policy-model/plan: marketplace-agents/infrastructure-agent/policy-model/plan.md
+  marketplace-agents/aws-extension/policy-model/resource-group: marketplace-agents/infrastructure-agent/policy-model/resource-group.md
+  aws-extension/aws-extension/policy-model/resource-group: marketplace-agents/infrastructure-agent/policy-model/resource-group.md
+  marketplace-agents/aws-extension/quick-start: marketplace-agents/infrastructure-agent/get-started-aws/README.md
+  aws-extension/aws-extension/quick-start: marketplace-agents/infrastructure-agent/get-started-aws/README.md
+  marketplace-agents/aws-extension/quick-start/connect-existing: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/README.md
+  aws-extension/aws-extension/quick-start/connect-existing: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/README.md
+  marketplace-agents/aws-extension/quick-start/connect-existing/example-cost-optimization: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/example-cost-optimization.md
+  aws-extension/aws-extension/quick-start/connect-existing/example-cost-optimization: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/example-cost-optimization.md
+  marketplace-agents/aws-extension/quick-start/connect-existing/example-developer-self-service: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/README.md
+  aws-extension/aws-extension/quick-start/connect-existing/example-developer-self-service: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/README.md
+  marketplace-agents/aws-extension/quick-start/connect-existing/example-infrastructure-audit: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/example-infrastructure-audit.md
+  aws-extension/aws-extension/quick-start/connect-existing/example-infrastructure-audit: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/example-infrastructure-audit.md
+  marketplace-agents/aws-extension/quick-start/connect-existing/example-performance-dashboard: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/README.md
+  aws-extension/aws-extension/quick-start/connect-existing/example-performance-dashboard: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/README.md
+  marketplace-agents/aws-extension/quick-start/connect-existing/example-security-compliance: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/README.md
+  aws-extension/aws-extension/quick-start/connect-existing/example-security-compliance: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/README.md
+  marketplace-agents/aws-extension/quick-start/connect-existing/example-troubleshooting: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/example-troubleshooting.md
+  aws-extension/aws-extension/quick-start/connect-existing/example-troubleshooting: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/example-troubleshooting.md
+  marketplace-agents/aws-extension/quick-start/provision-new: marketplace-agents/infrastructure-agent/get-started-aws/provision-new/README.md
+  aws-extension/aws-extension/quick-start/provision-new: marketplace-agents/infrastructure-agent/get-started-aws/provision-new/README.md
+  marketplace-agents/aws-extension/quick-start/provision-new/step-1-network: marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-1-network.md
+  aws-extension/aws-extension/quick-start/provision-new/step-1-network: marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-1-network.md
+  marketplace-agents/aws-extension/quick-start/provision-new/step-2-cluster: marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-2-cluster.md
+  aws-extension/aws-extension/quick-start/provision-new/step-2-cluster: marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-2-cluster.md
+  marketplace-agents/aws-extension/quick-start/provision-new/step-3-plan: marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-3-plan.md
+  aws-extension/aws-extension/quick-start/provision-new/step-3-plan: marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-3-plan.md
+  marketplace-agents/aws-extension/quick-start/provision-new/step-4-environment: marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-4-environment.md
+  aws-extension/aws-extension/quick-start/provision-new/step-4-environment: marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-4-environment.md
+  marketplace-agents/aws-extension/quick-start/provision-new/step-5-workloads: marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-5-workloads.md
+  aws-extension/aws-extension/quick-start/provision-new/step-5-workloads: marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-5-workloads.md
+  marketplace-agents/aws-extension/quick-start/provision-new/step-6-databases: marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-6-databases.md
+  aws-extension/aws-extension/quick-start/provision-new/step-6-databases: marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-6-databases.md
+  marketplace-agents/aws-extension/services: marketplace-agents/infrastructure-agent/policy-model/cloud-resources.md
+  aws-extension/aws-extension/services: marketplace-agents/infrastructure-agent/policy-model/cloud-resources.md
+  marketplace-agents/aws-extension/use-cases: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/README.md
+  aws-extension/aws-extension/use-cases: marketplace-agents/infrastructure-agent/get-started-aws/connect-existing/README.md
