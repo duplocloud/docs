@@ -16,7 +16,7 @@ If you have custom scripts or methods, the next sections cover requirements to s
 
 DuploCloud engineers can help you configure your pipelines to execute your Terraform scripts. Often  times, it is simply a matter of running our wrapper scripts within a pipeline and inputting the workspace, module, and executable commands. The sections below describe specific steps to implement Terraform using CI/CD pipelines using these supported platforms:
 
-<table data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td>GitHub Actions</td><td></td><td></td><td><a href="../introduction-to-ci-cd/github-actions/execute-terraform.md">execute-terraform.md</a></td></tr><tr><td>GitLab CI <br>(coming soon)</td><td></td><td></td><td></td></tr><tr><td> Bitbucket Pipes <br>(coming soon)</td><td></td><td></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th></th></tr></thead><tbody><tr><td><a href="../introduction-to-ci-cd/github-actions/execute-terraform.md">GitHub Actions</a></td><td></td><td></td></tr><tr><td>GitLab CI <br>(coming soon)</td><td></td><td></td></tr><tr><td> Bitbucket Pipes <br>(coming soon)</td><td></td><td></td></tr></tbody></table>
 
 ## Terraform Provider
 

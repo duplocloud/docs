@@ -13,7 +13,7 @@ Once an Environment is provisioned, you can create and manage Kubernetes resourc
     <tr>
       <th>Title</th>
       <th>Description</th>
-      <th data-card-target data-type="content-ref">Target</th>
+      <th data-type="content-ref">Target</th>
     </tr>
   </thead>
   <tbody>
