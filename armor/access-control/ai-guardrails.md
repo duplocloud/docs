@@ -82,6 +82,14 @@ Each agent session is confined to its own isolated filesystem directory. There i
 
 ---
 
+## Agent Settings
+
+To open Agent Settings, go to **Guardrails → Agent Settings** in the admin menu. The menu entry is available to users with the AI Studio Admin role.
+
+<!-- screenshot-needed: The Agent Settings page opened from Guardrails → Agent Settings, with the admin menu showing the Agent Settings entry -->
+
+---
+
 ## LLM Provider Guardrails
 
 In addition to platform-level controls, customers can enable server-side guardrails at the LLM API level. These are enforced by the cloud provider before any response is returned to the agent, providing an additional layer of content filtering and PII redaction independent of DuploCloud.
