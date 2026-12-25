@@ -36,6 +36,8 @@ Administrators decide what may run without asking:
 
 Block rules always win, and anything not covered by a rule waits for a person.
 
+Administrators can also turn on [Auto Mode](auto-mode.md) for the platform. On models that support it, Auto Mode checks commands against built-in and custom rules in place of the approval flow.
+
 For a full description of the approval flow, see [Human Approval Requirements](../tickets.md).
 
 ### MCP Tool Call Approval
