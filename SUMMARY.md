@@ -177,6 +177,7 @@
   * [AI Guardrails](armor/access-control/ai-guardrails.md)
   * [Command Policy](armor/access-control/command-policy.md)
   * [Network Egress](armor/access-control/network-egress.md)
+  * [Auto Mode](armor/access-control/auto-mode.md)
 * [Settings](armor/settings.md)
 * [Incident Management](armor/incident-management.md)
 * [AI Dashboards](armor/ai-dashboards.md)
