@@ -86,7 +86,7 @@ Each agent session is confined to its own isolated filesystem directory. There i
 
 To open Agent Settings, go to **Guardrails → Agent Settings** in the admin menu. The menu entry is available to users with the AI Studio Admin role.
 
-<!-- screenshot-needed: The Agent Settings page opened from Guardrails → Agent Settings, with the admin menu showing the Agent Settings entry -->
+![Agent Settings page on the Auto Mode tab, with the Guardrails admin menu open showing the Agent…](../../.gitbook/assets/armor-access-control-ai-guardrails-agent-settings-page-on-the-auto-mode-tab.png)
 
 ---
 
