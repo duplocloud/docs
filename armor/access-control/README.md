@@ -1,67 +1,64 @@
 ---
-description: Control who can use the platform, what they can do, and which workspaces and resources they and their agents can reach.
+description: Control who can use the platform, what they can do, and which workspaces and scopes they can reach.
 ---
 
 # Access Control
 
-## What is Access Control?
+Access Control decides who can sign in to DuploCloud AI Suite, which workspaces they can open, and what they can do there. Administrators manage it under **Administration → Access Control**.
 
-Access Control in DuploCloud AI Suite is the system that manages who can access the platform, what they can do, and which resources they can interact with. It allows administrators to define fine-grained permissions across users, workspaces, and AI agents — ensuring the right people have the right level of access.
+## How access works
 
----
+Four things work together:
 
-## Users
+| Building block | What it does | Example |
+| --- | --- | --- |
+| [Workspace](../workspaces.md) | A separate space where a team works | `apps` |
+| [Scope](../providers/README.md) | Access to one cluster or cloud account, attached to the workspaces that need it | `apps-prod` |
+| [Permission set](permission-sets.md) | Rules that say which workspaces and resources a person can use, and what they can do with them | `apps-developers` |
+| [Group](user-groups.md) | A bundle of permission sets you give to several people at once | Apps developers |
 
-A **User** is an individual account registered in the platform. Each user has an email address, a display name, and a role that determines their base level of access.
+A user gets access from the permission sets assigned to them directly and from the ones in their groups. The rules from all of those sets are combined:
 
-| Role | Description |
-|---|---|
-| **User** | Standard access — can interact with agents and resources within permitted scopes |
-| **Administrator** | Full access — can manage all settings, users, groups, and permissions |
+* **No rule means no access.** You don't need to block what you never allowed.
+* **Deny always wins**, even when another set allows the same thing.
+* **Administrators skip permission sets.** They can do everything in every workspace.
 
-Users are created under the **User** tab in Access Control and can be added to Groups to inherit group-level permissions.
+For the full rules, see [How access is decided](permission-sets.md#how-access-is-decided). For a worked example with several teams, see [Plan Access for Your Teams](plan-access.md).
 
----
+## Roles
 
-## Permission Sets
+Every user has one of two roles:
 
-A **Permission Set** defines what a user or group is allowed to do within a specific workspace. It acts as a policy that controls access to scopes (resources) and agents.
+| Role | What it means |
+| --- | --- |
+| **User** | Can do only what their permission sets allow |
+| **Administrator** | Can do everything, and manages the platform. See [What only an administrator can do](users.md#what-only-an-administrator-can-do). |
 
-Each permission set specifies:
-- **Workspace** — which workspace the permissions apply to
-- **Allowed Scopes** — the resources the user can access (e.g. `jira`, `aws-prod-scope`)
-- **Denied Scopes** — resources explicitly blocked
-- **Allowed Agents** — which AI agents the user can interact with (empty = all agents allowed)
-- **Denied Agents** — AI agents explicitly blocked
+## The Admin Workspace
 
-Permission sets are created under the **Permissions** tab in Access Control and are assigned to groups.
+The **Admin Workspace** is a built-in workspace for work that belongs to the whole platform instead of one team. Some agents keep their data there and appear under **Administration**.
 
----
+Only administrators can reach it by default. To give someone else access, add a rule to a permission set that names the Admin Workspace itself. A rule that allows all workspaces doesn't include it.
 
-## Groups
+## In this section
 
-A **Group** is a collection of users that share the same permission sets. Instead of assigning permissions to each user individually, you assign a permission set to a group and add users to that group.
+**Plan and grant access**
 
-This makes it easy to manage access at scale — updating a group's permission set automatically applies to all users in it.
+* [Plan Access for Your Teams](plan-access.md): a worked example with two business units
+* [Permission Sets](permission-sets.md): create the rules
+* [Users](users.md): add people and service accounts
+* [User Groups](user-groups.md): give several people the same access
 
-Each group has:
-- A **name** and **description**
-- One or more **Permission Sets** assigned to it
-- One or more **Users** as members
+**Sign in**
 
-Groups are created under the **Group** tab in Access Control.
+* [Identity Providers](identity-providers.md): single sign-on and passwords
+* [Azure AD & Okta User Sync](azure-ad-okta-user-sync.md): create and remove users from your directory
+* [User Tokens](user-tokens.md): API tokens for scripts
+* [OIDC Trusts](oidc-trusts.md): let a pipeline sign in without a stored token
 
----
+**Limit what agents can do and spend**
 
-## User Tokens
-
-A **User Token** (API Token) is a secure credential that allows a user or an external system to authenticate with the DuploCloud AI Suite API without using a password. Tokens are commonly used for CI/CD pipelines, integrations, and automated scripts.
-
-Each token has:
-- A **name** to identify its purpose
-- An **expiry date** — tokens must have a future expiry date and become inactive after it passes
-- A **status** — Active, Expired, or Revoked
-
-> **Important:** The full token value is only shown once at creation time. Copy and store it securely — it cannot be retrieved again.
-
-Each user creates and manages their own tokens on the **Profile** page, opened from their name at the bottom of the left-hand sidebar. Administrators can view, revoke, and delete every user's tokens under the **User Tokens** tab. See [User Tokens](user-tokens.md).
+* [Quotas](quotas.md): spending limits
+* [AI Guardrails](ai-guardrails.md): the controls on every agent action
+* [Command Policy](command-policy.md): which commands agents can run
+* [Network Egress](network-egress.md): which hosts agents can reach

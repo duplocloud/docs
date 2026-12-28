@@ -166,6 +166,7 @@
   * [Direct Anthropic API Support](armor/agents/direct-anthropic-api-support.md)
   * [GCP Vertex AI Support](armor/agents/gcp-vertex-ai-support.md)
 * [Access Control](armor/access-control/README.md)
+  * [Plan Access for Your Teams](armor/access-control/plan-access.md)
   * [Permission Sets](armor/access-control/permission-sets.md)
   * [Users](armor/access-control/users.md)
   * [Identity Providers](armor/access-control/identity-providers.md)

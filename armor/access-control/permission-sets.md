@@ -8,6 +8,8 @@ This document explains how to create a new Permission Set in the DuploCloud AI S
 
 A permission set is a reusable bundle of access rules. It isn't tied to a workspace by itself — you attach it to a user or a group (see [User Groups](user-groups.md)) and define, inside the set, which workspaces and resources it allows or denies.
 
+To decide which sets your teams need, start with [Plan Access for Your Teams](plan-access.md).
+
 ***
 
 ## Prerequisites
@@ -67,13 +69,20 @@ Click **Allow** in the detail panel. Three sets of controls appear:
 
 | Axis | Purpose |
 |------|---------|
-| Verbs | GET / PUT / POST / DELETE, or ALL |
+| Verbs | **GET** (view), **POST** (create), **PUT** (edit), **DELETE** (delete), or **ALL** for all four |
 | Scopes | Workspace-level only — which cloud/Kubernetes scopes in this workspace the rule covers |
 | Actions | Named actions (e.g. `aws.jit`) grantable on this resource or its subtree |
 
 ![Step 6 — Allow mode](../../.gitbook/assets/permission-sets-step-06-allow-mode.png)
 
 **Scopes only appear on a workspace node** — a scope belongs to a workspace, so this control has no effect on a rule set lower in the tree (a cluster, a network, etc.).
+
+Each of the three controls is separate:
+
+* **ALL doesn't include actions.** It covers the four verbs only. Select named actions under **Actions**.
+* **A rule can have scopes and no verbs.** On a workspace, this lets people use the scopes without giving them rights on the workspace itself.
+
+**Applies to everything under it** extends an Allow rule to everything below the resource, including items added later. Leave it off to allow only the resource you selected.
 
 ***
 
@@ -108,6 +117,36 @@ Review the completed permission set — the **Resource Access** heading shows a 
 The new permission set appears in the Permissions table with its workspace and grant counts.
 
 ![Step 10 — Final permissions list](../../.gitbook/assets/permission-sets-step-10-final-list.png)
+
+***
+
+## How access is decided
+
+A user's access is the sum of every permission set they have, whether it was assigned directly or through a group. For each request, the platform checks the rules in this order:
+
+1. **Deny.** If any set denies it on this resource or anything above it, the request is refused.
+2. **Allow.** If any set allows it on this resource, or on something above it with **Applies to everything under it** turned on, the request goes through.
+3. **No rule.** Anything else is refused.
+
+Allowing a resource also lets the user open the workspace and any other levels above it, so they can navigate to it. It doesn't show them the other items there.
+
+Administrators skip these checks. To test a permission set, sign in as a user with the **User** role.
+
+### Tickets
+
+Rules on an agent's resources protect that agent's pages and data. They don't limit what someone can ask for in a [ticket](../tickets.md). For tickets, the platform checks that the user can open the workspace and is allowed to use every scope on the ticket. Without all of them, they can't open the ticket. Give each person only the scopes their work needs.
+
+***
+
+## Default permission sets
+
+The platform creates a permission set named `default-workspace-<workspace-name>` for each workspace. It allows everything in that workspace: all verbs, all actions and all scopes, including scopes added later.
+
+{% hint style="warning" %}
+Sets add up, so a user who has the default set gets full access to the workspace even if their other sets are narrower. To limit someone, remove the default set from them and from their groups. If they must keep it, add another set that denies what they shouldn't use.
+{% endhint %}
+
+You can't edit or delete a default set, but you can [clone](#clone-a-permission-set) it and narrow the copy. The [Admin Workspace](README.md#the-admin-workspace) has no default set.
 
 ***
 
