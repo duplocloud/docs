@@ -58,6 +58,8 @@ Click the **Display Name** field and type the user's name.
 
 The **Role** dropdown defaults to **User**. Choose **Administrator** only to grant full access — administrators get every permission implicitly, so the Permission Set Groups and Permission Sets fields are hidden once that role is selected.
 
+Give the Administrator role to as few people as you can. See [What only an administrator can do](#what-only-an-administrator-can-do).
+
 ***
 
 ## Step 6 — Select Permission Set Groups and/or Permission Sets
@@ -80,6 +82,26 @@ A user who is a member of an identity-provider-synced group has that group membe
 Review the completed form, then click **Create User**. A green **Success** toast confirms the user was saved, and the new user appears at the top of the Users table with their role badge.
 
 ![Step 7 — Final users list](../../.gitbook/assets/users-step-07-final-list.png)
+
+***
+
+## What only an administrator can do
+
+These tasks come with the **Administrator** role. Permission sets cover everyone else's daily work.
+
+| Area | What administrators do | Where in Administration |
+| --- | --- | --- |
+| **People** | Add users, change roles, set up sign-in | **Access Control** |
+| **Permissions** | Create permission sets and groups, and assign them | **Access Control** |
+| **Workspaces** | Create workspaces and attach scopes | **Workspaces** |
+| **Scopes** | Connect clusters and cloud accounts, and create scopes for them | **Settings → Providers** |
+| **Agents** | Install, deploy, update and remove agents | **Marketplace** |
+| **Pipelines** | Let a pipeline sign in without a stored token | **Access Control → OIDC Trusts** |
+| **AI setup** | Choose models, personas, skills and MCP servers | **LLM Settings** and **Settings** |
+| **Limits** | Set spending limits, and control which commands agents run and which hosts they reach | **Access Control** and **LLM Settings → Agent Policies** |
+| **Oversight** | Review the audit trail, faults and costs | **Analytics** |
+
+Some agents add their own pages under **Administration**. You can give other users access to those with a permission set on the [Admin Workspace](README.md#the-admin-workspace).
 
 ***
 

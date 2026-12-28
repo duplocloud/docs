@@ -41,7 +41,7 @@ These appear in the **Setting** dropdown, under their own **Type**, rather than 
 
 | Setting | Type | Default | What it does |
 |---|---|---|---|
-| **Hidden Menu Items** | YAML | — | Sidebar menu item ids to hide, as a YAML list. A parent disappears once all of its children are hidden. Applies on the next page reload. |
+| **Hidden Menu Items** | YAML | — | Sidebar menu items to hide. See [Hidden Menu Items](#hidden-menu-items). |
 | **Hidden Header Icons** | YAML | all shown | Navbar icons to hide, as a YAML map of icon id to flag. Recognised ids are `faults-notification-non-admin`, `trust-center`, and `help`. |
 | **Hide Single Workspace Selector** | Flag | `false` | Hides the Workspace dropdown for users who only have one workspace. |
 | **Workspace Memory Default (New Tickets)** | Flag | `true` | The starting state of the **Workspace Memory** toggle on a new ticket. |
@@ -54,6 +54,26 @@ These appear in the **Setting** dropdown, under their own **Type**, rather than 
 **Hidden Menu Items** and **Workspace Memory Default** can be set globally or per workspace; the rest are platform-wide only. A workspace value **replaces** the global one rather than merging with it.
 
 The `-non-admin` suffix on a header icon id is load-bearing: `faults-notification-non-admin` hides that icon from User-role users only, never from administrators.
+{% endhint %}
+
+### Hidden Menu Items
+
+The form lists the built-in menu ids, each set to `false`. Set an id to `true` to hide it:
+
+```yaml
+ai-suite-projects: true
+ai-suite-knowledge-bases: true
+```
+
+A plain list of ids works too. For an agent you built, find the menu id in its manifest, under `menus`.
+
+* Hiding a section hides everything under it. A section also disappears once all of its items are hidden.
+* A workspace value replaces the global list, so include everything you want hidden in that workspace.
+* Only the global setting affects the **Administration** sidebar.
+* The change applies on the next page reload.
+
+{% hint style="warning" %}
+Hiding a menu item doesn't block access. People can still open the page by its URL. To control access, use [permission sets](access-control/permission-sets.md).
 {% endhint %}
 
 ### Sign-in settings
