@@ -62,10 +62,10 @@ Only AI admins can add, change, or remove hard-deny rules. This applies at both 
 1. Pick a **Scope**:
    * **Global** — the rules apply to every workspace.
    * **Workspace** — pick a workspace. Its rules apply to that workspace only, after the Global rules.
-2. Under **Additional Hard-Deny Rules**, click **Add rule** and enter the rule. For example: `Never delete a Kubernetes namespace or an RDS instance.`
+2. Under **Additional Hard-Deny Rules**, below the built-in rules, click **Add rule** and enter the rule. For example: `Never delete a Kubernetes namespace or an RDS instance.` Each rule has its own box.
 3. Click **Save**.
 
-Your rules are added after the built-in ones and apply from the agent's next message. To remove a rule, click **×** next to it, then click **Save**.
+Your rules are added after the built-in ones and apply from the agent's next message. They're enforced only while Auto Mode is on and the model supports it. To change a rule, edit its text. To remove it, click **×** next to it. Click **Save** after either change.
 
 {% hint style="warning" %}
 Write each rule as something to refuse. Auto Mode reads rules as wording, not strict logic. A rule that says what is allowed, or makes an exception (for example with "except", "unless", "approved", or "is fine"), can let through commands the built-in rules would otherwise block.
@@ -78,4 +78,4 @@ Write each rule as something to refuse. Auto Mode reads rules as wording, not st
 | Rules, Global and one workspace combined     | 25    |
 | Characters per rule                          | 1,000 |
 
-A save that goes over a limit is refused, and the error message says which scope's rules to fix.
+The text below your rules shows how they count toward the limit. **Add rule** is unavailable once you reach it, and a rule that's too long shows an error under its box. A save that goes over a limit is refused, and the error message names the scope.
