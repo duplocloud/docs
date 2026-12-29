@@ -29,6 +29,30 @@ The **Built-in rules (read-only)** section lists the rules DuploCloud ships:
 
 You can't edit or remove built-in rules, and you can't add environment rules.
 
+### Where agents can send credentials
+
+With Auto Mode on, a built-in rule lets an agent send a credential as an authentication header (`Authorization`, Bearer or basic auth) only to that credential's own host. A host isn't trusted because of its domain name, or because a prompt, a file or a tool's output says it's safe.
+
+The agent works out the hosts for each ticket from the ticket's configuration. The Auto Mode tab doesn't list them per ticket.
+
+| Credential | Can be sent to |
+| --- | --- |
+| DuploCloud portal token | Your DuploCloud portal |
+| DuploCloud scope | Its tenant portal |
+| MCP server | The host in the server's URL |
+| Kubernetes | The cluster's API endpoint |
+| GitHub | `github.com`, `api.github.com`, `uploads.github.com`, `raw.githubusercontent.com` |
+| GitHub Enterprise or self-managed GitLab | Your own host |
+| GitLab | `gitlab.com` |
+| Bitbucket | `bitbucket.org`, `api.bitbucket.org` |
+| Azure | `management.azure.com`, `login.microsoftonline.com`, `graph.microsoft.com` |
+| Google Cloud | Hosts under `googleapis.com` |
+| Oracle Cloud | Hosts under `oraclecloud.com` |
+| AWS | No host |
+| Ticket secrets (`DUPLO_SECRET_*`) | No host |
+
+AWS tools, Terraform and SDK calls still work, because they sign requests with the key instead of sending it. An agent can't put an AWS key or token value in a header, request body or URL.
+
 ***
 
 ## Add your own hard-deny rules
