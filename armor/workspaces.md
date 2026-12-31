@@ -71,6 +71,19 @@ Enter it in the **System Prompt** field on the **Prompt** step, when you create 
 This is distinct from [Agent Memories](agents/agent-memories.md). The System Prompt is a single field that's always injected verbatim into every ticket in the workspace. Memory is a set of files the agent reads on demand, and can be turned off per ticket. If the two conflict, persona instructions take precedence over the System Prompt.
 {% endhint %}
 
+## System Workspaces
+
+The platform provides two built-in Workspaces and manages them for you: the [Admin Workspace](access-control/README.md#the-admin-workspace) and the **Ask AI** Workspace. Neither can be deleted, even if its `delete_protection` metadata is set to `false`. Actions that aren't available are disabled or hidden.
+
+| Action | Admin Workspace | Ask AI Workspace |
+| --- | --- | --- |
+| **Edit** | Available. The Short Name is fixed. | Disabled |
+| **Delete** | Disabled | Disabled |
+| Add, edit, or delete metadata | Available | Not available |
+| Add or remove Scopes | Available | Not available |
+
+On the Ask AI Workspace, you can still manage secrets on the **Secrets** tab.
+
 ## Deleting a Workspace
 
 New Workspaces are **delete-protected** by default: they get a `delete_protection` metadata key set to `true`, and **Delete** stays disabled while it is. To delete a Workspace, open its **Metadata** tab, set `delete_protection` to `false` (or remove the key), then choose **Delete** from the **Actions** menu or the card menu. To create a Workspace without protection, add `delete_protection` = `false` on the **Metadata** step, as shown above.
