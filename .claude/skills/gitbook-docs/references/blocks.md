@@ -82,6 +82,8 @@ Your configuration has been saved successfully.
 
 Use for optional deep-dives, advanced config, FAQ answers, or content that would clutter the main flow.
 
+Keep links and buttons out of `<summary>`. GitBook adds its own "Direct link" to every title, so accessibility scans still report `nested-interactive`; that is a GitBook limitation.
+
 ````markdown
 <details>
 <summary>Advanced Configuration Options</summary>
@@ -146,22 +148,24 @@ Fixed several community-reported issues.
 
 Visual navigation cards. Use for dashboards, feature overviews, linking to related pages.
 
+Link the title text. Don't use `data-card-target`: GitBook renders it as an empty link that screen readers can't name (WCAG 2.4.4).
+
 ```markdown
 <table data-view="cards">
   <thead>
     <tr>
-      <th>Title</th>
-      <th data-card-target data-type="content-ref">Target</th>
+      <th></th>
+      <th></th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Getting Started</td>
-      <td><a href="getting-started/quickstart.md">Quick Start</a></td>
+      <td><a href="getting-started/quickstart.md"><strong>Getting Started</strong></a></td>
+      <td>Set up your first workspace.</td>
     </tr>
     <tr>
-      <td>API Reference</td>
-      <td><a href="api-reference/overview.md">API Docs</a></td>
+      <td><a href="api-reference/overview.md"><strong>API Reference</strong></a></td>
+      <td>Browse the available endpoints.</td>
     </tr>
   </tbody>
 </table>
@@ -205,6 +209,8 @@ Complete documentation in PDF format.
 ---
 
 ## Code blocks with titles
+
+If any line is longer than about 60 characters, add `overflow="wrap"`, as in `{% code overflow="wrap" %}`. Blocks that scroll sideways can't be scrolled by keyboard in every browser (WCAG 2.1.1).
 
 ````markdown
 {% code title="index.js" %}

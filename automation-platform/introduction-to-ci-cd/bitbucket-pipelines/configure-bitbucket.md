@@ -24,6 +24,7 @@ Configure BitBucket Pipelines for use with DuploCloud:
 3. Use [OpenID Connect](https://auth0.com/resources/ebooks/the-openid-connect-handbook?utm\_content=usoidc-openid-openidconnecthandbookebk\&utm\_source=google\&utm\_campaign=amer\_mult\_usa\_all\_ciam-dev\_dg-ao\_auth0\_search\_google\_text\_kw\_utm2\&utm\_medium=cpc\&utm\_term=oidc-c\&utm\_id=aNK4z0000004GwDGAU\&gclid=CjwKCAiAxvGfBhB-EiwAMPakqiIwYI1KhG2WYXEcZfw\_CBsOwuTOKuC4xCq4hTp9-EGTAlySZZ8vphoC-hMQAvD\_BwE) (OIDC) by setting up an OpenID login with [Bitbucket Pipelines](https://support.atlassian.com/bitbucket-cloud/docs/integrate-pipelines-with-resource-servers-using-oidc/). &#x20;
 4. After configuring the OIDC provider by using [AWS IAM](https://docs.aws.amazon.com/singlesignon/latest/userguide/idp.html), the IAM role needs an associated trust relationship. For example:
 
+{% code overflow="wrap" %}
 ```json
 {
     "Version": "2012-10-17",
@@ -44,3 +45,4 @@ Configure BitBucket Pipelines for use with DuploCloud:
     ]
 }
 ```
+{% endcode %}

@@ -35,6 +35,7 @@ An example demonstrating the deployment of DuploCloud infrastructure, tenant, EK
 
 ### Go
 
+{% code overflow="wrap" %}
 ```go
 package main
 
@@ -141,9 +142,11 @@ func main() {
 	})
 }
 ```
+{% endcode %}
 
 ### Python
 
+{% code overflow="wrap" %}
 ```python
 import pulumi
 import pulumi_duplocloud as duplo
@@ -223,9 +226,11 @@ app_lbconfigs = duplo.DuploServiceLbconfigs(resource_name="web-application-lb",
 )
 
 ```
+{% endcode %}
 
 ### TypeScript
 
+{% code overflow="wrap" %}
 ```typescript
 import * as duplocloud from "@duplocloud/pulumi";
 
@@ -302,9 +307,11 @@ const appLbconfigs = new duplocloud.DuploServiceLbconfigs("web-application-lbcon
     }],
 });
 ```
+{% endcode %}
 
 ### C\#
 
+{% code overflow="wrap" %}
 ```csharp
 using System;
 using System.Collections.Generic;
@@ -426,6 +433,7 @@ return await Deployment.RunAsync(() =>
     };
 });
 ```
+{% endcode %}
 
 ## Outputs
 

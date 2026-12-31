@@ -36,6 +36,7 @@ These prerequisites can be customized to fit existing pipelines and conventions 
 
 ### Example Code <a href="#example-code" id="example-code"></a>
 
+{% code overflow="wrap" %}
 ```bash
 trigger:
   batch: true
@@ -91,5 +92,6 @@ steps:
     displayName: Build and Push
 
 ```
+{% endcode %}
 
 <br>

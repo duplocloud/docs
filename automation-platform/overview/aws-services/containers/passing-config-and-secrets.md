@@ -23,9 +23,11 @@ You can use an S3 Bucket to store and pass configuration to the containers:
 
 #### Example: Using an S3 cp command to pass configuration from an S3 bucket
 
+{% code overflow="wrap" %}
 ```bash
 aws s3 cp s3://$S3_BUCKET_NAME/myconfig.json /app/config/config.json
 ```
+{% endcode %}
 
 ### SSM parameter Store
 
@@ -37,19 +39,23 @@ Use the AWS Secrets Manager to set configs and secrets in Environmental Variable
 
 #### Example: Using AWS Secret Manager to set configs and secrets in Environmental Variables
 
+{% code overflow="wrap" %}
 ```
 aws secretsmanager get-secret-value --region us-west-2 
 --secret-id "${ENVIRONMENT}/${PROJECT}/env" 
 --query SecretString --output text | base64 -d > ${ENVIRONMENT_FILE_NAME}
 ```
+{% endcode %}
 
 ## Using ECS Services **to pass configurations and secrets**
 
 Use the ECS Task Definition Secrets fields to set the configuration. For example::
 
+{% code overflow="wrap" %}
 ```bash
 [ { "Name": "X_SERVICE_TOKEN", "VALUE_FROM": "arn:aws:secretsmanager:us-west-2:xxxxxxxxxxxsecret-name-qCV1K8:X_SERVICE_TOKEN::" } ]
 ```
+{% endcode %}
 
 Where _`X_SERVICE_TOKEN`_ is the `Secret` defined in the JSON and _`VALUE_FROM`_ is the AWS secret ARN.
 

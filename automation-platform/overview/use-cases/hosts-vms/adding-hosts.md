@@ -108,6 +108,7 @@ See [Kubernetes StorageClass and PVC](../../../kubernetes-overview/kubernetes-st
 
 If you add custom code for EC2 or ASG Hosts using the **Base64 Data** field, your custom code overrides the code needed to start the EC2 or ASG Hosts and the Hosts cannot connect to EKS. Instead, [use this procedure](adding-hosts.md#adding-custom-code-for-ec2-and-asg-hosts-in-eks) to add custom code directly in EKS.
 
+{% code overflow="wrap" %}
 ```bash
 #!/bin/bash
 set -o xtrace
@@ -116,3 +117,4 @@ set -o xtrace
 # Custom user code:
 echo "hello world"
 ```
+{% endcode %}

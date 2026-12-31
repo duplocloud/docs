@@ -47,6 +47,7 @@ type: kubernetes.io/service-account-token
 3. Run `kubectl -n kube-system describe secret duplo-readonly-token` to fetch the token. This can be used in DuploCloud to import the cluster as a read-only infrastructure.
 4.  With the above token, EKS server URL, and certificate-authority-data, create a `kubeconfig` as follows. The server URL and certificate-authority-data are in the cloud console under the cluster settings. The DuploCloud service account can interact with the Kubernetes cluster with read-only permissions.<br>
 
+    {% code overflow="wrap" %}
     ```
     apiVersion: v1
     kind: Config
@@ -66,3 +67,4 @@ type: kubernetes.io/service-account-token
       user:
         token: <YOUR_BEARER_TOKEN>
     ```
+    {% endcode %}

@@ -34,9 +34,11 @@ Run the [latest DevKit release](https://github.com/duplocloud/devkit/releases/la
 
 To install a release, clone it by its tag, shown on the release page:
 
+{% code overflow="wrap" %}
 ```bash
 git clone --branch <release-tag> https://github.com/duplocloud/devkit my-agent
 ```
+{% endcode %}
 
 To move a DevKit you already have to a release, run `./scripts/upgrade_dev_kit.sh --version <release-tag>`, then `./run.sh`. An upgrade never changes an image version you set yourself, with `--studio-tag` or by editing `.env`. If the `_TAG=` lines in your `.env` don't match the release's `.env.example`, delete them from `.env` and run `./run.sh` again. See [Upgrading](https://github.com/duplocloud/devkit/blob/main/docs/upgrading.md).
 

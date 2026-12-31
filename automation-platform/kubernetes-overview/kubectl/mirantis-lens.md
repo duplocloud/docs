@@ -17,9 +17,11 @@ Integrate Mirantis Lens with DuploCloud by following these steps:
 * Using the DuploCloud UI.&#x20;
 * Using `duploctl`, generate a `kubeconfig` file for Lens connection, as follows:<br>
 
+{% code overflow="wrap" %}
 ```
 duploctl jit update_kubeconfig --plan nonprod01 --tenant $DUPLO_TENANT --host https://$DUPLO_HOST --token $DUPLO_TOKEN
 ```
+{% endcode %}
 
 1. **Add Kubeconfig to Lens:** In Lens, navigate to **Catalog,** click the `+` button to add the `kubeconfig` file, and configure Lens to connect to your Kubernetes cluster.
 2. **Connect to the Cluster:** Lens will prompt for a login through a browser window. For private EKS cluster authentication, ensure VPN connectivity.

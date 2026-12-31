@@ -125,9 +125,11 @@ kubectl get secret duplocloud-agent-token -n kube-system \
 
 **API endpoint** — the cluster's API server URL, paste into the provider in Step 4:
 
+{% code overflow="wrap" %}
 ```bash
 kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}'
 ```
+{% endcode %}
 
 This returns a URL such as `https://k8s-api.internal.example.com:6443`.
 

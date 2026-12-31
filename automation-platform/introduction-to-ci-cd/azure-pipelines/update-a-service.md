@@ -26,6 +26,7 @@ These prerequisites can be customized to fit existing pipelines and conventions 
 
 ### Example Code <a href="#example-code-1" id="example-code-1"></a>
 
+{% code overflow="wrap" %}
 ```bash
 parameters:
 - name: tag_choice
@@ -76,3 +77,4 @@ steps:
       done
     displayName: Update service image
 ```
+{% endcode %}

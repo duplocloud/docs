@@ -20,6 +20,7 @@ Example code below is adapted from Terraform and can also be used with Helm CLI.
 
 1. Deploy the controller Helm chart in the `gharc01` tenant using this Terraform resource as an example:
 
+{% code overflow="wrap" %}
 ```hcl
 resource "helm_release" "runner_scale_set_controller" {
   name      = "runner-scale-set-controller"
@@ -42,6 +43,7 @@ resource "helm_release" "runner_scale_set_controller" {
   ]
 }
 ```
+{% endcode %}
 
 ### Setup Access by Creating a GitHub App
 
@@ -69,6 +71,7 @@ See the upstream [values.yaml](https://github.com/actions/actions-runner-control
    * A listener pod in the tenant where the controller is deployed (e.g., `gharc01`).
 2. In the DuploCloud Portal, go to **Kubernetes** → **Containers** (not **Services**) in each tenant and confirm the pods are running.
 
+{% code overflow="wrap" %}
 ```
 resource "helm_release" "runner_scale_set" {
   # This is the value you enter in the `runs-on` key of GitHub Actions workflows to make them use these runners.
@@ -134,6 +137,7 @@ resource "helm_release" "runner_scale_set" {
   ]
 }
 ```
+{% endcode %}
 
 ## Test the Runners
 

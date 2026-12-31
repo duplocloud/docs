@@ -195,9 +195,11 @@ The Installation ID isn't shown as a field anywhere in GitHub. It's the number a
 3. Find your App in the **Installed GitHub Apps** list and click **Configure**.
 4. Look at the browser's address bar. The URL looks like this:
 
+   {% code overflow="wrap" %}
    ```text
    https://github.com/organizations/<org>/settings/installations/12345678
    ```
+   {% endcode %}
 
    The number at the end (`12345678` in this example) is the **Installation ID**.
 

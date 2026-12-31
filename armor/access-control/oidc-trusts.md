@@ -11,7 +11,7 @@ Each trust says which tokens it accepts: the issuer, the audience, and condition
 ## Prerequisites
 
 * The **Administrator** role
-* A **service account** for the pipeline to act as. Create one under **Administration → Access Control → User** with **Add**: turn on **Service account**, give it a name such as `github-deployer`, and grant it only the permission sets the pipeline needs. See [Users](users.md).
+* A **service account** for the pipeline to act as. Create one under **Administration → Access Control → User** with **Add**: turn on **Service account**, give it a name such as `github-deployer`, and grant it only the permission sets the pipeline needs. A pipeline that [deploys agents](#deploy-agents-from-a-pipeline) needs the **Administrator** role instead. See [Users](users.md).
 
 ***
 
@@ -116,6 +116,7 @@ A trust with no conditions can't issue tokens. Edit it to add one.
 
 Copy the step from the trust's **Pipeline setup** tab. For GitHub Actions it looks like this:
 
+{% code overflow="wrap" %}
 ```yaml
 permissions:
   id-token: write
@@ -129,6 +130,7 @@ steps:
       echo "::add-mask::$HD"
       echo "HELPDESK_TOKEN=$HD" >> "$GITHUB_ENV"
 ```
+{% endcode %}
 
 The step:
 
@@ -137,6 +139,46 @@ The step:
 3. masks the returned API token in the logs and saves it as `HELPDESK_TOKEN` for later steps
 
 Later steps call the API with `Authorization: Bearer $HELPDESK_TOKEN`. The job needs `id-token: write` permission to get its OIDC token.
+
+***
+
+## Deploy agents from a pipeline
+
+Deploying an agent is an administrator's task. With an OIDC trust, a developer can stay a normal user and let a reviewed pipeline deploy for them, and nobody has to store or share an administrator's token.
+
+Set up the service account and the trust like this:
+
+| Where | Setting | Example |
+| --- | --- | --- |
+| Service account | Name | `agent-deployer` |
+| Service account | Role | **Administrator** |
+| OIDC trust | Provider template | **GitHub Actions** |
+| OIDC trust | Condition on `repository_id` | **equals** the ID of the agent's repository |
+| OIDC trust | Condition on `environment` | **equals** `production` |
+| OIDC trust | Act as service account | `agent-deployer` |
+| OIDC trust | Token lifetime | 15 minutes |
+
+In GitHub, set the `production` environment to require an approval, and don't let people approve their own changes.
+
+The pipeline then uses the token it receives as the administrator token for the deploy step. See [Deploy Your Own Agents](../../getting-started/deploy-your-own-agents.md#from-ci).
+
+{% hint style="danger" %}
+Treat this pipeline like an administrator. Its token can do most administrator work until it expires, and an agent's code runs inside the platform. Whoever can change and approve the pipeline has that power too. Limit the trust to one repository, and review every change.
+{% endhint %}
+
+***
+
+## What issued tokens can't do
+
+A token issued through a trust can't make changes that would outlast it, even when the service account is an administrator. The platform refuses to let it create, change or delete:
+
+* users, roles and passwords
+* permission sets and groups
+* API tokens and OIDC trusts
+* identity provider settings
+* provider credentials and global secrets
+
+It can still read these, if the service account can. Workspace and project secrets aren't on the list, so a pipeline with access to them can still update them.
 
 ***
 

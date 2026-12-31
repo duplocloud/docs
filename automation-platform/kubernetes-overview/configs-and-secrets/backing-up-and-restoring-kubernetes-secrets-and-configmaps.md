@@ -46,9 +46,11 @@ Backups are configured via an infrastructure setting in the DuploCloud Portal:
 
 Backups are saved automatically at the configured interval in the following S3 bucket and path structure:
 
+{% code overflow="wrap" %}
 ```
 s3://backups-duplo-xx/YEAR/MONTH/DATE/xx/infra/INFRANAME/k8s/namespaces/TENANTNAMES/
 ```
+{% endcode %}
 
 Backups run automatically, reflect resource changes or deletions, persist even if tenants or infrastructure are deleted, and support multiple AWS regions. Backup operations are tracked in logs and AWS CloudTrail.
 

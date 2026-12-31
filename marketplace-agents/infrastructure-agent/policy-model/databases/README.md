@@ -15,7 +15,7 @@ On AWS, databases are provisioned into the private subnets of the Environment's 
     <tr>
       <th>Title</th>
       <th>Description</th>
-      <th data-card-target data-type="content-ref">Target</th>
+      <th data-type="content-ref">Target</th>
     </tr>
   </thead>
   <tbody>

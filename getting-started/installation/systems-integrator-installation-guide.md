@@ -34,6 +34,7 @@ Replace every value in angle brackets, such as `<ADMIN_EMAIL>`, before applying 
 * A **license token**. Without one the platform starts in a fail-closed state — see [1.12 License token](systems-integrator-installation-guide.md#id-1.12-license-token).
 * Access to the chart registry if your network restricts outbound access to `quay.io`.
 
+{% code overflow="wrap" %}
 ```bash
 # Inspect the latest published chart
 helm show chart oci://quay.io/duplocloud/duplo-ai
@@ -41,6 +42,7 @@ helm show chart oci://quay.io/duplocloud/duplo-ai
 # Inspect a specific version
 helm show chart oci://quay.io/duplocloud/duplo-ai --version <VERSION>
 ```
+{% endcode %}
 
 ***
 
@@ -180,6 +182,7 @@ All configuration lives in a single `values.yaml`.
 {% hint style="warning" %}
 **The chart is the source of truth for values, not this page.** Available values and their defaults change between chart releases. Before you write your values file, pull the annotated defaults and the README from the exact chart version you are installing:
 
+{% code overflow="wrap" %}
 ```bash
 # Full values.yaml with a comment describing every key
 helm show values oci://quay.io/duplocloud/duplo-ai --version <VERSION> > helpdesk-values-defaults.yaml
@@ -187,6 +190,7 @@ helm show values oci://quay.io/duplocloud/duplo-ai --version <VERSION> > helpdes
 # The chart's README, including per-platform examples
 helm show readme oci://quay.io/duplocloud/duplo-ai --version <VERSION> > helpdesk-README.md
 ```
+{% endcode %}
 
 Repeat this on every upgrade and diff against your values file. The tables below cover the values an integrator must decide on; treat the defaults shown as illustrative and defer to `helm show values` where they differ.
 {% endhint %}
@@ -345,6 +349,7 @@ duploAgent:
 
 {% tab title="Azure AI Foundry" %}
 
+{% code overflow="wrap" %}
 ```yaml
 config:
   azureBaseUrl: "https://<RESOURCE>.services.ai.azure.com/anthropic"
@@ -359,6 +364,7 @@ duploAgent:
     - name: AZURE_BASE_URL
       value: "https://<RESOURCE>.services.ai.azure.com/anthropic"
 ```
+{% endcode %}
 
 {% endtab %}
 
@@ -425,6 +431,7 @@ nfs-server:
 
 A platform-neutral starting point. Replace all `<PLACEHOLDER>` values before use, then layer on the ingress annotations and LLM settings for your environment. Check it against `helm show values` for your chart version — keys can be added, renamed, or removed between releases.
 
+{% code overflow="wrap" %}
 ```yaml
 config:
   authFrontendBaseUrl: "https://<APP_HOSTNAME>"
@@ -497,6 +504,7 @@ coreMcp:
 clickhouse:
   enabled: false
 ```
+{% endcode %}
 
 ***
 
@@ -546,15 +554,18 @@ Do **not** use `--wait`. The backup PVC uses `WaitForFirstConsumer` and will cau
 
 After install, read the load-balancer address and create DNS records:
 
+{% code overflow="wrap" %}
 ```bash
 kubectl get ingress -n helpdesk -o jsonpath='{.items[0].status.loadBalancer.ingress[0].hostname}'
 # Or .ip for platforms that assign IPs
 ```
+{% endcode %}
 
 Create CNAME (or A) records for both hostnames pointing to this address.
 
 ### 3.3 Verify infrastructure
 
+{% code overflow="wrap" %}
 ```bash
 # All pods Running
 kubectl get pods -n helpdesk
@@ -571,6 +582,7 @@ kubectl exec -n helpdesk deploy/helpdesk-duplo-agent -- curl -sf http://localhos
 # HTTPS responds
 curl -sI https://<APP_HOSTNAME> | head -5
 ```
+{% endcode %}
 
 ### 3.4 Post-install platform configuration
 
@@ -702,6 +714,7 @@ duploAgent:
 
 When a step fails, collect:
 
+{% code overflow="wrap" %}
 ```bash
 kubectl get pods -n helpdesk -o wide
 kubectl get events -n helpdesk --sort-by='.lastTimestamp' | tail -50
@@ -713,6 +726,7 @@ kubectl get ingress -n helpdesk -o yaml
 helm status helpdesk -n helpdesk
 helm get values helpdesk -n helpdesk
 ```
+{% endcode %}
 
 Include the chart version, Kubernetes version and distribution, cloud or datacenter environment, sanitized values file, relevant events, and pod logs.
 

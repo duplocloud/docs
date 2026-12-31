@@ -8,6 +8,7 @@ When building Docker images, use pipelines as much as possible. This example ass
 
 To publish a new image to AWS Elastic Container Registry (ECR), for example, use the following sample code to publish a new image when the repo is tagged:&#x20;
 
+{% code overflow="wrap" %}
 ```yaml
 pipelines:
   tags:
@@ -25,6 +26,7 @@ pipelines:
             IMAGE_NAME: $BITBUCKET_REPO_SLUG
             TAGS: "latest $BITBUCKET_TAG"           
 ```
+{% endcode %}
 
 {% hint style="info" %}
 **NOTE**: OIDC is `true` when [OIDC Authentication is enabled](configure-bitbucket.md).&#x20;

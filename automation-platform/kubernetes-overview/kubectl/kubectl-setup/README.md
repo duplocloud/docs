@@ -15,15 +15,19 @@ Install `kubectl` on your local computer:
 
 ### **For Linux or macOS**
 
+{% code overflow="wrap" %}
 ```shell
 export KUBECONFIG=/home/duplo/duploinfra-INFRASTRUCTURE_NAME.yaml # INFRASTRUCTURE_NAME is your DuploCloud Infrastructure name.
 ```
+{% endcode %}
 
 ### **For Windows**
 
+{% code overflow="wrap" %}
 ```powershell
 setx KUBECONFIG "%USERPROFILE%\Downloads\duploinfra-INFRASTRUCTURE_NAME.yaml" # INFRASTRU
 ```
+{% endcode %}
 
 ## Downloading `kubeconfig`
 

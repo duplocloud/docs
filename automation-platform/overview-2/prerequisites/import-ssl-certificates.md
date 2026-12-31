@@ -23,10 +23,12 @@ Because Azure supports only PFX files for SSL certificates, you must convert the
 
 To do this, enter the following using the command line:
 
+{% code overflow="wrap" %}
 ```bash
 openssl pkcs12 -export -out certificate.pfx -inkey <CERTIFICATE_PRIVATE_KEY>.key -in <SECURITY_CERTIFICATE_FILE>.crt -certfile <CERTIFICATE_BUNDLE>.crt
 
 ```
+{% endcode %}
 
 {% hint style="warning" %}
 When running this command, you will be prompted to create a password. Save it securely; you'll need it when importing the certificate to Azure KeyVault.

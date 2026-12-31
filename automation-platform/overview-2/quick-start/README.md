@@ -6,6 +6,8 @@ description: >-
 
 # Azure Quick Start
 
+Watch a 5-minute overview of DuploCloud for Microsoft Azure.
+
 {% embed url="https://vimeo.com/738721577" %}
 
 This Quick Start tutorial shows you how to set up an end-to-end cloud deployment. You will create an Azure Infrastructure and Tenant, and by the end of this tutorial, you can view a deployed sample web application.
