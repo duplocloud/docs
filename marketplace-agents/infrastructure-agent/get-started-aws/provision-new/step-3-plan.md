@@ -89,40 +89,42 @@ Click **Start LLM session**. DuploCloud opens an agent ticket for the Plan and t
 
 ![](../../../../.gitbook/assets/plan-step-06.png)
 
-### Step 7 — Agent Lists Available Resources
+### Step 7 — Answer the Agent's Questions
 
-The agent reads the Plan and lists what's available in your account for the Plan's region:
+The ticket opens with the request to configure the Plan, and the agent asks what it needs to know: which Plan, which references to set up, and whether you have the values or want it to look them up. Answer each question and click **Next**, then **Submit answers**.
 
-* **Hosted zones** — Route 53 hosted zones with their IDs
-* **Certificates** — issued ACM certificates with their ARNs
-
-Reply with your picks, in plain language or with the agent's shortcuts:
-
-* `hz 1` — set hosted zone 1 as the primary hosted zone
-* `certs 1,2` — add certificates 1 and 2
-* `skip hz` / `skip certs` — skip a group
-* `amis` — browse AMIs next. Because an account can hold hundreds of AMIs, the agent asks for a filter (by name, by tag, or the latest 20) before it lists them.
-
-The agent may start by asking what you'd like to do. If it does, ask it to list the hosted zones and certificates for the Plan.
+To choose from what's in your account, ask the agent to list the hosted zones and issued certificates and let you pick. The questions can differ from run to run.
 
 ![](../../../../.gitbook/assets/plan-step-07.png)
 
-### Step 8 — Plan Updated
+### Step 8 — Pick the Hosted Zone and Certificates
 
-When you reply with your selections, the agent re-reads the current Plan, merges your picks into it, and confirms the result:
+The agent looks up your public Route 53 hosted zones and issued ACM certificates in the Plan's region, and shows them as lists. Select the ones to use, click **Next** to move from hosted zones to certificates, and click **Submit answers**.
+
+For AMIs, the agent asks for a filter first (by name, by tag, or the latest), because an account can hold hundreds of them.
+
+![](../../../../.gitbook/assets/plan-step-08.png)
+
+### Step 9 — Plan Updated
+
+The agent reads the current Plan, adds your picks and confirms the result:
 
 * **Primary hosted zone** — replaced by your pick
 * **Certificates** and **AMIs** — your picks are added to any already on the Plan, without duplicates
 
 The agent only reads from AWS. It doesn't create, change, or delete any AWS resource, and it writes only to the Plan. You can ask the agent again at any time, or edit the Plan directly.
 
-![](../../../../.gitbook/assets/plan-step-08.png)
-
-### Step 9 — Review the Result
-
-Back on the Plan detail page, the **Result** view shows what the Plan now references, with tabs for **Primary hosted zone**, **Certificates**, **AMIs** and **KeyVault Certificates**. Switch between **Spec** and **Result** at the top right. The **Resources** panel shows the updated counts.
-
 ![](../../../../.gitbook/assets/plan-step-09.png)
+
+{% hint style="info" %}
+If the agent says it was refused access to the Plan, reply **Use the duplo-aws-infra skill to add my selections to this plan.** Your picks aren't lost.
+{% endhint %}
+
+### Step 10 — Review the Result
+
+Back on the Plan detail page, the **Result** view shows what the Plan now references, with tabs for **Primary hosted zone**, **Certificates**, **AMIs**, **OCI Certificates** and **KeyVault Certificates**. Switch between **Spec** and **Result** at the top right. The **Resources** panel shows the updated counts.
+
+![](../../../../.gitbook/assets/plan-step-10.png)
 
 ## Next step
 

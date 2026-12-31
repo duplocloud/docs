@@ -62,13 +62,13 @@ Every resource has a status. **Pending** means it's waiting to start, **Provisio
 
 Networks, clusters, cluster add-ons, resource groups, namespaces, node groups, RDS databases, ElastiCache and Azure virtual machines are provisioned through a ticket. Open the resource and follow the link to its ticket to watch each step. Other resources, such as queues, buckets and most Kubernetes resources, are created directly through the cloud or Kubernetes API, so they're ready within seconds.
 
-Each resource page shows **Spec**, what you asked for, and the result the agent reported, such as IDs, endpoints and ARNs. To change a resource, edit it. The agent applies only the difference.
+Each resource page shows **Spec**, what you asked for, and the result the agent reported, such as IDs, endpoints and ARNs. To change a resource, edit it, if its type can be edited. The agent applies only the difference.
 
 ### When the agent needs you
 
-- **Awaiting Approval:** the agent has a plan and waits for you before it changes anything. Open the ticket, read the plan, and approve or reject it. On a cluster, select **Review and Approve**. Replacing an ElastiCache cluster and creating an EKS node group ask for approval. See [Tickets](../../armor/tickets.md).
+- **Awaiting Approval:** the agent has a plan and waits for you before it changes anything. Open the ticket, read the plan, and approve or reject it. On a cluster, select **Review and Approve**. Replacing an ElastiCache cluster asks for approval. See [Tickets](../../armor/tickets.md).
 - **Blocked:** the agent has a question. Answer it in the ticket.
-- **Failed:** see the resource's faults and its ticket, fix the cause, then edit the resource and save it to try again. A cluster has no edit option: deprovision it and create it again. See [Troubleshooting](troubleshooting.md).
+- **Failed:** see the resource's faults and its ticket, fix the cause, then edit the resource and save it to try again. A cluster or a resource group has no edit option: deprovision it and create it again. See [Troubleshooting](troubleshooting.md).
 
 ## Read Faults
 

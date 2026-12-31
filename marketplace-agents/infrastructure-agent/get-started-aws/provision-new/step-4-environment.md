@@ -76,7 +76,7 @@ Click **Create & Provision**.
 
 DuploCloud creates the Resource Group and opens its page inside the environment. The **Provisioning Status** panel tracks its status while the agent provisions it, and shows **Ready** when it completes. Once provisioned, the **Result** view lists the resources it created: the security group, the ALB security group, the IAM role ARN and name, and the KMS key ARN and alias. The **Subnets** panel lists the subnets the Resource Group inherited from its network.
 
-The environment's navigation on the left opens up for the selected Resource Group: **Overview**, **Micro Services**, **Kubernetes** (Namespaces, Nodes, Workloads, Configs, Storage, Helm, Networks), **Cloud Resources** (Hosts, KMS Keys, Serverless, Storage, Databases, Analytics, Messaging, Networks, Configs, Access Grants, App Integration), and **Observability**.
+The environment's navigation on the left opens up for the selected Resource Group: **Overview**, **Micro Services**, **Kubernetes** (Namespaces, Nodes, Workloads, Configs, Storage, Helm, Networks), if the Resource Group has a cluster, **Cloud Resources** (Hosts, KMS Keys, Serverless, Storage, Databases, Analytics, Messaging, Networks, Configs, Access Grants, App Integration), and **Observability**.
 
 ![](../../../../.gitbook/assets/environment-step-06.png)
 
@@ -90,27 +90,15 @@ Click **Track Status** to open the agent ticket that provisions the Resource Gro
 
 ### Step 8 — Agent Ticket Opens
 
-The agent opens a ticket titled **ResourceGroup Resource Management - prod-resourcegroup-1** and uses the `duplo-aws-infra` skill. It reads the sub-skill file for `aws-resource-group` provisioning, sets up AWS credentials, reads the Resource Group spec, and begins Phase 1.
+The agent opens a ticket for the Resource Group and uses the `duplo-aws-infra` skill. It reads your configuration, confirms that the region and VPC exist, and checks whether a CloudFormation stack for this Resource Group already exists. If there isn't one, it creates the stack.
 
 ![](../../../../.gitbook/assets/environment-step-08.png)
 
-### Step 9 — Inputs Validated & Stack Check
+### Step 9 — Provisioning Complete
 
-**Phase 1** resolves the variables from the Resource Group spec (Resource Group ID, workspace, region and VPC ID) and confirms that the region and the VPC both exist.
-
-**Phase 2** derives the CloudFormation stack name from the Resource Group, and the agent then checks whether a stack with that name already exists, so provisioning isn't duplicated.
+When the stack finishes, the agent saves the results, marks the Resource Group **Complete**, and lists what it created:
 
 ![](../../../../.gitbook/assets/environment-step-09.png)
-
-### Step 10 — Stack Submitted
-
-Finding no existing stack, the agent submits the CloudFormation stack in **Phase 3** and polls its events, posting status updates and partial results as each resource completes: the security groups, IAM policies, IAM role and KMS key.
-
-![](../../../../.gitbook/assets/environment-step-10.png)
-
-### Step 11 — Provisioning Complete
-
-In **Phase 4** the agent reads the stack outputs, looks up the security group and role names, writes the `output.json` file, posts the results and marks the Resource Group **Complete**. The completion summary lists the provisioned resources:
 
 | Resource               | ID                                                              |
 | ---------------------- | --------------------------------------------------------------- |
@@ -135,8 +123,6 @@ You can add your own statements to `duplo-rg-common` in AWS. DuploCloud only upd
 {% hint style="info" %}
 If your account doesn't allow DuploCloud to create or change IAM policies, create the policy yourself and give its ARN to the AWS Provider. See [Use your own common IAM policy](../../../../getting-started/integrating-providers/amazon-web-services-aws.md#use-your-own-common-iam-policy).
 {% endhint %}
-
-![](../../../../.gitbook/assets/environment-step-11.png)
 
 ## Next step
 

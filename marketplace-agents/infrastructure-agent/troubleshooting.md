@@ -14,8 +14,9 @@ Start with the resource's faults: open the resource, or **Infrastructure > Fault
 | --- | --- | --- |
 | **Infrastructure** isn't in the left menu | The agent isn't activated, or the platform is older than 1.1.0. | Activate it in **Marketplace > Agent Marketplace**. See [Set Up](set-up.md). |
 | The **Account (Scope)** list is empty | The workspace has no cloud scope. | Add the cloud account as a provider and attach a scope to the workspace. See [Connect a cloud account](set-up.md#connect-a-cloud-account). |
-| A resource stays **Failed** | The agent hit an error it couldn't get past, often a missing permission or a cloud quota. | Read the fault and the ticket. Fix the cause, then edit the resource and save it to try again. A cluster has no edit option: deprovision it and create it again. |
+| A resource stays **Failed** | The agent hit an error it couldn't get past, often a missing permission or a cloud quota. | Read the fault and the ticket. Fix the cause, then edit the resource and save it to try again. A cluster or a resource group has no edit option: deprovision it and create it again. |
 | A new AWS cluster is **Ready**, but its **Attributes** are empty and resource groups don't list it | The cloud account connects with access keys. The agent sets up the cluster's Kubernetes connection and add-ons only when the account connects with an IAM role. | Connect the AWS account with an IAM role before you create the cluster. See [Connect a cloud account](set-up.md#connect-a-cloud-account). |
+| A node group on an EKS Auto Mode cluster stays **Provisioning**, and its nodes are `NotReady` | Auto Mode clusters don't include the networking add-ons that node groups need. | Add the `vpc-cni` and `kube-proxy` EKS add-ons to the cluster. |
 | A resource stays **Provisioning** | The ticket is still running, or it stopped. | Open the ticket. A run that goes past its time limit shows as a fault. |
 | **Awaiting Approval** | The agent waits for you before it changes anything. | Open the ticket and approve or reject the plan. |
 | **Blocked** | The agent has a question. | Answer it in the ticket. |

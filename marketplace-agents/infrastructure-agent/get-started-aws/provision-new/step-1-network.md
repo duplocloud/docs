@@ -73,99 +73,25 @@ DuploCloud creates the network and opens its detail page. The header shows the a
 
 ### Step 6 — Agent Ticket Opens
 
-The agent uses the `duplo-aws-infra` skill and begins by reading the `aws-network-baseline.md` skill file to load its instructions.
+The ticket starts with the request DuploCloud sent: provision the network with the `duplo-aws-infra` skill, using the configuration from your form. The agent reads the skill and the configuration, then checks the region, the availability zones and the address range. It also confirms that no stack for this network exists yet and that no other VPC in the region uses the same CIDR.
+
+Expand **I ran the following commands** to see exactly what the agent ran.
 
 ![](../../../../.gitbook/assets/network-step-06.png)
 
-### Step 7 — Parameters Parsed
+### Step 7 — Stack Created
 
-The agent sets up AWS credentials, then parses the network spec into structured parameters:
+The agent works out the subnet ranges and deploys a CloudFormation stack with the VPC, subnets, internet gateway, NAT gateway, route tables and subnet groups. This usually takes a few minutes. When the stack reaches `CREATE_COMPLETE`, the agent reads its outputs and looks up the details CloudFormation doesn't return, such as available IPs and route table associations.
 
-* `NETWORK_NAME`, `REGION`, `VPC_CIDR`, `azs`, `subnet_mask`
-* `NAT_MODE` (e.g. `SingleAz`), `ENABLE_DNS`, `ENABLE_FLOW_LOGS`
-* `FLOW_LOGS_RETENTION_DAYS`, `ENV_TAG`
-* Custom subnet CIDRs and the helpdesk VPC peering settings, when set
-
-If helpdesk VPC peering is enabled but no helpdesk VPC can be resolved, the agent skips peering for this run and records a warning (Step 1.1a). Provisioning continues for everything else.
-
-These values drive every subsequent step of the provisioning workflow.
+When helpdesk VPC peering is on, the stack also creates the peering request, this VPC's routes to the helpdesk VPC and an inbound HTTPS rule. DuploCloud then accepts the connection and adds the matching routes on the helpdesk side. If the agent can't find a helpdesk VPC, it skips peering, records a warning and provisions everything else.
 
 ![](../../../../.gitbook/assets/network-step-07.png)
 
-### Step 8 — Phase 1: Validate
+### Step 8 — Provisioning Complete
 
-The agent runs **Phase 1 — Parse & Validate**:
-
-* **Step 1.2** — Validates the region exists and is accessible
-* **Step 1.3** — Resolves availability zone names (e.g. `us-east-1a`, `us-east-1b`) for the selected region
-* **Steps 1.4–1.7** — Validates the VPC CIDR, AZ count, NAT mode and subnet mask, and computes the full CIDR layout
-* **Steps 1.8–1.9** — Resolves the platform context and posts its first status update
+The agent saves the results to the network, marks it **Complete**, and lists what it created: the VPC, the public and private subnets, the NAT gateway, the route tables, the security group and the subnet groups. The exact wording differs from run to run.
 
 ![](../../../../.gitbook/assets/network-step-08.png)
-
-### Step 9 — Phase 2: Compute
-
-**Phase 2 — Compute** calculates the exact subnet CIDRs and resource counts:
-
-* **Step 2.1** — Computes public and private subnet CIDRs per AZ from the VPC CIDR block (or uses your custom CIDRs)
-* **Step 2.2** — Determines NAT configuration (EIP count, NAT count, private route table count)
-* **Step 2.3** — Tallies the total number of AWS resources to be created
-
-Then **Phase 3 — Provision via CloudFormation** begins with Step 4.0 deriving the CloudFormation stack name.
-
-![](../../../../.gitbook/assets/network-step-09.png)
-
-### Step 10 — Pre-flight Checks
-
-Before creating the stack the agent runs two pre-flight checks:
-
-* **Step 4.1** — Checks whether the stack already exists to avoid duplicate provisioning
-* **Step 4.1b** — VPC CIDR preflight: confirms no existing VPC uses the same CIDR block in the account
-
-If both checks pass, the agent proceeds to stack creation.
-
-![](../../../../.gitbook/assets/network-step-10.png)
-
-### Step 11 — CloudFormation Stack Created
-
-* **Step 4.2** — Deploys the CloudFormation template, creating the stack
-* **Step 4.3** — Starts an event-stream polling loop that tracks stack events in real time for up to 15 minutes, reporting each resource as it is created
-
-When helpdesk VPC peering is enabled, the stack also creates the peering request, this VPC's routes to the helpdesk VPC and an inbound HTTPS rule. DuploCloud then accepts the connection and adds the matching routes on the helpdesk side.
-
-![](../../../../.gitbook/assets/network-step-11.png)
-
-### Step 12 — Stack Outputs Retrieved
-
-**Phase 5 — Finalize** begins once the stack completes:
-
-* **Step 5.1** — Reads all stack outputs (VPC ID, subnet IDs, route table IDs, NAT gateway ID, subnet group names, etc.)
-
-![](../../../../.gitbook/assets/network-step-12.png)
-
-### Step 13 — Runtime Details Enriched
-
-* **Step 5.2** — Queries AWS at runtime to enrich the output with additional subnet metadata (available IPs, public IP mapping, route table associations, NAT gateway details) that CloudFormation outputs alone don't include
-
-![](../../../../.gitbook/assets/network-step-13.png)
-
-### Step 14 — Output Written
-
-* **Step 5.3** — Builds the structured `output.json` file from the enriched data, validated against the skill's output schema, for downstream provisioning steps (Plan, Cluster, Environment)
-* **Step 5.4** — Posts the full results and the final status to the platform
-
-![](../../../../.gitbook/assets/network-step-14.png)
-
-### Step 15 — Provisioning Complete
-
-The agent reports **Step 5.5 — Completion summary**. The network baseline is fully provisioned. The summary confirms:
-
-* VPC created with the specified CIDR in the selected region
-* Public and private subnets across the selected AZs
-* NAT gateway with an associated Elastic IP (if enabled)
-* Internet gateway, route tables, and RDS and ElastiCache subnet groups
-
-![](../../../../.gitbook/assets/network-step-15.png)
 
 ## Next step
 
