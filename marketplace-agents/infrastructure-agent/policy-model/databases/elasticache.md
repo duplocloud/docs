@@ -1,5 +1,5 @@
 ---
-description: Amazon ElastiCache clusters inside a Resource Group: Redis, Valkey and Memcached.
+description: Amazon ElastiCache clusters (Redis, Valkey and Memcached) inside a Resource Group.
 ---
 
 # ElastiCache
