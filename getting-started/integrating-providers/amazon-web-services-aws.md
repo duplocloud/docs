@@ -89,7 +89,7 @@ The provider appears in the list with a success notification.
 
 ### Use your own common IAM policy
 
-Every Resource Group role in the account carries a shared IAM policy, `duplo-rg-common`, which DuploCloud creates and keeps up to date (see [Shared IAM policy](../../aws-extension/aws-extension/quick-start/provision-new/step-4-environment.md#shared-iam-policy-duplo-rg-common)). If your account's IAM rules don't allow DuploCloud to create or change IAM policies, supply your own instead:
+Every Resource Group role in the account carries a shared IAM policy, `duplo-rg-common`, which DuploCloud creates and keeps up to date (see [Shared IAM policy](../../marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-4-environment.md#shared-iam-policy-duplo-rg-common)). If your account's IAM rules don't allow DuploCloud to create or change IAM policies, supply your own instead:
 
 1. In AWS, create a customer-managed IAM policy with the permissions your Resource Group roles need.
 2. In the **Add Provider** form (or when editing the provider), add a **Metadata** entry with the key `rgCommonPolicyArn` and the policy's full ARN as the value, for example `arn:aws:iam::123456789012:policy/my-rg-common`.
