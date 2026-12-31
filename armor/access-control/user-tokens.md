@@ -41,6 +41,8 @@ The Profile page shows your user info and, at the bottom, the **API Tokens** tab
 
 ![Profile page](../../.gitbook/assets/user-tokens-step-03-profile-page.png)
 
+<!-- screenshot-needed: Full Profile page in a standalone deployment, showing the User Info card with the Default Workspace field and the API Tokens table -->
+
 ### Step 2 — Click Create Token
 
 In the **API Tokens** section, click **Create Token**. The **Create API Token** dialog opens with two fields: **Token Name** and **Expiry Date**.
