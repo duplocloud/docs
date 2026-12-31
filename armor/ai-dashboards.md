@@ -4,6 +4,10 @@ description: Have the agent build dashboards from any connected provider, for ob
 
 # AI Dashboards
 
+{% hint style="info" %}
+In release 1.0.0 and later, the Observability, Cost and Security dashboards and templates are hidden: they do not appear under **Analytics** in the sidebar, and dashboards are not offered when you place an agent. Existing dashboards and data are not removed.
+{% endhint %}
+
 DuploCloud's agentic dashboarding lets you create purpose-built dashboards for any data source connected as a provider — cloud accounts, Kubernetes clusters, incident management systems, cost tracking platforms, and more. Dashboards are organized into categories — **Observability**, **Cost**, **Security**, and **Others** — and can be scoped to a single workspace or shared globally across your organization.
 
 The workflow is template-driven. An AI agent builds a reusable **Dashboard Template** that defines the layout, panels, and data-fetching logic. Once a template is published it can be instantiated as many times as needed — each instance connected to a different scope (a different cloud account, cluster, or environment) — without rerunning the agent.
