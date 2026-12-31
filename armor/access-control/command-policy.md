@@ -6,15 +6,15 @@ description: Set which shell commands agents may run without asking and which th
 
 Command Policies let administrators define, once, which shell commands an agent may run without asking and which it may never run — applied platform-wide, per workspace, or per project, rather than set up by hand on every ticket. A **Command Policy Definition** holds the regex rules, and a **Command Policy Mapping** applies a definition to a scope.
 
-Go to **Administration → Access Control → Command Policy**.
+Go to **Administration → Guardrails → Command Policy**. Command Policy used to be a tab under Access Control; old links to it redirect to the new location.
 
-![Command Policy tab](../../.gitbook/assets/command-policy-step-01-definitions.png)
+![Command Policy page under Guardrails with the Policies and Mappings tabs and a Not mapped badge](../../.gitbook/assets/armor-access-control-command-policy-command-policy-page-under-guardrails-sho.png)
 
 ***
 
 ## Command Policy Definitions
 
-The **Command Policy Definition** tab lists every definition. The cards at the top summarize them: how many there are, the total allow and block patterns, and the most recently modified. The table shows each definition's description and a preview of its allow and block patterns.
+The **Policies** tab lists every Command Policy Definition. The cards at the top summarize them: how many there are, the total allow and block patterns, and the most recently modified. The table shows each definition's description and a preview of its allow and block patterns.
 
 A definition holds two lists of regular expressions, one per line:
 
@@ -40,15 +40,15 @@ Click **Create**. Every pattern is checked when you save, and an invalid regex i
 Patterns are matched case-insensitively, and anywhere in the command — `kubectl get` also matches `sudo kubectl get pods`. Start a pattern with `^` to match only from the beginning of the command, as in `^kubectl get `.
 {% endhint %}
 
-A definition does nothing on its own until a mapping applies it. A definition can't be deleted while an active mapping still references it — delete the mapping first.
+A definition does nothing on its own until a mapping applies it. Definitions with no active mapping show a **Not mapped** badge in the list. A definition can't be deleted while an active mapping still references it — delete the mapping first.
 
 ***
 
 ## Command Policy Mappings
 
-Click the **Command Policy Mapping** tab. A mapping binds a definition to a level and, for Workspace and Project levels, to one or more targets. The cards at the top show how many mappings there are, how many definitions they reference, and whether a System-wide mapping exists. The table shows each mapping's policy definition, level, and target.
+Click the **Mappings** tab. A mapping binds a definition to a level and, for Workspace and Project levels, to one or more targets. The cards at the top show how many mappings there are, how many definitions they reference, and whether a System-wide mapping exists. The table shows each mapping's policy definition, level, and target.
 
-![Command Policy Mapping tab](../../.gitbook/assets/command-policy-step-04-mappings.png)
+![Mappings tab of the Command Policy page under Guardrails, with summary cards and one mapping](../../.gitbook/assets/armor-access-control-command-policy-mappings-tab-of-the-command-policy-page.png)
 
 ### Add a Command Policy Mapping
 
