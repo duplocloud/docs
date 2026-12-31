@@ -133,7 +133,7 @@ When the stack finishes, the agent saves the results, marks the node group **Com
 ![](../../../../.gitbook/assets/workloads-step-10.png)
 
 {% hint style="warning" %}
-**On an EKS Auto Mode cluster**, add the `vpc-cni` and `kube-proxy` EKS add-ons before you create a node group. Auto Mode doesn't include them, and without them the new nodes stay `NotReady` and the node group stays in **Provisioning**.
+**On an EKS Auto Mode cluster**, add the `vpc-cni` and `kube-proxy` EKS add-ons in AWS (the EKS console or `aws eks create-addon`) before you create a node group. The cluster's **Attributes** page skips them on Auto Mode clusters. Auto Mode doesn't include them, and without them the new nodes stay `NotReady` and the node group stays in **Provisioning**.
 {% endhint %}
 
 ### Step 11 — Micro Services List
