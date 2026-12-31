@@ -10,6 +10,10 @@ The limit is checked before each message is sent to the agent. Once spend for th
 
 Daily limits reset at UTC midnight. Monthly limits reset on the first day of the next month (UTC).
 
+A blocked message stays in the ticket's chat with the error below it, so you can still see why it wasn't answered after you refresh the page or reopen the ticket. It has no **Retry** option. Send the message again after the limit resets or an administrator raises it.
+
+If the ticket is still working on an earlier message or has messages waiting in the queue, the blocked message may instead be marked **Failed**, with a **Retry** option. It isn't kept after a refresh.
+
 ***
 
 ## Quota Definitions
