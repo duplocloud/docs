@@ -49,4 +49,4 @@ Then activate agents from the Marketplace in your new portal, or deploy the agen
 
 ## Get help
 
-Stuck on a step, or not sure which path fits? [Join the DuploCloud community on Slack](https://join.slack.com/t/duplocloudcommunity/shared_invite/zt-4giaauoyc-qWZS7cCJo36iUV18BeesPg) and ask the DuploCloud team and other people running DuploCloud.
+Stuck on a step, or not sure which path fits? [Join the DuploCloud community on Slack](https://duplocloud.com/slack-community) and ask the DuploCloud team and other people running DuploCloud.
