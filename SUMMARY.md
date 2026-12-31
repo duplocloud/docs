@@ -101,6 +101,11 @@
       * [Step 4: Create an Environment](marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-4-environment.md)
       * [Step 5: Deploy Workloads](marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-5-workloads.md)
       * [Step 6: Add Databases](marketplace-agents/infrastructure-agent/get-started-aws/provision-new/step-6-databases.md)
+* [Terraform Agent](marketplace-agents/terraform-agent/README.md)
+  * [Set Up](marketplace-agents/terraform-agent/set-up.md)
+  * [Use](marketplace-agents/terraform-agent/use.md)
+  * [Permissions and Safety](marketplace-agents/terraform-agent/permissions-and-safety.md)
+  * [Troubleshooting and FAQ](marketplace-agents/terraform-agent/troubleshooting.md)
 
 ## Deploy to Your Cloud
 
