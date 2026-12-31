@@ -784,6 +784,18 @@ What DuploCloud does receive:
 
 <details>
 
+<summary>I left the UI open while DuploCloud was upgraded. Do I need to refresh the page?</summary>
+
+No. The UI checks periodically, and when you return to the tab, whether a new version has been deployed. When it finds one, it shows a **New version available** notice with a **Reload now** button. Click **Reload now**, or dismiss the notice with the ×. If you dismiss it, the UI loads the new version the next time you go to a different page, so text you've typed on the current page isn't lost. If the tab has been in the background for more than an hour, the UI reloads when you return to it, unless you've typed into a text field.
+
+If part of the UI fails to load after an upgrade, it tries once to load the page again. If that fails too, it shows **Couldn't load this page** or **Part of this page couldn't load**. Refresh your browser to fix it.
+
+![The "New version available" notice with a Reload now button, shown at the top of the DuploCloud UI](.gitbook/assets/faqs-the-new-version-available-notice-with-a.png)
+
+</details>
+
+<details>
+
 <summary>Who is responsible for the AI's mistakes, and how do we protect against them?</summary>
 
 Agents act on your behalf, within the access and approvals you set, so your team decides what each agent can reach and which actions need a person's sign-off. The platform is built to make those decisions enforceable: scoped access, approval by default, command policies and a full audit trail. See [How do you protect our environment from the AI agent?](#how-do-you-protect-our-environment-from-the-ai-agent)
