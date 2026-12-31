@@ -15,7 +15,7 @@ These pages describe the Terraform Agent version 2.0.0.
 
 ## What it does
 
-1. **Imports your repository.** It walks the repository for root modules, reads each module's S3 backend, checks which states exist in your AWS account, and groups them into environments. You see a preview and confirm before anything is saved.
+1. **Imports your repository.** It walks the repository for root modules, reads each module's S3 backend, checks which states exist in your AWS account, and groups them into environments. If it finds more than one environment, it shows a preview and you confirm before anything is saved.
 2. **Shows each state's resources.** Resources are grouped into tabs such as **Networking**, **Database** and **Kubernetes**, with a detail view for common AWS, Kubernetes and DuploCloud resource types.
 3. **Plans automatically.** Each state is planned as soon as it's imported. A banner shows when there are pending changes, and the **Plan Diff** tab shows every attribute that would change.
 4. **Applies and destroys when you click.** **Apply** runs the state's apply command. **Destroy** asks you to type the state's name first.
@@ -37,13 +37,12 @@ Platform and DevOps teams whose infrastructure already lives in Terraform, and w
 
 ## Where to find it
 
-After activation, a **Terraform** section appears in the left menu:
+The Marketplace lists this agent as **Terraform Agent**. In the app it's called **Terraform**: after activation, a **Terraform** section appears in the left menu.
 
 | Menu item | What it is |
 | --- | --- |
 | **Deployments** | The repositories you've imported. Create, edit and delete them, and see what each import found. |
 | **Environments** | The environments found in those repositories. Open one to work with its states: resources, plans, applies, outputs and history. |
-| **Faults** | Failed imports and actions, with links to what failed. |
 
 Deployments, environments and states belong to the workspace they were created in.
 

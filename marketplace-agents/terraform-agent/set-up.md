@@ -8,6 +8,7 @@ Activating the agent and connecting Git and AWS is a job for a DuploCloud admini
 
 ## Before you start
 
+- Requires DuploCloud AI platform 1.1.0 or later.
 - A **Terraform repository** on github.com, gitlab.com or bitbucket.org, with one or more root modules that have been applied.
 - **State in Amazon S3.** Each root module needs an `s3` backend. A DynamoDB lock table is fine. Other backends aren't supported.
 - An **AWS account** where those states and resources live, and an AWS identity DuploCloud can use there. See [AWS permissions](#aws-permissions).
@@ -17,7 +18,7 @@ Activating the agent and connecting Git and AWS is a job for a DuploCloud admini
 
 1. Open **Marketplace > Agent Marketplace** and find **Terraform Agent**. Search for `Terraform`, or filter on **Provisioning & IaC**.
 2. Select **Activate**. See [Agent Marketplace and Buying Agents](../../getting-started/marketplace.md) for what happens next.
-3. When it finishes, a **Terraform** section with **Deployments**, **Environments** and **Faults** appears in the left menu.
+3. When it finishes, a **Terraform** section with **Deployments** and **Environments** appears in the left menu. The app uses the shorter name **Terraform** for this agent.
 
 ## 2. Connect your Git host
 
@@ -57,8 +58,6 @@ If a provider in your code assumes a role in another account, the identity also 
 ## Open the form
 
 Open **Terraform > Deployments** and select **Create deployment**.
-
-<!-- screenshot: terraform-agent-01-create-form -->
 {% endstep %}
 
 {% step %}
@@ -74,33 +73,33 @@ Open **Terraform > Deployments** and select **Create deployment**.
 | **Git Reference** | The branch, tag or commit to import, for example `main`. |
 | **Environment Names** | Optional. A comma-separated list such as `prod, staging`, to import only those environments. Leave it empty to import all of them. |
 | **Skills** | Optional. Extra skills for the agent to use. |
+
+![The Create Terraform Deployment form, filled in for a GitHub repository](../../.gitbook/assets/terraform-agent-01-create-form.png)
 {% endstep %}
 
 {% step %}
 ## Import
 
-Select **Import**. The deployment opens with status **Processing** while the agent reads the repository and your AWS account. Select **Track Status** to follow it in the agent's chat. A typical import takes several minutes.
+Select **Import**. The deployment opens with status **Pending**, then **Provisioning**, while the agent reads the repository and your AWS account. Select **Track Status** to follow it in the agent's chat. An import usually takes a few minutes.
 {% endstep %}
 
 {% step %}
 ## Answer the agent
 
-The agent may stop and ask you something in the chat before it saves:
+If the agent finds a single environment and has everything it needs, it saves without asking. Otherwise it stops and asks you in the chat:
 
 - **Confirm the environments.** If it found more than one environment, or the list changed since the last import, the deployment shows **Awaiting your approval**. Select **Review**, then reply `yes` to import them all, or `skip <name>` to leave one out.
 - **Missing information.** If a provider alias needs a scope or a role ARN, or a state file can't be read, the deployment shows **Provisioning blocked** with the question. Answer it in the chat.
 
-The chat shows a preview, **Extracted Environments**, with each environment, its states and their resources.
-
-<!-- screenshot: terraform-agent-02-extract-preview -->
+When it asks you to confirm, the chat shows a preview, **Extracted Environments**, with each environment, its states and their resources.
 {% endstep %}
 
 {% step %}
 ## Check the result
 
-When the status is **Complete**, the deployment's **Result** view lists the imported and skipped environments. Each state is planned straight away. Open **Terraform > Environments** to see them.
+When the status is **Ready**, the deployment's **Result** view shows how many environments were imported and skipped. The **Extracted Environments** and **Skipped Environments** tabs list them. Each state is planned straight away. Open **Terraform > Environments** to see them.
 
-<!-- screenshot: terraform-agent-03-deployment-result -->
+![A deployment's Result view with status Ready and one extracted environment](../../.gitbook/assets/terraform-agent-02-deployment-result.png)
 {% endstep %}
 {% endstepper %}
 
@@ -130,7 +129,7 @@ The Terraform Agent uses DuploCloud access control on the workspace. In **Admini
 
 | Check | Where | You should see |
 | --- | --- | --- |
-| The import worked | **Terraform > Deployments** | Status **Complete**, and the environments listed under **Result**. |
+| The import worked | **Terraform > Deployments** | Status **Ready**, and the environments listed under **Result**. |
 | States were planned | **Terraform > Environments**, then an environment | Each state shows a plan in **Execution History**. "No changes" means your code matches what's deployed. |
 | The agent can read state | A state's **Overview** | **Total resources** matches what you expect, and the resource tabs on the left are filled. |
 

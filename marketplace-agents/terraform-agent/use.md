@@ -17,14 +17,14 @@ The main panel has four tabs:
 
 | Tab | What it shows |
 | --- | --- |
-| **Overview** | Total resources, the state backend and state file path, the branch, var files, the Terraform version, and the **Plan**, **Apply** and **Destroy** commands. Banners at the top show pending changes and sync status. |
+| **Overview** | Total resources, the state backend and state file path, the branch, var files, the Terraform version, and the **Plan**, **Apply** and **Destroy** commands. Banners below them show pending changes and sync status. |
 | **Plan Diff** | The latest plan: counts to add, change, destroy and replace, and each resource's changed attributes, before and after. |
 | **Execution History** | Every plan and apply, with its result, diff and console output. Runs in progress stream live. |
 | **Outputs** | The state's outputs, read live from the state file. Sensitive outputs show **sensitive — hidden**. |
 
 The **Actions** menu has **Plan**, **Apply**, **Edit**, **Resync** (only when your copy is behind), **Destroy** and **Delete**.
 
-<!-- screenshot: terraform-agent-04-state-overview -->
+![A state's Overview tab: resources, backend, commands and a pending changes banner](../../.gitbook/assets/terraform-agent-03-state-overview.png)
 
 ## Plan
 
@@ -36,7 +36,7 @@ Each state is planned once, automatically, when it's imported. To plan again:
 
 When the plan finishes, the **Overview** shows a pending changes banner if anything would change. Select **Show** to open **Plan Diff**.
 
-<!-- screenshot: terraform-agent-05-plan-diff -->
+![The Plan Diff tab listing resources to create and replace, with the Apply button](../../.gitbook/assets/terraform-agent-04-plan-diff.png)
 
 If the state file in S3 changes after your plan (for example, someone applied from a laptop), the banner says the diff is stale. Select **Refresh Plan**.
 
@@ -70,7 +70,7 @@ The agent reads the module, makes the change inside this state's root module onl
 
 You can also ask in the state's chat, for example `Modify the RDS instance class to db.t3.small`.
 
-<!-- screenshot: terraform-agent-06-edit-dialog -->
+![The Edit code dialog with a change described in plain language](../../.gitbook/assets/terraform-agent-05-edit-dialog.png)
 
 ## Push your changes
 
@@ -83,8 +83,6 @@ When your copy has changes that aren't in Git (from an edit, a var file change, 
 3. Select **Commit & Push**.
 
 The agent commits everything and pushes to that one branch only. If the branch has new commits on the remote, the push is refused and the state shows **Blocked**. Resync first, then push again.
-
-<!-- screenshot: terraform-agent-07-commit-push -->
 
 ## Open a pull request
 
@@ -125,7 +123,7 @@ The agent clones the repository, creates the branch, makes the changes you descr
 
 An environment can have up to five active workstations. Select **End** when you're done. **Show closed** lists ended ones.
 
-<!-- screenshot: terraform-agent-08-workstations -->
+![The Open workstation form with a feature name, branch name and work items](../../.gitbook/assets/terraform-agent-06-open-workstation.png)
 
 ## Re-import a repository
 

@@ -8,11 +8,11 @@ description: Common problems with the Terraform Agent and how to fix them.
 
 | Status | On a deployment | On a state |
 | --- | --- | --- |
-| **Processing** | The agent is reading the repository and your AWS account. | An action is running. |
-| **Awaiting your approval** (**WaitingForApproval**) | The agent found more than one environment, or the list changed. Select **Review** and reply in the chat. | |
-| **Provisioning blocked** (**Blocked**) | The agent needs an answer, such as a scope or role ARN for a provider alias. Read the reason and answer in the chat. | A resync hit a conflict, or a push was rejected. Read the reason on the state. |
-| **Failed** | The import stopped. The reason is shown on the deployment and on **Terraform > Faults**. | The last action failed. **Execution History** has the console output. The next successful action clears it. |
-| **Complete** | Imported. | The last action succeeded. |
+| **Pending** or **Provisioning** | The agent is reading the repository and your AWS account. | An action is running. |
+| **Awaiting Approval** | The agent found more than one environment, or the list changed. Select **Review** and reply in the chat. | |
+| **Blocked** | The agent needs an answer, such as a scope or role ARN for a provider alias. Read the reason and answer in the chat. | A resync hit a conflict, or a push was rejected. Read the reason on the state. |
+| **Failed** | The import stopped. The reason is shown on the deployment. | The last action failed. **Execution History** has the console output. The next successful action clears it. |
+| **Ready** | Imported. | The last action succeeded. |
 
 ## Common problems
 
@@ -23,7 +23,7 @@ description: Common problems with the Terraform Agent and how to fix them.
 | "State file at ... is unreachable" | The AWS scope can't read the S3 state file. | Give the scope's identity `s3:GetBucketLocation` and `s3:GetObject` on the bucket. See [AWS permissions](set-up.md#aws-permissions). |
 | **Only 's3' is supported** | A module uses a backend other than S3. | Those modules can't be imported. |
 | The deployment fails with "Chat session ended without completion" | The agent's chat stopped before the import finished. | Edit the deployment and select **Save Changes** to run the import again. |
-| "Extraction timed out" or "Action timed out" | The run took longer than an hour. | Try again. For a large repository, import a few environments at a time with **Environment Names**. |
+| "Extraction timed out" or "Action timed out" | The run took longer than an hour. On a state you imported over an hour ago, an action can also show this for a minute while it's still running. | Check **Execution History** before you try again: a run that's still going finishes there with its real result. For a large repository, import a few environments at a time with **Environment Names**. |
 | "Ticket ... is currently running" when you edit a deployment | An import is still running. | Wait for it to finish. |
 | The deployment can't be deleted | It still has environments. | Delete its environments first. |
 | A state can't be deleted | An action is running on it. | Wait for it to finish. |
