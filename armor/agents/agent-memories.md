@@ -27,7 +27,7 @@ Every workspace also has one special file, `MEMORY.md`, which is an index — a 
 
 ## Step 1 — Open the Memories admin page
 
-Memories are managed from **AI Admin**, not from inside a specific agent's workspace. Click the app switcher in the top left (it shows your current app, e.g. **AI DevOps**) and select **AI Admin**.
+Memories are managed from **AI Admin**, not from inside a specific agent's workspace. Click the app switcher in the top left (it shows your current app, e.g. **AI Workspace**) and select **AI Admin**.
 
 ![](../../.gitbook/assets/agent-memories-step-01-app-switcher.png)
 
