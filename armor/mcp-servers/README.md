@@ -189,7 +189,7 @@ You authorize each server once per Scope; later tickets that use the same Scope 
 
 ### Controlling which tools the agent may call
 
-By default the agent asks before running any MCP tool. Each ticket's **Details** panel has an **MCP Tool Permissions** entry for changing that.
+By default the agent asks before running any MCP tool. The exception is [platform extension tools](#platform-extension-tools), some of which run without asking. Each ticket's **Details** panel has an **MCP Tool Permissions** entry for changing that.
 
 ![MCP Tool Permissions in the ticket Details panel](../../.gitbook/assets/mcp-tool-permissions-step-06-details-mcp-entry.png)
 
@@ -214,3 +214,21 @@ Rejection wins over approval — if a tool is covered by both an approval and a 
 {% endhint %}
 
 These settings apply to the one ticket, overriding the workspace defaults for that conversation only.
+
+### Platform extension tools
+
+Where extension tools are enabled for your installation, the agent can use the tools of DuploCloud platform extensions that a message names. You don't add these as MCP servers yourself. The agent connects to them with your own DuploCloud access.
+
+Whether an extension tool asks for approval depends on the tool:
+
+| Tool                                                      | Asks first? |
+| --------------------------------------------------------- | ----------- |
+| The extension marks it as requiring approval              | Yes         |
+| The extension marks it as not requiring approval          | No          |
+| Not marked, and read-only                                 | No          |
+| Not marked, and listed in a skill's `allowed-tools`       | No          |
+| Any other unmarked tool, including ones that make changes | Yes         |
+
+A skill's `allowed-tools` list can't pre-approve a tool that requires approval. If the agent can't get the list of extension tools, none of them are pre-approved.
+
+Tools that an administrator has blocked are refused.
