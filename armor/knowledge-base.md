@@ -21,6 +21,10 @@ The Agent never receives the Provider's API key. When a knowledge base is provis
 
 Administrators manage Providers, embedding models, and knowledge bases under **Administration** → **Knowledge Base**. Workspace users see the knowledge bases their Workspace can search under **AI DevOps** > **KB**.
 
+{% hint style="info" %}
+The Knowledge Base menus, and the **Knowledge Base** tab on the **Providers** page, appear only when the global **EnableKnowledgeBaseUI** setting is `true`. If you don't see them, ask your DuploCloud administrator to turn the setting on.
+{% endhint %}
+
 ## Before you start
 
 Your DuploCloud administrator provisions the Qdrant vector database and gives you its **endpoint URL** and **API key**.
