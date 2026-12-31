@@ -31,7 +31,7 @@ An Environment can attach more than one Plan. A Plan can't be deleted while an E
 
 ### Step 1 — Navigate to Plans
 
-In the left sidebar, open **Infrastructure Agent** and select **Plans**.
+In the left sidebar, open **Infrastructure** and select **Plans**.
 
 ![](../../../../.gitbook/assets/plan-step-01.png)
 
@@ -64,6 +64,7 @@ The **References** page collects the resources the Plan points at. Every field i
 * **Primary hosted zone** — the Route 53 hosted zone ID and domain name
 * **Certificates** — ACM certificate ARNs and their domains
 * **KeyVault Certificates** — for Azure Application Gateway ingress; leave empty for AWS
+* **OCI Certificates** — for Oracle Cloud ingresses; leave empty for AWS
 * **AMIs** — AMI IDs, with an optional name and description
 
 Fill in whatever you already know. You can leave everything blank and have the agent look up and select values from your AWS account after the Plan is created.

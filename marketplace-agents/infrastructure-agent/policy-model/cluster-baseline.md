@@ -23,12 +23,14 @@ The fields below are for **AWS**. Azure and Oracle Cloud (OCI) use the same reso
 
 | Field | Description |
 |---|---|
-| **Network Source** | The Network Baseline to build on top of. The VPC, region, and subnets are inherited automatically. You can also provide a VPC and subnets directly if not using a managed Network Baseline |
-| **Cluster Type** | **Standard** — a standard EKS cluster where you manage node groups. **Auto** — EKS Auto Mode, where AWS manages the compute layer automatically |
-| **EKS Version** | The Kubernetes version to deploy (e.g. `1.31`) |
+| **Network Source** | **Choose Network** builds on a provisioned Network Baseline: the cloud account, region, VPC and subnets come from it. **Choose VPC** lets you give a VPC and subnets directly |
+| **Cluster Type** | **Standard**: an EKS cluster with node groups you manage. **Auto**: EKS Auto Mode, where AWS manages the compute |
+| **Version** | The Kubernetes version. It defaults to the latest stable release, and the list loads once you pick the network |
 | **API Server Visibility** | Whether the Kubernetes API endpoint is **Public**, **Private**, or **Public and Private** |
-| **Control Plane Logging** | Which EKS control plane log types to enable: API, Audit, Authenticator, Controller Manager, Scheduler |
-| **Cluster IP CIDR** | The IP range used internally by Kubernetes for service IP assignment (e.g. `172.20.0.0/16`) |
+| **Control Plane Logging** | Optional. The EKS control plane logs to turn on: API Server, Audit, Authenticator, Controller Manager, Scheduler |
+| **Cluster IP CIDR** | Optional. The IP range Kubernetes uses for service IPs (e.g. `172.20.0.0/16`) |
+| **Add Default System Node Group** | **Standard** clusters only. Adds a managed node group named `<cluster>-system-nodes` in the private subnets, so the cluster can run its EKS add-ons such as CoreDNS. Pick an **Instance Type** (x86_64 standard families) and the **Min Size** and **Max Size** |
+| **Domain Name Filter** | Optional. Route53 hosted zones in the cluster's account. When set, external-dns is turned on for these zones once the cluster is ready |
 
 ## Result on AWS
 

@@ -18,13 +18,13 @@ Creating the Environment adds a record only. Creating a Resource Group in it pro
 * IAM policies and an IAM role scoped to the Resource Group, with a matching instance profile
 * The account-wide `duplo-rg-common` IAM policy, attached to the Resource Group's role (see [Shared IAM policy](#shared-iam-policy-duplo-rg-common))
 * A KMS key and alias
-* An EC2 key pair
+* An EC2 key pair, if you turn on **SSH Access**
 
 ## Walkthrough
 
 ### Step 1 — Navigate to Environments
 
-In the left sidebar, open **Infrastructure Agent** and select **Environments**. The **Environments** page lists every environment in the workspace with its cloud, attached Plans, description, Resource Group count, and created and last-modified dates. Summary cards show the totals for environments, Plans and Resource Groups. Click **Create environment** to begin.
+In the left sidebar, open **Infrastructure** and select **Environments**. The **Environments** page lists every environment in the workspace with its cloud, attached Plans, description, Resource Group count, and created and last-modified dates. Summary cards show the totals for environments, Plans and Resource Groups. Click **Create environment** to begin.
 
 ![](../../../../.gitbook/assets/environment-step-01.png)
 
@@ -61,9 +61,10 @@ The **Create Resource Group** form opens. Fill in:
 
 * **Name** — a unique name for the Resource Group (e.g. `prod-resourcegroup-1`). Letters, numbers and hyphens.
 * **Cloud** — select **AWS**
+* **SSH Access** — off by default, so hosts are reached through SSM Session Manager only. Turn it on to create a shared SSH key pair for the group. You can change it later. See [SSH access](../../policy-model/resource-group.md#ssh-access).
 * **Description** — optional
 * **Network Baseline** — optional; select the network you provisioned in Step 1 (e.g. `prod-network-1`). Picking a network filters the cluster list to that network's VPC and region.
-* **Kubernetes Cluster** — optional; select the Cluster you provisioned in Step 2 (e.g. `prod-eks-cluster`). Only clusters that are **Ready** with their cluster-level setup complete are listed. Namespaces and workloads created under this Resource Group are provisioned into the selected cluster.
+* **Kubernetes Cluster** — optional; select the Cluster you provisioned in Step 2 (e.g. `prod-eks-cluster`). Only clusters that are **Ready** with their cluster-level setup complete are listed. Namespaces and workloads created under this Resource Group are provisioned into the selected cluster. Without a cluster, the Resource Group has no **Kubernetes** menu.
 * **Tags** — optional; inherited by every resource in the group, applied as tags on AWS resources and as labels on Kubernetes objects. The `duplocloud.ai/` prefix is reserved.
 * **Metadata** — optional key/value pairs
 
@@ -81,7 +82,7 @@ The environment's navigation on the left opens up for the selected Resource Grou
 
 ### Step 7 — Resource Group Spec
 
-Switch to the **Spec** view to see the configuration the Resource Group inherited: the cloud, the region and VPC ID from its network, the cluster, and its tags.
+Switch to the **Spec** view to see the configuration the Resource Group inherited: the cloud, the region and VPC ID from its network, the cluster if it has one, its tags and its SSH access.
 
 Click **Track Status** to open the agent ticket that provisions the Resource Group.
 

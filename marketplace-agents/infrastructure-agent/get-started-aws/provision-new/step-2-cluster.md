@@ -20,7 +20,7 @@ A Cluster Baseline provisions an EKS cluster inside the Network you created in t
 
 ### Step 1 — Navigate to Cluster
 
-In the left sidebar, open **Infrastructure Agent** and select **Cluster**.
+In the left sidebar, open **Infrastructure** and select **Cluster**.
 
 ![](../../../../.gitbook/assets/cluster-step-01.png)
 
@@ -180,7 +180,7 @@ The available components are:
 
 Check the components you want enabled on the cluster. On a new cluster, select them in the **Configure Cluster Attributes** form and click **Configure**; to change existing attributes, choose **Actions** > **Edit**, then **Save**. Components can be enabled incrementally — you don't need to select all at once.
 
-The **EKS Addons** section installs managed AWS add-ons: click **+ Add Addon** and select one.
+The **EKS Addons** section installs managed AWS add-ons. On a new cluster it already lists `coredns`, `vpc-cni` and `aws-ebs-csi-driver`. Click **+ Add Addon** to add another.
 
 ![](../../../../.gitbook/assets/cluster-step-16.png)
 

@@ -15,7 +15,9 @@ An Environment is a container only: creating one provisions nothing in your clou
 | Field | Description |
 |---|---|
 | **Name** | The Environment's name |
-| **Plans** | Optional. One or more Plans whose hosted zone, certificates and AMIs the Environment's resources can use |
+| **Description** | Optional |
+| **Plans** | Optional. One or more Plans whose hosted zone, certificates and AMIs the Environment's resources can use. Create the Plans first, or edit the Environment later to attach them |
+| **Metadata** | Optional key-value pairs |
 
 ## Navigation
 

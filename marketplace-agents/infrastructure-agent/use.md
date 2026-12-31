@@ -15,18 +15,20 @@ On AWS, a **Plan** can hold shared references, such as a hosted zone and certifi
 
 ## Build a network
 
-1. Open **Infrastructure > Network** and add a network.
-2. Pick the **Account (Scope)**. Its cloud (AWS, Azure or Oracle Cloud) becomes the cloud of everything you build on this network.
-3. Choose **Create new** to build a network, or **Import existing** to attach one you already run. An import creates nothing in your cloud.
-4. Fill in the region, address range and the other fields, and save.
+1. Open **Infrastructure > Network** and select **Create network**.
+2. Enter a **Name**, pick the **Cloud** (AWS, Azure or Oracle Cloud), and pick the **Account (Scope)** to build in. Everything you build on this network uses that cloud account.
+3. Select **Next**. Choose **Create new** to build a network, or **Import existing** to attach one you already run. An import creates nothing in your cloud.
+4. Check the **Region**, enter the **VPC CIDR**, and pick the number of **Availability Zones** and the **NAT Gateway** option. For an import, give the **VPC ID**, or leave it blank and the agent lists the VPCs it finds.
+5. Select **Create & Provision**, or **Create & Import** for an import.
 
 The agent opens a ticket and provisions the network. See [Network Baseline](policy-model/network-baseline.md) for the fields on each cloud.
 
 ## Build a cluster
 
-1. Open **Infrastructure > Cluster** and add a cluster.
-2. Pick the network to build on. The cluster uses that network's cloud account, region and subnets.
-3. Fill in the Kubernetes version and the other fields, and save.
+1. Open **Infrastructure > Cluster** and create a cluster.
+2. Choose the **Mode**: **Create new**, or **Import existing** for a cluster you already run. Pick the **Cloud** and enter a **Name**, then select **Next**.
+3. Pick the **Network** to build on. The cluster uses that network's cloud account, region and subnets.
+4. Pick the **Cluster Type** (**Standard** or **Auto**), the **Version** and the other fields, and select **Create & Provision**.
 
 When the cluster is ready, the agent installs its add-ons, such as Flux, external-dns and the cluster autoscaler, as the cluster's **Attributes**. It also creates a Kubernetes connection for the cluster, so it can manage what runs on it without more setup.
 
@@ -36,7 +38,7 @@ The cluster's page shows a live view of what runs on it: pods, deployments, serv
 
 ## Create an environment and a resource group
 
-1. Open **Infrastructure > Environments** and create an environment. On AWS, you can attach one or more [Plans](policy-model/plan.md).
+1. Open **Infrastructure > Environments** and create an environment. Give it a **Name**, and optionally attach one or more [Plans](policy-model/plan.md).
 2. Open the environment and select **Create Resource Group**. Pick the network and cluster it uses, and add any tags.
 
 The resource group is where everything else lives. On AWS the agent creates its IAM role, security groups and KMS key. On Azure it creates a resource group with a managed identity, and on Oracle Cloud a compartment. See [Resource Group](policy-model/resource-group.md).
@@ -66,7 +68,7 @@ Each resource page shows **Spec**, what you asked for, and the result the agent 
 
 - **Awaiting Approval:** the agent has a plan and waits for you before it changes anything. Open the ticket, read the plan, and approve or reject it. On a cluster, select **Review and Approve**. Replacing an ElastiCache cluster and creating an EKS node group ask for approval. See [Tickets](../../armor/tickets.md).
 - **Blocked:** the agent has a question. Answer it in the ticket.
-- **Failed:** see the resource's faults and its ticket, then edit the resource to try again. See [Troubleshooting](troubleshooting.md).
+- **Failed:** see the resource's faults and its ticket, fix the cause, then edit the resource and save it to try again. A cluster has no edit option: deprovision it and create it again. See [Troubleshooting](troubleshooting.md).
 
 ## Read Faults
 

@@ -8,7 +8,7 @@ description: >-
 
 A Network Baseline is the networking foundation of your infrastructure. Every Cluster and Environment depends on one. It's the first resource you create when building new infrastructure from scratch.
 
-When you create a Network Baseline, you pick its **Account (Scope)**: a cloud scope attached to your workspace, on **AWS**, **Azure** or **Oracle Cloud (OCI)**. Everything you build on the network uses that cloud account.
+When you create a Network Baseline, you pick its **Cloud** (**AWS**, **Azure** or **Oracle Cloud (OCI)**) and its **Account (Scope)**, a scope for that cloud attached to your workspace. Everything you build on the network uses that cloud account.
 
 | Cloud | What the Network Baseline creates |
 | --- | --- |
@@ -25,15 +25,15 @@ The fields below are for **AWS**. Azure and Oracle Cloud (OCI) use the same reso
 
 | Field | Description |
 |---|---|
-| **Region** | The AWS region where the VPC will be created |
-| **CIDR** | The IP address range for the VPC (e.g. `10.0.0.0/16`) |
-| **Availability Zones** | Number of AZs to span (1–4). Each AZ gets one public and one private subnet |
-| **Subnet Prefix** | The subnet size within the VPC (e.g. `/24`) |
-| **NAT Mode** | How private subnets reach the internet: **None** (no NAT), **Single AZ** (one shared NAT gateway), or **Multi AZ** (one NAT gateway per AZ for high availability) |
-| **DNS** | Enable DNS resolution and DNS hostnames within the VPC |
-| **VPC Flow Logs** | Capture and store network traffic metadata for auditing and analysis |
 | **Mode** | **Create new**: provision a new VPC. **Import existing**: attach an existing VPC without creating any AWS resources |
-| **Peer with helpdesk VPC** | Optional. Peers the VPC with the VPC your DuploCloud portal runs in, so the two can reach each other over private addresses. An administrator can turn peering off for the whole platform in system settings |
+| **Region** | The AWS region for the VPC. It defaults to the region of the account (scope) you picked |
+| **VPC CIDR** | The IP address range for the VPC (e.g. `10.0.0.0/16`). The platform checks that it doesn't overlap your other networks |
+| **Availability Zones** | Number of AZs to span. Each AZ gets one public and one private subnet. Defaults to 2 |
+| **NAT Gateway** | How private subnets reach the internet: no NAT, a **Single NAT Gateway** shared by all AZs (the default), or one NAT gateway per AZ for high availability |
+| **Subnet Prefix** | The size of each subnet, as a prefix length (default `24`). It must be at least the VPC prefix plus 3 |
+| **Customize subnet CIDRs** | Optional. Turn on to choose your own public and private ranges instead of the automatic split |
+| **DNS** and **VPC Flow Logs** | Off by default. The create form doesn't show them |
+| **Peer with helpdesk VPC** | On by default. Peers the VPC with the VPC your DuploCloud portal runs in, so the two can reach each other over private addresses. An administrator can turn peering off for the whole platform in system settings |
 
 ## Result on AWS
 

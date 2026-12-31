@@ -35,7 +35,7 @@ Confirm the connection is live by asking the agent to list running nodes and pod
 {% step %}
 ### Create a Project and define requirements
 
-Navigate to **AI DevOps → Projects** and create a new Project. Open the **AI Planner** and provide a prompt describing your workload and goals:
+Open **Projects** in the left menu and create a new Project. Open the **AI Planner** and provide a prompt describing your workload and goals:
 
 > "We have an order service running on AWS EKS. It has 5-10 microservices, no observability, no cost controls, no deployment pipeline, and no security hardening. We need to pass a SOC 2 audit in 90 days. Create a plan covering: observability setup, security hardening, cost controls, and CI/CD pipeline."
 

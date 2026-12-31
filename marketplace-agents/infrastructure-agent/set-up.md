@@ -34,7 +34,7 @@ Add each cloud account as a provider, then attach a scope from it to the workspa
 [Integrating Providers](../../getting-started/integrating-providers/)
 {% endcontent-ref %}
 
-- **AWS:** see [Amazon Web Services (AWS)](../../getting-started/integrating-providers/amazon-web-services-aws.md). Use credentials that can create the resources you plan to build: VPCs, EKS clusters, IAM roles, KMS keys and CloudFormation stacks for a new network and cluster.
+- **AWS:** see [Amazon Web Services (AWS)](../../getting-started/integrating-providers/amazon-web-services-aws.md). Use credentials that can create the resources you plan to build: VPCs, EKS clusters, IAM roles, KMS keys and CloudFormation stacks for a new network and cluster. To run workloads on clusters the agent builds, connect the account with an IAM role, not access keys: the agent uses that role to connect to the cluster and install its add-ons.
 - **Azure:** the service principal needs **Owner** or **User Access Administrator** on the subscription, because each resource group's managed identity gets its own role assignments.
 - **Oracle Cloud (OCI):** the credentials need to manage networking, OKE, compartments and Resource Manager stacks in the tenancy.
 
@@ -42,7 +42,7 @@ You can attach several cloud accounts to one workspace. Each network belongs to 
 
 ## Check that it works
 
-Open **Infrastructure > Network** and select **Add**. The **Account (Scope)** list shows the cloud scopes attached to the workspace. If it's empty, the workspace has no cloud scope yet.
+Open **Infrastructure > Network**, select **Create network**, and pick the **Cloud**. The **Account (Scope)** list shows that cloud's scopes attached to the workspace. If it's empty, the workspace has no scope for that cloud yet.
 
 ## Grant access
 
