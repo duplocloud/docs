@@ -303,7 +303,7 @@ What the agent can access is set separately, by the [scopes](armor/providers/REA
 
 <summary>What are Marketplace agents, and which are available?</summary>
 
-Marketplace agents are ready-made agents built and maintained by DuploCloud. An administrator activates them from **Administration → Marketplace**. They include [Security Center](marketplace-agents/security-center/README.md), [AWS Cost Intelligence](marketplace-agents/aws-cost-intelligence/README.md), [SRE Workbench](marketplace-agents/sre/README.md), [DAST](marketplace-agents/dast/README.md), [Standard Observability](marketplace-agents/standard-observability/README.md), [GitHub CI/CD Workflows](marketplace-agents/github-ci-cd-workflows/README.md), [Instance Scheduler](marketplace-agents/instance-scheduler/README.md), [Kubernetes Upgrader](marketplace-agents/kubernetes-upgrade/README.md), [CVE Patch Agent](marketplace-agents/cve-agent/README.md) and the [Infrastructure Agent](aws-extension/aws-extension/README.md).
+Marketplace agents are ready-made agents built and maintained by DuploCloud. An administrator activates them from **Administration → Marketplace**. They include [Security Center](marketplace-agents/security-center/README.md), [AWS Cost Intelligence](marketplace-agents/aws-cost-intelligence/README.md), [SRE Workbench](marketplace-agents/sre/README.md), [DAST](marketplace-agents/dast/README.md), [Standard Observability](marketplace-agents/standard-observability/README.md), [GitHub CI/CD Workflows](marketplace-agents/github-ci-cd-workflows/README.md), [Instance Scheduler](marketplace-agents/instance-scheduler/README.md), [Kubernetes Upgrader](marketplace-agents/kubernetes-upgrade/README.md), [CVE Patch Agent](marketplace-agents/cve-agent/README.md), the [Infrastructure Agent](marketplace-agents/infrastructure-agent/README.md) and the [Terraform Agent](marketplace-agents/terraform-agent/README.md).
 
 See [Marketplace Agents](marketplace-agents/README.md) for the full list and [Agent Marketplace and Buying Agents](getting-started/marketplace.md) for how to get them.
 
@@ -490,9 +490,9 @@ This doesn't mean proprietary platforms aren't supported — they are. But for c
 
 <summary>What is the Infrastructure Agent?</summary>
 
-The [Infrastructure Agent](aws-extension/aws-extension/README.md) provisions and operates cloud infrastructure from end to end. You describe what you want, such as a network, a Kubernetes cluster or a database, and the agent provisions it, reports back and keeps it in step with your request. You can also connect infrastructure you already run.
+The [Infrastructure Agent](marketplace-agents/infrastructure-agent/README.md) provisions and operates cloud infrastructure from end to end. You describe what you want, such as a network, a Kubernetes cluster or a database, and the agent provisions it, reports back and keeps it in step with your request. You can also connect infrastructure you already run.
 
-It uses one resource model for every supported cloud — AWS, Azure and Oracle Cloud today, with GCP coming — from network and cluster baselines down to environments, resource groups and the resources in them. See the [Policy Model](aws-extension/aws-extension/policy-model/README.md).
+It uses one resource model for every supported cloud — AWS, Azure and Oracle Cloud today, with GCP coming — from network and cluster baselines down to environments, resource groups and the resources in them. See the [Policy Model](marketplace-agents/infrastructure-agent/policy-model/README.md).
 
 </details>
 
@@ -531,9 +531,9 @@ Other CI systems, such as Jenkins, aren't covered by a ready-made agent today. Y
 
 <summary>Can we use our existing Terraform, Helm, or other IaC?</summary>
 
-Yes. A built-in platform skill imports your existing Terraform repositories and runs plans and applies against them. Helm and Kubernetes deployments are handled by the agent and skills, and third-party skill packages such as HashiCorp's and Pulumi's can be added. Your existing IaC files, modules and conventions are used as-is — the agent works with your code, not a replacement for it.
+Yes. The [Terraform Agent](marketplace-agents/terraform-agent/README.md) imports your existing Terraform repositories and runs plans and applies against them. Helm and Kubernetes deployments are handled by the agent and skills, and third-party skill packages such as HashiCorp's and Pulumi's can be added. Your existing IaC files, modules and conventions are used as-is — the agent works with your code, not a replacement for it.
 
-The [Infrastructure Agent](aws-extension/aws-extension/README.md) is different: it provisions new infrastructure through its own resource model rather than through your Terraform.
+The [Infrastructure Agent](marketplace-agents/infrastructure-agent/README.md) is different: it provisions new infrastructure through its own resource model rather than through your Terraform.
 
 </details>
 

@@ -20,11 +20,12 @@ The first time you activate an agent, you sign in to the DuploCloud Console and 
 | [Kubernetes Upgrader](kubernetes-upgrade/README.md) | Upgrade Kubernetes clusters with a plan you approve first. |
 | [CVE Patch Agent](cve-agent/README.md) | Find the CVEs in the images your code builds, and get them fixed in pull requests you review. |
 | [Cloud Setup](../getting-started/installation/README.md) | Deploy your own DuploCloud portal in your AWS, Azure or Google Cloud account, ready to work its first ticket. |
-| [Infrastructure Agent](../aws-extension/aws-extension/README.md) | Provisions, operates and troubleshoots infrastructure on AWS, Azure and Oracle Cloud, from networks and Kubernetes clusters to workloads and databases. Google Cloud is coming soon. |
+| [Infrastructure Agent](infrastructure-agent/README.md) | Provisions, operates and troubleshoots infrastructure on AWS, Azure and Oracle Cloud, from networks and Kubernetes clusters to workloads and databases. Google Cloud is coming soon. |
+| [Terraform Agent](terraform-agent/README.md) | Run your existing Terraform with AI. Plan, apply and open pull requests. |
 
 ## What each agent's docs cover
 
-Every agent has the same five pages (the Infrastructure Agent's docs predate this layout and keep their own structure for now):
+Every agent has the same five pages. The Infrastructure Agent also has a [Policy Model](infrastructure-agent/policy-model/README.md) reference and an [AWS walkthrough](infrastructure-agent/get-started-aws/README.md).
 
 | Page | What it covers |
 | --- | --- |
