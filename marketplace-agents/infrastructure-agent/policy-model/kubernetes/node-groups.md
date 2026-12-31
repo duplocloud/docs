@@ -8,7 +8,7 @@ Open the Resource Group's **Kubernetes > Nodes**. What you create there depends 
 
 | Cloud | Node group | How it's created |
 | --- | --- | --- |
-| **AWS** | EKS node group | The agent provisions it through a ticket, with a CloudFormation stack, after you approve its plan |
+| **AWS** | EKS node group | The agent provisions it through a ticket, with a CloudFormation stack |
 | **Azure** | AKS agent pool | Created directly through the Azure API |
 | **Oracle Cloud (OCI)** | OKE node pool. The Cluster Baseline also creates a default node pool | Created directly through the OCI API |
 

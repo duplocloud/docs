@@ -118,7 +118,7 @@ The Cluster list now shows the cluster with **Status: Ready**. The three-dot men
 
 ### Step 11 — Cluster Attributes
 
-Click **Attributes** in the cluster's left-hand navigation to manage optional Kubernetes components and EKS add-ons. On a new cluster this opens the **Configure Cluster Attributes** form; once attributes have been applied, it shows the attributes object (named `<cluster>-attributes`) with its own provisioning status. The **Components**, **AddOns** and **External DNS** tabs list what's installed.
+Click **Attributes** in the cluster's left-hand navigation to manage optional Kubernetes components and EKS add-ons. DuploCloud installs a default set once the cluster is Ready, so you usually see the attributes object (named `<cluster>-attrs`) with its own provisioning status. If the cluster has no attributes yet, this opens the **Configure Cluster Attributes** form instead. The **Components**, **AddOns** and **External DNS** tabs list what's installed.
 
 The available components are:
 
@@ -135,9 +135,9 @@ The available components are:
 
 ### Step 12 — Selecting Components
 
-Check the components you want enabled on the cluster. On a new cluster, select them in the **Configure Cluster Attributes** form and click **Configure**; to change existing attributes, choose **Actions** > **Edit**, then **Save**. Components can be enabled incrementally — you don't need to select all at once.
+Check the components you want enabled on the cluster. If the cluster has no attributes yet, select them in the **Configure Cluster Attributes** form and click **Configure**. To change existing attributes, choose **Actions** > **Edit**, then **Save**. Components can be enabled incrementally — you don't need to select all at once.
 
-The **EKS Addons** section installs managed AWS add-ons. On a new cluster it already lists `coredns`, `vpc-cni` and `aws-ebs-csi-driver`. Click **+ Add Addon** to add another.
+The **EKS Addons** section installs managed AWS add-ons. The form already lists `coredns`, `vpc-cni` and `aws-ebs-csi-driver`. Click **+ Add Addon** to add another.
 
 ![](../../../../.gitbook/assets/cluster-step-16.png)
 

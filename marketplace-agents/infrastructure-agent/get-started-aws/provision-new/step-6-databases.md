@@ -96,25 +96,15 @@ Click **Create & Provision**.
 
 ### Step 7 — The agent provisions the instance
 
-The instance's page opens with the status **Provisioning**. Click **Track Status** to open the agent's ticket, **AWSRdsInstance Resource Management - \<name\>**. The agent uses the `duplo-aws-resources` skill and works through these phases:
+The instance's page opens with the status **Provisioning**. Click **Track Status** to open the agent's ticket. The agent uses the `duplo-aws-resources` skill:
 
-* **Phase 0 — Acknowledge**: confirms the spec file and credentials are present and marks the request as received
-* **Phase 0.5 — AWS env setup**: points the AWS CLI at the ticket's own credentials
-
-![](../../../../.gitbook/assets/databases-rds-instance-agent-start.png)
-
-* **Phase 1 — Preflight**: reads the spec, validates it, works out the parameter group family (for example `postgres17`) and the CloudFormation stack name, and adds any custom parameter group entries to the template
-* **Phase 2 — Submit CloudFormation stack**: deploys the stack, creating it the first time and updating it on later runs
-* **Phase 4 — Poll CloudFormation events**: posts progress until the stack finishes
-* **Phase 5 — Finalize**: writes the results back to the instance and marks it **Ready**
-
-![](../../../../.gitbook/assets/databases-rds-instance-agent-preflight.png)
+1. It reads and checks your configuration, and works out the parameter group family (for example `postgres17`) and the CloudFormation stack name.
+2. It adds any custom parameter group entries to the template and deploys the stack.
+3. It posts progress until the stack finishes, then writes the results back to the instance and marks it **Ready**.
 
 ### Step 8 — RDS instance ready
 
 When provisioning finishes, the instance's status changes to **Ready**. The **Overview** tab shows the engine and version, instance class, AWS status, port, Availability Zone, Multi-AZ and public-access settings, the **Endpoint** your applications connect to, and the CloudFormation stack that manages the instance.
-
-![](../../../../.gitbook/assets/databases-rds-instance-overview.png)
 
 The other tabs show the rest of the configuration:
 
@@ -122,12 +112,6 @@ The other tabs show the rest of the configuration:
 * **Networking**: the subnet group, subnets and security groups
 * **Parameters**: the parameter group and any custom entries
 * **Snapshots**: the instance's snapshots
-
-![](../../../../.gitbook/assets/databases-rds-instance-storage-tab.png)
-
-![](../../../../.gitbook/assets/databases-rds-instance-networking-tab.png)
-
-![](../../../../.gitbook/assets/databases-rds-instance-parameters-tab.png)
 
 ***
 
@@ -205,7 +189,7 @@ Click **Create & Provision**.
 
 ### Step 7 — The agent provisions the cluster
 
-As with an RDS instance, the cluster's page opens with the status **Provisioning**, and **Track Status** opens the agent's ticket. The phases match the RDS instance's, with one extra step in Phase 1: the agent maps each cluster member onto the CloudFormation template, so each member becomes its own instance in the stack. When the stack finishes, the cluster's status changes to **Ready**. Its page shows the engine, the number of instances and the **Writer Endpoint**. From **Actions** you can start or stop the cluster, take a manual snapshot, or reboot a single member.
+As with an RDS instance, the cluster's page opens with the status **Provisioning**, and **Track Status** opens the agent's ticket. The steps match the RDS instance's, with one addition: the agent maps each cluster member onto the CloudFormation template, so each member becomes its own instance in the stack. When the stack finishes, the cluster's status changes to **Ready**. Its page shows the engine, the number of instances and the **Writer Endpoint**. From **Actions** you can start or stop the cluster, take a manual snapshot, or reboot a single member.
 
 {% hint style="info" %}
 When you delete a cluster, the agent turns off deletion protection, deletes the stack, and AWS takes a final cluster snapshot automatically. You can create a new cluster from that snapshot later, using **Restore from cluster snapshot**.
@@ -286,28 +270,14 @@ Click **Create**.
 
 ### Step 7 — The agent provisions the cache
 
-The cache's page opens with the status **Provisioning**. Click **Track Status** to open the agent's ticket, **AWSElastiCache Resource Management - \<name\>**. The agent reads the ElastiCache skill and the spec, then runs **Phase 0 — Acknowledge**, **Phase 0.5** (AWS credentials) and **Phase 1 — Preflight**.
+The cache's page opens with the status **Provisioning**. Click **Track Status** to open the agent's ticket. The agent uses the `duplo-aws-resources` skill:
 
-![](../../../../.gitbook/assets/databases-elasticache-agent-start.png)
-
-Phase 1 validates the spec, works out the parameter group family and the CloudFormation stack name, and adds any parameter group overrides to the template.
-
-![](../../../../.gitbook/assets/databases-elasticache-agent-preflight.png)
-
-In **Phase 2** the agent checks whether the stack already exists and then deploys it.
-
-![](../../../../.gitbook/assets/databases-elasticache-agent-cloudformation.png)
-
-In **Phase 4** it polls the stack until it reaches `CREATE_COMPLETE`, and in **Phase 5** it writes the results back and posts a summary with the engine, node type, topology, encryption settings and endpoints.
-
-![](../../../../.gitbook/assets/databases-elasticache-agent-complete.png)
+1. It reads and checks your configuration, and works out the parameter group family and the CloudFormation stack name.
+2. It adds any parameter group overrides to the template, checks whether the stack already exists, and deploys it.
+3. It follows the stack until it finishes, writes the results back, and posts a summary with the engine, node type, topology, encryption settings and endpoints.
 
 ### Step 8 — ElastiCache ready
 
 The cache's status changes to **Ready**. The **Overview** tab shows the engine and version, cluster mode, AWS status, port, node type, the **Primary Endpoint** for writes, the **Reader Endpoint** that spreads reads across replicas, and the CloudFormation stack.
 
-![](../../../../.gitbook/assets/databases-elasticache-overview.png)
-
 The **Cache Clusters** tab shows the topology. The **Shards / Node Groups** table lists each shard with its endpoints, and the **Cache Cluster Nodes** table lists each node with its type, status, Availability Zone and engine version. The **Encryption & Auth**, **Networking**, **Backup & Maintenance** and **Parameters** tabs show the rest of the configuration.
-
-![](../../../../.gitbook/assets/databases-elasticache-cache-clusters-tab.png)

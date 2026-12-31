@@ -110,6 +110,7 @@ Configure scaling and tags:
 * **Enable Cluster Autoscaler** — scales the group between Min and Max based on pending pods. Cluster Autoscaler must also be enabled on the cluster.
 * **Allocation Tag** — optional. Applied under the key `allocationtags` as a Kubernetes node label on every node, so workloads can target the group, and as an AWS tag on the node group, its EC2 instances and EBS volumes for cost reporting.
 * **Tags** — optional AWS tags for the node group, its Auto Scaling group and its instances and volumes
+* **Taints** — optional, up to 5. Kubernetes taints applied to every node, so only pods with a matching toleration are scheduled there
 
 Click **Create & Provision**.
 
@@ -123,38 +124,19 @@ Click **Track Status** to follow the agent.
 
 ![](../../../../.gitbook/assets/workloads-step-09.png)
 
-### Step 10 — Agent: Preflight
+### Step 10 — Agent Provisions the Node Group
 
-The agent opens a ticket titled **AWSEksNodeGroup Resource Management - \<name\>** and uses the `duplo-kubernetes-infra` skill with its `aws-eks-nodegroup` sub-skill:
+The agent opens a ticket for the node group and uses the `duplo-kubernetes-infra` skill. It checks that the Resource Group has a cluster, an IAM role and subnets of the visibility you chose, then deploys a CloudFormation stack for the EKS managed node group. It doesn't ask for approval first.
 
-* **Phase 0** acknowledges the ticket.
-* **Phase 0.5** sets up the AWS environment.
-* **Phase 1 (Preflight)** reads the spec and validates the context. It checks that the Resource Group has a cluster, an IAM role and subnets of the chosen visibility. It then derives the CloudFormation stack name and checks whether the stack already exists.
+When the stack finishes, the agent saves the results, marks the node group **Complete**, and lists the configuration it used, the stack and the node group's ARN. The node group's status changes to **Ready**.
 
 ![](../../../../.gitbook/assets/workloads-step-10.png)
 
-### Step 11 — Agent: Stack Submitted
+{% hint style="warning" %}
+**On an EKS Auto Mode cluster**, add the `vpc-cni` and `kube-proxy` EKS add-ons before you create a node group. Auto Mode doesn't include them, and without them the new nodes stay `NotReady` and the node group stays in **Provisioning**.
+{% endhint %}
 
-In **Phase 2** the agent submits the CloudFormation stack for the EKS managed node group. In **Phase 4** it polls the stack's events until the stack reaches `CREATE_COMPLETE`, then moves to **Phase 5** to collect the node group's details.
-
-![](../../../../.gitbook/assets/workloads-step-11.png)
-
-### Step 12 — Agent: Node Group Complete
-
-Phase 5 posts the result and marks the node group **Complete**. The summary lists:
-
-* the node group name and ARN
-* the CloudFormation stack
-* the Kubernetes and release versions
-* the instance type and capacity type
-* the scaling configuration
-* the subnets
-
-The node group's status changes to **Ready**.
-
-![](../../../../.gitbook/assets/workloads-step-12.png)
-
-### Step 13 — Micro Services List
+### Step 11 — Micro Services List
 
 Click **Micro Services** in the sidebar. Summary cards show the total services, requested replicas, and how many are exposed and autoscaled. The list shows each service's type, image and status. Click **Create App Service** to deploy an application.
 
@@ -162,7 +144,7 @@ Micro Services, and **Kubernetes > Workloads** (Jobs and CronJobs), are availabl
 
 ![](../../../../.gitbook/assets/workloads-step-13.png)
 
-### Step 14 — Add App Service: Workload Basics
+### Step 12 — Add App Service: Workload Basics
 
 The **Add App Service** wizard opens on **Workload Basics**. Fill in:
 
@@ -179,7 +161,7 @@ Click **Next**.
 
 ![](../../../../.gitbook/assets/workloads-step-14.png)
 
-### Step 15 — Pod Configuration
+### Step 13 — Pod Configuration
 
 **Pod Configuration** sets pod-level scheduling and security in YAML, on two tabs:
 
@@ -190,7 +172,7 @@ Leave both blank for a standard deployment and click **Next**.
 
 ![](../../../../.gitbook/assets/workloads-step-15.png)
 
-### Step 16 — Environment Variables
+### Step 14 — Environment Variables
 
 **Environment Variables** configures the main container's environment, on two tabs:
 
@@ -201,7 +183,7 @@ Leave both blank if the container needs no variables and click **Next**.
 
 ![](../../../../.gitbook/assets/workloads-step-16.png)
 
-### Step 17 — Container Configuration
+### Step 15 — Container Configuration
 
 **Container Configuration** sets the main container's resources, ports, probes and mounts, on four tabs:
 
@@ -214,7 +196,7 @@ Leave them blank for the defaults and click **Next**.
 
 ![](../../../../.gitbook/assets/workloads-step-17.png)
 
-### Step 18 — Extra Containers
+### Step 16 — Extra Containers
 
 **Extra Containers** adds containers alongside the main one, on two tabs:
 
@@ -225,13 +207,13 @@ Leave both blank if you need no extra containers and click **Next**.
 
 ![](../../../../.gitbook/assets/workloads-step-18.png)
 
-### Step 19 — Load Balancer
+### Step 17 — Load Balancer
 
 **Load Balancer** configures the Kubernetes Service and an optional Ingress. Click **Add Port** to expose a port, or leave the page empty to deploy without one. Under **Service Settings**, click **Edit** to set annotations and labels on the Service.
 
 ![](../../../../.gitbook/assets/workloads-step-19.png)
 
-### Step 20 — Add Port
+### Step 18 — Add Port
 
 The **Add Port** modal configures the port:
 
@@ -252,7 +234,7 @@ Click **Add Port**, then **Save & Provision**.
 
 ![](../../../../.gitbook/assets/workloads-step-20.png)
 
-### Step 21 — App Service Ready
+### Step 19 — App Service Ready
 
 DuploCloud deploys the App Service directly to the cluster; no agent ticket is involved. Its page shows the status in the **Provisioning Status** panel and changes to **Ready** when the workload is up. The **Overview** shows:
 

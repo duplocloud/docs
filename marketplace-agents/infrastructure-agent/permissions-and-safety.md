@@ -51,7 +51,7 @@ Deprovisioning deletes the real cloud resource, not just DuploCloud's record of 
 - **Dependants first.** You can't deprovision a network while a cluster or resource group uses it, or a cluster while a resource group uses it. Deprovision those first.
 - **Confirm the whole resource group.** Deprovisioning a resource group lists every resource in it. You select all of them to confirm, and the request is refused if any is missing. A resource group comes down with everything in it or not at all.
 - **Delete protection.** Resource groups and namespaces start with delete protection on, and **Deprovision** stays greyed out while it's on. Confirming a resource group's full list overrides the protection of the resources inside it. RDS databases have their own **Deletion protection** setting.
-- **Approval before risky changes.** Replacing an ElastiCache cluster, and creating an EKS node group, wait for your approval in the ticket. See [When the agent needs you](use.md#when-the-agent-needs-you).
+- **Approval before risky changes.** Replacing an ElastiCache cluster waits for your approval in the ticket. Creating resources doesn't: provisioning starts as soon as you submit the form. See [When the agent needs you](use.md#when-the-agent-needs-you).
 - **One change at a time.** A resource that has a ticket running can't be changed or deprovisioned until that ticket finishes.
 - **Changes are applied as a difference.** Editing a resource changes only what you edited. It isn't torn down and rebuilt.
 
