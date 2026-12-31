@@ -83,64 +83,21 @@ Provisioning runs as an agent ticket: click **Track Status** (or **Ask the Agent
 
 ### Step 7 — Agent Ticket Opens
 
-The agent uses the `duplo-aws-infra` skill and begins by reading the `aws-cluster-baseline.md` skill file to load its instructions. It then checks its environment, sets up AWS credentials for the target account and loads the cluster spec.
+The agent reads the `duplo-aws-infra` skill and your configuration, then checks the subnets, the Kubernetes version and that no stack for this cluster exists yet. For an Auto Mode cluster it creates the node IAM role first. Then it deploys the CloudFormation stack with the EKS cluster, its IAM roles, its security groups and, when enabled, the system node group.
+
+EKS takes 10 to 15 minutes to create a cluster. You can leave the ticket and come back.
 
 ![](../../../../.gitbook/assets/cluster-step-07.png)
 
-### Step 8 — Phase 1: Parse & Validate
+### Step 8 — Provisioning Complete
 
-The agent reads the cluster spec and validates each field before touching AWS:
+When the stack finishes, the agent creates the cluster's OIDC identity provider, so workloads can use IAM Roles for Service Accounts. It saves the results, sets the status to **Complete**, and lists the cluster's ARN, API endpoint, OIDC issuer, security groups and IAM roles.
 
-* Name, VPC, region and subnets — inherited from the linked Network Baseline
-* Cluster type, Kubernetes version and API server visibility
-* Cluster IP CIDR and control plane logging, when set
-* At least two subnets are available for the cluster
-* The system node group's instance type and min/max size, when enabled
+DuploCloud then connects a Kubernetes Provider and Scope to the new cluster. This needs an AWS account that's connected with an IAM role. See [Connect a cloud account](../../set-up.md#connect-a-cloud-account).
 
 ![](../../../../.gitbook/assets/cluster-step-08.png)
 
-### Step 9 — Phase 2: Compute
-
-**Phase 2 — Compute** derives the resource names and counts without making any AWS calls:
-
-* The CloudFormation stack name and the EKS service IAM role name, both derived from the cluster name
-* Whether an Auto Mode node role is needed
-* The total number of resources to create
-
-Then **Phase 3 — Provision** begins. Step 4.1 creates the Auto Mode node role (skipped for Standard clusters), and Step 4.2 starts deploying the CloudFormation stack.
-
-![](../../../../.gitbook/assets/cluster-step-09.png)
-
-### Step 10 — Deploy the CloudFormation Stack
-
-**Step 4.2 — Deploy CloudFormation stack**:
-
-* Copies the CloudFormation template and builds its parameters
-* Checks whether the stack already exists to prevent duplicate provisioning
-* Creates the stack — the EKS cluster, its IAM roles, security groups and, when enabled, the system node group — and follows the stack events until it completes (around 15 minutes)
-
-![](../../../../.gitbook/assets/cluster-step-10.png)
-
-### Step 11 — Stack Outputs and OIDC Provider
-
-Once the stack completes:
-
-* **Step 4.2.5** — Reads the stack outputs: cluster ARN, API endpoint, certificate authority data, OIDC issuer and security group IDs, and posts a partial result to DuploCloud
-* **Step 4.3** — Creates the OIDC identity provider, registering the cluster's OIDC issuer as a trusted identity provider in IAM so workloads can use IAM Roles for Service Accounts
-
-![](../../../../.gitbook/assets/cluster-step-11.png)
-
-### Step 12 — Provisioning Complete
-
-**Phase 5 — Output** finishes the run:
-
-* **Step 5.1** — Writes `output.json`, used later for de-provisioning
-* **Step 5.2** — Posts the final results and sets the cluster status to **Complete**. DuploCloud then connects a Kubernetes Provider and Scope to the new cluster.
-* **Step 5.3** — Prints the completion summary: cluster name, type and version, cluster ARN, API endpoint, OIDC issuer URL and provider ARN, and the cluster and all-host security groups
-
-![](../../../../.gitbook/assets/cluster-step-12.png)
-
-### Step 13 — Cluster Result
+### Step 9 — Cluster Result
 
 Back on the cluster detail page, the status shows **Ready**. Select **Result** to see the provisioned cluster's identifiers:
 
@@ -153,13 +110,13 @@ The **Actions** menu offers **Kubectl**, **Download Kubeconfig**, **Deprovision 
 
 ![](../../../../.gitbook/assets/cluster-step-13.png)
 
-### Step 14 — Cluster List: Ready
+### Step 10 — Cluster List: Ready
 
 The Cluster list now shows the cluster with **Status: Ready**. The three-dot menu on a row offers **View** and **Deprovision**. Deprovisioning an AWS cluster tears down everything the platform created for it; **Delete** is only offered for Kubernetes-only clusters, which register an existing cluster without provisioning anything.
 
 ![](../../../../.gitbook/assets/cluster-step-14.png)
 
-### Step 15 — Cluster Attributes
+### Step 11 — Cluster Attributes
 
 Click **Attributes** in the cluster's left-hand navigation to manage optional Kubernetes components and EKS add-ons. On a new cluster this opens the **Configure Cluster Attributes** form; once attributes have been applied, it shows the attributes object (named `<cluster>-attributes`) with its own provisioning status. The **Components**, **AddOns** and **External DNS** tabs list what's installed.
 
@@ -176,7 +133,7 @@ The available components are:
 
 ![](../../../../.gitbook/assets/cluster-step-15.png)
 
-### Step 16 — Selecting Components
+### Step 12 — Selecting Components
 
 Check the components you want enabled on the cluster. On a new cluster, select them in the **Configure Cluster Attributes** form and click **Configure**; to change existing attributes, choose **Actions** > **Edit**, then **Save**. Components can be enabled incrementally — you don't need to select all at once.
 
@@ -184,7 +141,7 @@ The **EKS Addons** section installs managed AWS add-ons. On a new cluster it alr
 
 ![](../../../../.gitbook/assets/cluster-step-16.png)
 
-### Step 17 — External DNS Domain Filters
+### Step 13 — External DNS Domain Filters
 
 When **External DNS** is enabled, a **Domain Filters** field appears and needs at least one domain. Enter the Route 53 hosted zone domain (e.g. `example.com`) and click **+ Add Domain** for additional domains. External DNS only manages records within the specified domains.
 

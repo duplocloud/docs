@@ -20,7 +20,7 @@ Each service has a create wizard. When you submit it, the agent provisions the d
 
 ### Step 1 — RDS Instances list
 
-In the Resource Group sidebar, open **Cloud Resources → Databases → RDS → Instances**. Summary cards show how many instances you have, how many are publicly reachable, how many are encrypted and how many are backed up. The list shows each instance's engine, class, visibility, Multi-AZ setting and status. Click **Create RDS Instance** to start.
+In the Resource Group sidebar, open **Cloud Resources → Databases → RDS → Instances**. Once you have instances, summary cards show how many there are, how many are publicly reachable, how many are encrypted and how many are backed up. The list shows each instance's engine, class, visibility, Multi-AZ setting and status. Click **Create RDS Instance** to start.
 
 ![](../../../../.gitbook/assets/databases-rds-instances-list.png)
 
@@ -74,7 +74,8 @@ Click **Next**.
 ### Step 6 — Auth & Backup
 
 * **Master Username**: the database admin user
-* **Store credentials in AWS Secrets Manager**: AWS generates and rotates the master password, and the secret's ARN is shown on the instance after provisioning. Turn it off to enter a **Master Password** yourself. A password you enter is stored encrypted and sent to AWS only as a hidden CloudFormation parameter.
+* **Store credentials in AWS Secrets Manager**: off by default. Turn it on to have AWS generate and rotate the master password; the secret's ARN is shown on the instance after provisioning.
+* **Master Password**: shown when Secrets Manager is off. The password you enter is stored encrypted and sent to AWS only as a hidden CloudFormation parameter.
 * **Backup Retention (days)**: `0` turns off automated backups; the maximum is 35
 * **Deletion protection**: blocks the instance from being deleted until you turn it off
 
@@ -152,7 +153,7 @@ Click **Next**.
 
 ### Step 3 — Engine
 
-* **Engine**: `aurora-mysql` or `aurora-postgresql`
+* **Engine**: `aurora-mysql`, `aurora-postgresql` or `docdb` (Amazon DocumentDB)
 * **Engine Version**: the versions available in the Resource Group's region
 * **Engine Mode**: **Provisioned** (you choose an instance class for each member) or **Serverless v2** (capacity scales between the **Min ACUs** and **Max ACUs** you set)
 * **Initial DB Name**: optional; defaults to the cluster name
@@ -216,7 +217,7 @@ When you delete a cluster, the agent turns off deletion protection, deletes the 
 
 ### Step 1 — ElastiCache list
 
-In the Resource Group sidebar, open **Cloud Resources → Databases → ElastiCache**. Summary cards show how many caches you have, how many are encrypted, how many have snapshots and how many are Multi-AZ. The list shows each cache's engine, cluster mode, topology and status. Click **Create ElastiCache** to start.
+In the Resource Group sidebar, open **Cloud Resources → Databases → ElastiCache**. Once you have caches, summary cards show how many there are, how many are encrypted, how many have snapshots and how many are Multi-AZ. The list shows each cache's engine, cluster mode, topology and status. Click **Create ElastiCache** to start.
 
 ![](../../../../.gitbook/assets/databases-elasticache-list.png)
 
