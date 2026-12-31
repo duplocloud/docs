@@ -140,4 +140,6 @@ Use it to show only **Resolved** or only **Unresolved** tickets.
 
 Tickets belong to a workspace. To see another workspace's tickets, open the **Workspace** selector in the page header and pick a workspace, or type to search the list. The History table reloads with that workspace's tickets.
 
+In standalone AI Suite deployments, you can also choose which workspace you land in after you sign in. See [Setting a Default Workspace](../workspaces.md#setting-a-default-workspace).
+
 ![Workspace selector](../../.gitbook/assets/helpdesk-v2-step-10-workspace-selector.png)

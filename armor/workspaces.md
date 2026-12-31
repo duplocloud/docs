@@ -71,6 +71,28 @@ Enter it in the **System Prompt** field on the **Prompt** step, when you create 
 This is distinct from [Agent Memories](agents/agent-memories.md). The System Prompt is a single field that's always injected verbatim into every ticket in the workspace. Memory is a set of files the agent reads on demand, and can be turned off per ticket. If the two conflict, persona instructions take precedence over the System Prompt.
 {% endhint %}
 
+## Setting a Default Workspace
+
+You can choose the Workspace you land in after you sign in. The setting is personal: it doesn't affect other users.
+
+{% hint style="info" %}
+**Default Workspace** appears only in standalone AI Suite deployments. It isn't shown when the AI Suite runs integrated with the DuploCloud platform.
+{% endhint %}
+
+1. Click your name at the bottom of the left-hand sidebar, then click **Profile**.
+2. In the **User Info** card, select a Workspace from the **Default Workspace** list. The choice is saved as soon as you select it.
+
+<!-- screenshot-needed: Profile page User Info card in a standalone deployment, with a Workspace selected in the Default Workspace field -->
+
+Your default applies the next time you sign in, in place of the Workspace and page you last used. In these cases you go elsewhere:
+
+* **Reloading the page** keeps you in the Workspace you're using.
+* **Following a link to a Workspace** opens the Workspace in the link.
+
+To remove your default, clear the **Default Workspace** field. Sign-in then works as it does for users who never set one.
+
+If your default Workspace is deleted or you lose access to it, sign-in doesn't use it. The Profile page tells you that it's no longer available. Select another Workspace, or click **Clear it**.
+
 ## Deleting a Workspace
 
 New Workspaces are **delete-protected** by default: they get a `delete_protection` metadata key set to `true`, and **Delete** stays disabled while it is. To delete a Workspace, open its **Metadata** tab, set `delete_protection` to `false` (or remove the key), then choose **Delete** from the **Actions** menu or the card menu. To create a Workspace without protection, add `delete_protection` = `false` on the **Metadata** step, as shown above.
