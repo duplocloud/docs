@@ -141,6 +141,10 @@ A comment thread on the ticket, separate from the agent conversation — use it 
 
 ---
 
+## Sending messages while a ticket loads
+
+When you open a ticket, you can send messages once the conversation has loaded. Until then, the send button is disabled with the tooltip **Loading conversation…**, and pressing Enter does nothing. You can still type and attach files, and your text stays in the input, ready to send.
+
 ## Sending messages while the agent works
 
 You don't have to wait for the agent to finish. A message sent while it's working goes into a **Queued** tray above the input, which shows how many are waiting against the limit. Queued messages are sent in order as soon as the agent is free. Until then you can edit or remove each one.
